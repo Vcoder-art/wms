@@ -1,23 +1,32 @@
-import logo from './logo.svg';
-import './App.css';
+import React from "react";
 
-function App() {
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import 'bootstrap/dist/css/bootstrap.min.css';
+import "../src/assets/css/style.css";
+import "../src/assets/css/responsive.css";
+import Wrap from "./navbar/wrap";
+import Dashboard from "./pages/dashboard";
+import Upload_Master_Files from "./pages/upload-master-files";
+import Login from "./pages/login";
+
+const App = () => {
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <BrowserRouter>
+      {/* <Login/> */}
+        
+       
+        <Routes>
+          <Route  element={<Wrap Component={Dashboard} />} path="/"/>
+          <Route  element={<Wrap Component={Upload_Master_Files} />} path="/upload-master-files"/>
+          
+          <Route path="/login" element={<Login />} />
+         
+         
+        </Routes>
+      </BrowserRouter>
+     
     </div>
   );
 }
