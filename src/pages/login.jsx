@@ -1,17 +1,13 @@
-
 import React from "react";
 import { Link } from "react-router-dom";
 import { FaUser, FaEnvelope, FaLock } from "react-icons/fa";
 import logo from "../assets/img/logo/logo-bfc.png";
 
-
 const Login = () => {
-    return (
-
-        <>
-            <style>
-
-                {`
+  return (
+    <>
+      <style>
+        {`
            
            body {
             min-height: 100vh;
@@ -98,49 +94,52 @@ const Login = () => {
         }
         
             `}
-            </style>
-            <div className="signup-form">
-  <div className="container">
-  
-       <div className="row">
-        <div className="col-12">
-        <Link to="/" className="logo d-flex align-items-center text-decoration-none justify-content-center mb-5">
-            <div className="logo-pt">
-            <img src={logo} alt=""/>
+      </style>
+      <div className="signup-form">
+        <div className="container">
+          <div className="row">
+            <div className="col-12">
+              <Link
+                to="/"
+                className="logo d-flex align-items-center text-decoration-none justify-content-center mb-5"
+              >
+                <div className="logo-pt">
+                  <img src={logo} alt="" />
+                </div>
+                <span className="d-none d-lg-block">WMS</span>
+              </Link>
             </div>
-            <span className="d-none d-lg-block">WMS</span>
-          </Link>
+          </div>
+
+          <form>
+            <div className="input">
+              <i>
+                <FaUser />
+              </i>
+              <input type="text" placeholder="Username" />
+            </div>
+            <div className="input">
+              <i>
+                <FaEnvelope />
+              </i>
+              <input type="email" placeholder="Email" />
+            </div>
+            <div className="input">
+              <i>
+                <FaLock />
+              </i>
+              <input type="password" placeholder="Password" />
+            </div>
+            <div className="col-12">
+              <Link to="/" className="signup-btn bg-gradient-primary py-2">
+                LOG IN
+              </Link>
+            </div>
+          </form>
         </div>
-       </div>
-            
+      </div>
+    </>
+  );
+};
 
-        
-      
-   
-    <form>
-      <div className="input">
-      <i><FaUser/></i>  
-        <input type="text" placeholder="Username" />
-      </div>
-      <div className="input">
-        <i><FaEnvelope/></i>
-        <input type="email" placeholder="Email" />
-      </div>
-      <div className="input">
-        <i><FaLock/></i>
-        <input type="password" placeholder="Password" />
-      </div>
-      <div className="col-12">
-      <Link to="/" className="signup-btn bg-gradient-primary py-2">LOG IN</Link>
-      </div>
-    </form>
-    
-  </div>
-</div>
-
-            
-        </>
-    )
-}
-
-export default Login
+export default Login;
