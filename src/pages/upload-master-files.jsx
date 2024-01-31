@@ -44,7 +44,7 @@ const Upload_Master_Files = () => {
                     <h3 className="page-title">
                       <span className="page-title-icon bg-gradient-primary text-white me-2">
                         <span>
-                          <FaClipboardCheck />
+                          <FaClipboardCheck size='20'/>
                         </span>
                       </span>
                       Upload Master Files
