@@ -11,25 +11,27 @@ import NotFound from "./pages/not-found";
 import Foliocamsmapping from "./pages/foliocamsmapping";
 import Foliokarvymapping from "./pages/foliokarvymapping";
 
-
-
 const App = () => {
   return (
     <div>
       <BrowserRouter>
-      
-        
-       
         <Routes>
-          <Route  element={<Wrap Component={Dashboard} />} path="/"/>
-          <Route  element={<Wrap Component={Upload_Master_Files} />} path="/upload-master-files"/>
-          <Route  element={<Wrap Component={Foliocamsmapping} />} path="/foliocamsmapping"/>
-          <Route  element={<Wrap Component={Foliokarvymapping} />} path="/foliokarvymapping"/>
-          <Route path="*" element={<Wrap Component={NotFound} />} />
+          <Route element={<Wrap Component={Dashboard} />} path="/" />
+          <Route
+            element={<Wrap Component={Upload_Master_Files} />}
+            path="/upload-master-files"
+          />
+          <Route
+            element={<Wrap Component={Foliocamsmapping} />}
+            path="/foliocamsmapping"
+          />
+          <Route
+            element={<Wrap Component={Foliokarvymapping} />}
+            path="/foliokarvymapping"
+          />
+
           <Route path="/login" element={<Login />} />
-    
-         
-         
+          <Route path="*" element={<Wrap Component={NotFound} />} />
         </Routes>
       </BrowserRouter>
     </div>

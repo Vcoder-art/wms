@@ -64,8 +64,8 @@ const Upload_Master_Files = () => {
                   transition={Fade}
                 >
                   <Tab eventKey="cams" title="CAMS">
-                    <div className="upload-section  py-3">
-                      <FaUpload className="fs-2 me-3" />
+                    <div className="upload-section  py-3 d-flex">
+                      <FaUpload className="fs-2 me-3 align-self-center" />
                       <input
                         type="file"
                         name="file"
@@ -76,8 +76,8 @@ const Upload_Master_Files = () => {
                     </div>
                   </Tab>
                   <Tab eventKey="karvy" title="KARVY">
-                    <div className="upload-section py-3">
-                      <FaUpload className="fs-2 me-3" />
+                    <div className="upload-section py-3 d-flex">
+                      <FaUpload className="fs-2 me-3 align-self-center" />
                       <input
                         type="file"
                         name=""
