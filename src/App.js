@@ -25,7 +25,7 @@ const App = () => {
           <Route  element={<Wrap Component={Upload_Master_Files} />} path="/upload-master-files"/>
           <Route  element={<Wrap Component={Foliocamsmapping} />} path="/foliocamsmapping"/>
           <Route  element={<Wrap Component={Foliokarvymapping} />} path="/foliokarvymapping"/>
-         
+          <Route path="*" element={<Wrap Component={NotFound} />} />
           <Route path="/login" element={<Login />} />
     
          
