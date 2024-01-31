@@ -14,7 +14,7 @@ const Dashboard = () => {
                   <div className="page-header ms-2">
                     <h3 className="page-title">
                       <span className="page-title-icon bg-gradient-primary text-white me-2">
-                        <span><FaHome /></span>
+                        <span><FaHome size='20'/></span>
                       </span>
                       Dashboard  
                     </h3>
