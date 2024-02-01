@@ -55,7 +55,7 @@ const Sidebar = () => {
             </ul>
           </li>
           <li className="nav-item" >
-            <NavLink to="/SIP / STP"  className="d-flex nav-link-c">
+            <NavLink to="/sipstpswp"  className="d-flex nav-link-c">
             <span className="menu-icon"><MdSip /></span>
               <span className="menu-title">SIP / STP</span>
              

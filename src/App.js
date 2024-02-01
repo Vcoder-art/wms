@@ -10,6 +10,7 @@ import Upload_Master_Files from "./pages/upload-master-files";
 import Login from "./pages/login";
 import Foliocamsmapping from "./pages/foliocamsmapping";
 import Foliokarvymapping from "./pages/foliokarvymapping";
+import Sip_Stp_Swp from "./pages/sip_stp_swp";
 
 
 
@@ -26,7 +27,7 @@ const App = () => {
           <Route  element={<Wrap Component={Upload_Master_Files} />} path="/upload-master-files"/>
           <Route  element={<Wrap Component={Foliocamsmapping} />} path="/foliocamsmapping"/>
           <Route  element={<Wrap Component={Foliokarvymapping} />} path="/foliokarvymapping"/>
-         
+          <Route  element={<Wrap Component={Sip_Stp_Swp} />} path="/sipstpswp"/>
           <Route path="/login" element={<Login />} />
     
          
