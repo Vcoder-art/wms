@@ -1,6 +1,6 @@
 import { React, useState } from 'react';
 import { MdSip } from "react-icons/md";
-import { Link } from 'react-router-dom';
+
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
 import { MDBDataTable, MDBInput } from 'mdbreact';
@@ -11,7 +11,7 @@ const Sip_Stp_Swp = () => {
                 label: 'Date',
                 field: 'date',
                 sort: 'asc',
-                width: 270
+                width: "500"
             },
             {
                 label: 'Investor Name',
@@ -106,7 +106,7 @@ const Sip_Stp_Swp = () => {
                                 </div>
 
 
-                                <Tabs className="mt-5">
+                                <Tabs className="mt-5 sipstpswp">
                                     <div className="row justify-content-center ">
                                         <div className="col-12 col-md-4">
                                             <TabList>
@@ -120,9 +120,9 @@ const Sip_Stp_Swp = () => {
                                             <section className="upload-recm ">
                                                 <div className="container-fluid">
                                                     <div className="row">
-                                                        <div className="col-md-12 bg-white p-5 table-shadow mb-5">
+                                                        <div className="col-md-12 bg-white p-lg-5 p-2 table-shadow mb-5">
                                                             <div className='shadowc p-3 mb-5 bg-hero'>
-                                                                <h5 className='mb-3'>Transaction Type  :</h5>
+                                                                <h6 className='mb-3 text-black'>Transaction Type  :</h6>
                                                             <input type="radio" id="sip" name="fav_language" value="SIP"/>
                                                             <label for="sip" className='ps-2'>SIP</label>
                                                             <input type="radio" id="stp" name="fav_language" value="STP" className='ms-3'/>
@@ -134,8 +134,7 @@ const Sip_Stp_Swp = () => {
                                                             <MDBDataTable
                                                                 data={data}
                                                                 tableFoot={false}
-                                                              
-                                                                 data-mdb-max-width="520"
+                                                                responsive                                                             
                                                                 
                                                                 />
 
@@ -145,31 +144,34 @@ const Sip_Stp_Swp = () => {
                                                 
                                             </section>
                                         </TabPanel>
+
                                         <TabPanel>
                                             <section className="upload-recm ">
                                                 <div className="container-fluid">
                                                     <div className="row">
-                                                        <div className="col-md-12 bg-white p-5 table-shadow mb-5">
+                                                        <div className="col-md-12 bg-white p-lg-5 p-2 table-shadow mb-5">
                                                         <div className='row shadowc p-3 mb-5 bg-hero'>
-                                                            <div className='col-4'>
-                                                            <h5 className='mb-3'>Applicant</h5>
+                                                            <div className='col-12 col-md-4'>
+                                                            <h6 className='mb-3 text-black'>Applicant</h6>
 
                                                                 <input type="text" name="" id="" className='form-control' />
                                                             </div>
-                                                            <div className="col-8 text-end">
-                                                                <h5 className='mb-3'>Transaction Type  :</h5>
-                                                            <input type="radio" id="sip" name="fav_language" value="SIP"/>
+                                                            <div className="col-12 col-md-8 text-lg-end mt-3 mt-lg-0">
+                                                                <h6 className='mb-3 text-black'>Transaction Type  :</h6>
+                                                            <input type="radio" id="sip" name="sip" value="SIP"/>
                                                             <label for="sip" className='ps-2'>SIP</label>
-                                                            <input type="radio" id="stp" name="fav_language" value="STP" className='ms-3'/>
+                                                            <input type="radio" id="stp" name="stp" value="STP" className='ms-3'/>
                                                             <label for="stp" className='ps-2'>STP</label>
-                                                            <input type="radio" id="swp" name="fav_language" value="SWP" className='ms-3'/>
+                                                            <input type="radio" id="swp" name="swp" value="SWP" className='ms-3'/>
                                                             <label for="swp" className='ps-2'>SWP</label>
                                                             </div>
                                                             </div>
                                                             <MDBDataTable
                                                                 data={data}
-                                                                tableFoot={false} />
-
+                                                                tableFoot={false}
+                                                                responsive
+                                                                
+                                                                />
                                                         </div>
                                                     </div>
                                                 </div>

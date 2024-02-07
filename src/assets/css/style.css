@@ -798,8 +798,7 @@ a:hover {
   justify-content: end !important;
 }
 
-.table>:not(caption)>*>* {
-  max-width: 200px;
+.table>:not(caption)>*>* { 
   font-size: 15px;
   padding: 18px 0px !important;
 }
@@ -932,4 +931,12 @@ th .sorting {
 .padding-btn
 {
   padding: 7px 45px !important;
+}
+.shadow-search
+{
+  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
+    padding: 33px;
+    background-color: #fff;
+    border-radius: 10px;
+
 }

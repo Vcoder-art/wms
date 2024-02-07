@@ -4,6 +4,9 @@
 {
     margin-top: 1.5rem;
 }
+.content-wrapper {
+  padding:0px;
+}
 .profile .nav-tabs .nav-link {
  font-size: 12px;
   }
@@ -11,4 +14,22 @@
   {
     transform: translate3d(9.727px, 50.9091px, 0px)!important;
   }
+  .sipstpswp .dataTable tr th:nth-child(1), .sipstpswp .dataTable tr th:nth-child(5),.clientmap .dataTable tr th:nth-child(2),.clientmap .dataTable tr th:nth-child(4),.clientmap .dataTable tr th:nth-child(5)
+  {
+    min-width: 144px;
+  }
+  .sipstpswp .dataTable tr th:nth-child(4),.clientmap .dataTable tr th:nth-child(3)
+  {
+    min-width: 300px;
+  }
+  .clientmap .dataTable tr th:nth-child(1)
+  {
+    min-width: 70px;
+  } 
+  
+  .table>:not(caption)>*>* {
+    font-size: 15px;
+    padding: 18px 0px !important;   
+    text-align: center;
+}
 }

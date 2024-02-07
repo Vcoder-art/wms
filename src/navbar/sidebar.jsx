@@ -8,6 +8,7 @@ import { TfiControlEject,TfiStatsDown } from "react-icons/tfi";
 import { BiTransfer,BiDetail } from "react-icons/bi";
 import { MdSip,MdSavings } from "react-icons/md";
 import { BsBank } from "react-icons/bs";
+import { RiMapPinUserFill } from "react-icons/ri";
 
 const Sidebar = () => {
 
@@ -100,6 +101,13 @@ const Sidebar = () => {
             <NavLink to="/Data Management"  className="d-flex nav-link-c">
             <span className="menu-icon"><FaDatabase /></span>
               <span className="menu-title">Data Management</span>
+             
+            </NavLink>
+          </li>
+          <li className="nav-item" >
+            <NavLink to="/clientmapping"  className="d-flex nav-link-c">
+            <span className="menu-icon"><RiMapPinUserFill /></span>
+              <span className="menu-title">Client Mapping</span>
              
             </NavLink>
           </li>
