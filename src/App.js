@@ -12,8 +12,8 @@ import Foliocamsmapping from "./pages/foliocamsmapping";
 import Foliokarvymapping from "./pages/foliokarvymapping";
 import Sip_Stp_Swp from "./pages/sip_stp_swp";
 import Client_Mapping from "./pages/client-mapping";
-
-
+import Tax_Saving_Investment from "./pages/tax-saving-investment";
+import Dividend from "./pages/dividend";
 const App = () => {
 
   return (
@@ -29,6 +29,8 @@ const App = () => {
           <Route  element={<Wrap Component={Foliokarvymapping} />} path="/foliokarvymapping"/>
           <Route  element={<Wrap Component={Sip_Stp_Swp} />} path="/sipstpswp"/>
           <Route  element={<Wrap Component={Client_Mapping} />} path="/clientmapping"/>
+          <Route  element={<Wrap Component={Tax_Saving_Investment} />} path="/tax-saving-investments"/>
+          <Route  element={<Wrap Component={Dividend} />} path="/dividend"/>
           <Route path="/login" element={<Login />} />
     
          

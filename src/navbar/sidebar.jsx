@@ -70,14 +70,14 @@ const Sidebar = () => {
             </NavLink>
           </li>
           <li className="nav-item" >
-            <NavLink to="/Tax Saving Investments"  className="d-flex nav-link-c">
+            <NavLink to="/tax-saving-investments"  className="d-flex nav-link-c">
             <span className="menu-icon"><MdSavings /></span>
               <span className="menu-title">Tax Saving Investments</span>
              
             </NavLink>
           </li>
           <li className="nav-item" >
-            <NavLink to="/Dividend"  className="d-flex nav-link-c">
+            <NavLink to="/dividend"  className="d-flex nav-link-c">
             <span className="menu-icon">< BsBank  /></span>
               <span className="menu-title">Dividend</span>
              

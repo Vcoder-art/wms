@@ -151,9 +151,9 @@ const Client_Mapping = () => {
 
                             </div>
                             <div className="col-12 col-md-8">
-                            <button className='text-white p-1 custom-button padding-btn btn btn-success'>MERGE</button>
-                            <button className='text-white p-1 custom-button padding-btn btn btn-success ms-3'>SAVE</button>                           
-                            <button className='text-white p-1 custom-button padding-btn btn btn-success ms-3'>UPDATE</button>
+                            <button className='text-white  custom-button  btn btn-success col-12 col-md-3 mt-3 mt-lg-0'>MERGE</button>
+                            <button className='text-white  custom-button  btn btn-success ms-0 ms-lg-3 col-12 col-md-3 mt-3 mt-lg-0'>SAVE</button>                           
+                            <button className='text-white  custom-button  btn btn-success ms-0 ms-lg-3 col-12 col-md-3 mt-3 mt-lg-0'>UPDATE</button>
                             </div>
                           
                            

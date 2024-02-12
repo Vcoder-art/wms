@@ -123,11 +123,11 @@ const Sip_Stp_Swp = () => {
                                                         <div className="col-md-12 bg-white p-lg-5 p-2 table-shadow mb-5">
                                                             <div className='shadowc p-3 mb-5 bg-hero'>
                                                                 <h6 className='mb-3 text-black'>Transaction Type  :</h6>
-                                                            <input type="radio" id="sip" name="fav_language" value="SIP"/>
+                                                            <input type="radio" id="sip" name="transact" value="SIP" className="form-check-input"/>
                                                             <label for="sip" className='ps-2'>SIP</label>
-                                                            <input type="radio" id="stp" name="fav_language" value="STP" className='ms-3'/>
+                                                            <input  type="radio" id="stp" name="transact" value="STP" className='ms-3 form-check-input'/>
                                                             <label for="stp" className='ps-2'>STP</label>
-                                                            <input type="radio" id="swp" name="fav_language" value="SWP" className='ms-3'/>
+                                                            <input type="radio" id="swp" name="transact" value="SWP" className='ms-3 form-check-input'/>
                                                             <label for="swp" className='ps-2'>SWP</label>
 
                                                             </div>
@@ -149,20 +149,20 @@ const Sip_Stp_Swp = () => {
                                             <section className="upload-recm ">
                                                 <div className="container-fluid">
                                                     <div className="row">
-                                                        <div className="col-md-12 bg-white p-lg-5 p-2 table-shadow mb-5">
+                                                        <div className="col-md-12 bg-white p-lg-5 p-4 table-shadow mb-5">
                                                         <div className='row shadowc p-3 mb-5 bg-hero'>
                                                             <div className='col-12 col-md-4'>
                                                             <h6 className='mb-3 text-black'>Applicant</h6>
-
                                                                 <input type="text" name="" id="" className='form-control' />
                                                             </div>
                                                             <div className="col-12 col-md-8 text-lg-end mt-3 mt-lg-0">
-                                                                <h6 className='mb-3 text-black'>Transaction Type  :</h6>
-                                                            <input type="radio" id="sip" name="sip" value="SIP"/>
+                                                            <h6 className='mb-3 text-black'>Transaction Type  :</h6>
+                                                            
+                                                            <input type="radio" id="sip" name="transact" value="SIP" className='form-check-input'/>
                                                             <label for="sip" className='ps-2'>SIP</label>
-                                                            <input type="radio" id="stp" name="stp" value="STP" className='ms-3'/>
+                                                            <input type="radio" id="stp" name="transact" value="STP" className='ms-3 form-check-input'/>
                                                             <label for="stp" className='ps-2'>STP</label>
-                                                            <input type="radio" id="swp" name="swp" value="SWP" className='ms-3'/>
+                                                            <input type="radio" id="swp" name="transact" value="SWP" className='ms-3 form-check-input'/>
                                                             <label for="swp" className='ps-2'>SWP</label>
                                                             </div>
                                                             </div>

@@ -4,6 +4,9 @@
 {
     margin-top: 1.5rem;
 }
+#footer {
+  left: 7%;
+}
 .content-wrapper {
   padding:0px;
 }
@@ -14,11 +17,11 @@
   {
     transform: translate3d(9.727px, 50.9091px, 0px)!important;
   }
-  .sipstpswp .dataTable tr th:nth-child(1), .sipstpswp .dataTable tr th:nth-child(5),.clientmap .dataTable tr th:nth-child(2),.clientmap .dataTable tr th:nth-child(4),.clientmap .dataTable tr th:nth-child(5)
+  .taxsaving .dataTable tr th:nth-child(1),.taxsaving .dataTable tr th:nth-child(2),.sipstpswp .dataTable tr th:nth-child(1), .sipstpswp .dataTable tr th:nth-child(5),.clientmap .dataTable tr th:nth-child(2),.clientmap .dataTable tr th:nth-child(4),.clientmap .dataTable tr th:nth-child(5)
   {
     min-width: 144px;
   }
-  .sipstpswp .dataTable tr th:nth-child(4),.clientmap .dataTable tr th:nth-child(3)
+  .sipstpswp .dataTable tr th:nth-child(4),.clientmap .dataTable tr th:nth-child(3),.taxsaving .dataTable tr th:nth-child(4)
   {
     min-width: 300px;
   }
