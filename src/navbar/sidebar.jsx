@@ -8,6 +8,7 @@ import { TfiControlEject,TfiStatsDown } from "react-icons/tfi";
 import { BiTransfer,BiDetail } from "react-icons/bi";
 import { MdSip,MdSavings } from "react-icons/md";
 import { BsBank } from "react-icons/bs";
+import { RiMapPinUserFill } from "react-icons/ri";
 
 const Sidebar = () => {
 
@@ -52,7 +53,7 @@ const Sidebar = () => {
             </ul>
           </li>
           <li className="nav-item" >
-            <NavLink to="/SIP / STP"  className="d-flex nav-link-c">
+            <NavLink to="/sipstpswp"  className="d-flex nav-link-c">
             <span className="menu-icon"><MdSip /></span>
               <span className="menu-title">SIP / STP</span>
              
@@ -66,14 +67,14 @@ const Sidebar = () => {
             </NavLink>
           </li>
           <li className="nav-item" >
-            <NavLink to="/Tax Saving Investments"  className="d-flex nav-link-c">
+            <NavLink to="/tax-saving-investments"  className="d-flex nav-link-c">
             <span className="menu-icon"><MdSavings /></span>
               <span className="menu-title">Tax Saving Investments</span>
              
             </NavLink>
           </li>
           <li className="nav-item" >
-            <NavLink to="/Dividend"  className="d-flex nav-link-c">
+            <NavLink to="/dividend"  className="d-flex nav-link-c">
             <span className="menu-icon">< BsBank  /></span>
               <span className="menu-title">Dividend</span>
              
@@ -97,6 +98,13 @@ const Sidebar = () => {
             <NavLink to="/Data Management"  className="d-flex nav-link-c">
             <span className="menu-icon"><FaDatabase /></span>
               <span className="menu-title">Data Management</span>
+             
+            </NavLink>
+          </li>
+          <li className="nav-item" >
+            <NavLink to="/clientmapping"  className="d-flex nav-link-c">
+            <span className="menu-icon"><RiMapPinUserFill /></span>
+              <span className="menu-title">Client Mapping</span>
              
             </NavLink>
           </li>
