@@ -944,3 +944,8 @@ th .sorting {
 {
   color: #6f53dc;
 }
+.portfolio .dataTable tr:nth-child(2)
+{
+  background: #6f53dc;
+  color: #fff;
+}

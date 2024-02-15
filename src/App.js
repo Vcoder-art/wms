@@ -14,6 +14,8 @@ import Sip_Stp_Swp from "./pages/sip_stp_swp";
 import Client_Mapping from "./pages/client-mapping";
 import Tax_Saving_Investment from "./pages/tax-saving-investment";
 import Dividend from "./pages/dividend";
+import Transaction from "./pages/transaction";
+import Portfolio from "./pages/portfolio";
 const App = () => {
 
   return (
@@ -31,6 +33,8 @@ const App = () => {
           <Route  element={<Wrap Component={Client_Mapping} />} path="/clientmapping"/>
           <Route  element={<Wrap Component={Tax_Saving_Investment} />} path="/tax-saving-investments"/>
           <Route  element={<Wrap Component={Dividend} />} path="/dividend"/>
+          <Route  element={<Wrap Component={Transaction} />} path="/transaction"/>
+          <Route  element={<Wrap Component={Portfolio} />} path="/portfolio"/>
           <Route path="/login" element={<Login />} />
     
          

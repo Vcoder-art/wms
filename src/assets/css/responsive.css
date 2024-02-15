@@ -7,6 +7,10 @@
 #footer {
   left: 7%;
 }
+.header-nav
+{
+  min-width: 70%;
+}
 .content-wrapper {
   padding:0px;
 }
@@ -17,7 +21,7 @@
   {
     transform: translate3d(9.727px, 50.9091px, 0px)!important;
   }
-  .taxsaving .dataTable tr th:nth-child(1),.taxsaving .dataTable tr th:nth-child(2),.sipstpswp .dataTable tr th:nth-child(1), .sipstpswp .dataTable tr th:nth-child(5),.clientmap .dataTable tr th:nth-child(2),.clientmap .dataTable tr th:nth-child(4),.clientmap .dataTable tr th:nth-child(5)
+  .portfolio tr th,.portfolio .dataTable tr th,.taxsaving .dataTable tr th:nth-child(1),.taxsaving .dataTable tr th:nth-child(2),.sipstpswp .dataTable tr th:nth-child(1), .sipstpswp .dataTable tr th:nth-child(5),.clientmap .dataTable tr th:nth-child(2),.clientmap .dataTable tr th:nth-child(4),.clientmap .dataTable tr th:nth-child(5)
   {
     min-width: 144px;
   }
@@ -29,6 +33,10 @@
   {
     min-width: 70px;
   } 
+  .portfolio .dataTable tr th:nth-child(1)
+  {
+    min-width:300px;
+  }
   
   .table>:not(caption)>*>* {
     font-size: 15px;
