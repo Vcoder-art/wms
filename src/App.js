@@ -10,11 +10,14 @@ import Login from "./pages/login";
 import NotFound from "./pages/not-found";
 import Foliocamsmapping from "./pages/foliocamsmapping";
 import Foliokarvymapping from "./pages/foliokarvymapping";
+import Upload_Master_Files_Trans from "./pages/upload-master-trans";
+import {Toaster} from "react-hot-toast"
 
 const App = () => {
   return (
     <div>
       <BrowserRouter>
+        <Toaster/>
         <Routes>
           <Route element={<Wrap Component={Dashboard} />} path="/" />
           <Route
@@ -31,6 +34,10 @@ const App = () => {
           />
 
           <Route path="/login" element={<Login />} />
+          <Route
+            path="/upload-master-files-trans"
+            element={<Wrap Component={Upload_Master_Files_Trans} />}
+          />
           <Route path="*" element={<Wrap Component={NotFound} />} />
         </Routes>
       </BrowserRouter>

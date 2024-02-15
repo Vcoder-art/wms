@@ -4,22 +4,30 @@ import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import { Fade } from "react-bootstrap";
 import { Upload } from "../uploader/upload";
-import {Cams} from "../validators/cams"
+import { Cams } from "../validators/cams";
 import { Karvy } from "../validators/karvy";
+import {toast} from "react-hot-toast"
 
 const Upload_Master_Files = () => {
-
   const camsCallback = (json) => {
-    const cams = new Cams(json[0]);
-    cams.isKeysExist()
-    console.log(cams.valid)
-  }
+    const cams = new Cams(json);
+    cams.isKeysExist();
+    if (cams.valid) {
+      cams.uploadDumpAll()
+    } else {
+      toast.error(Cams.invalidMessage);
+    }
+  };
 
   const karvyCallback = (json) => {
-    const karvy = new Karvy(json[0]);
+    const karvy = new Karvy(json);
     karvy.isKeysExist();
-    console.log(karvy.valid);
-  }
+    if (karvy.valid) {
+      karvy.uploadDumpAll()
+    } else {
+      toast.error(Karvy.invalidMessage);
+    }
+  };
 
   const camsUploader = (e) => {
     const upload = new Upload(e.target.files[0], camsCallback);
@@ -27,10 +35,9 @@ const Upload_Master_Files = () => {
   };
 
   const karvyUploader = (e) => {
-    const upload = new Upload(e.target.files[0],karvyCallback)
+    const upload = new Upload(e.target.files[0], karvyCallback);
     upload.read();
-    // e.target.value = null;
-  }  
+  };
 
   return (
     <>
@@ -44,7 +51,8 @@ const Upload_Master_Files = () => {
                     <h3 className="page-title">
                       <span className="page-title-icon bg-gradient-primary text-white me-2">
                         <span>
-                          <FaClipboardCheck size='20'/>
+                          <FaClipboardCheck size="20" />
+                        
                         </span>
                       </span>
                       Upload Master Files

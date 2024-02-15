@@ -42,16 +42,13 @@ const Sidebar = () => {
                 <span className="menu-icon"> <FaClipboardCheck className="nav-icon" /></span>  <span className='ps-2'>Upload Master Files</span>
                 </NavLink>
               </li>
+
               <li>
-                <NavLink to="/portfolio-review" activeClassName="nav-link ">
+                <NavLink to="/upload-master-files-trans" activeClassName="nav-link ">
                 <span className="menu-icon">  <FaRandom className="nav-icon" /></span><span className='ps-2'>Upload Transaction Files</span>
                 </NavLink>
               </li>
-              <li>
-                <NavLink to="/jettison" activeClassName="nav-link ">
-                <span className="menu-icon"> <TfiControlEject  size={25} /> </span><span className='ps-2'>Upload NAV</span>
-                </NavLink>
-              </li>
+
             </ul>
           </li>
           <li className="nav-item" >
