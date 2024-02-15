@@ -1,9 +1,8 @@
 import React from "react";
-import {FaArrowUp, FaChartLine} from "react-icons/fa";
+import { FaArrowUp, FaChartLine } from "react-icons/fa";
 import { Link } from "react-router-dom";
 import { MDBDataTable, MDBInput } from 'mdbreact';
-const Portfolio=()=>
-{
+const Portfolio = () => {
     const data = {
         columns: [
             {
@@ -77,34 +76,34 @@ const Portfolio=()=>
                 purchase: '150006 ',
                 current_nav: '85.5',
                 current_value: '4999.1',
-                gain_loss:'4150',
-                days :'21',
-                absolute_return:'10',
-                cagr:'40.55',
+                gain_loss: '4150',
+                days: '21',
+                absolute_return: '10',
+                cagr: '40.55',
 
             },
             {
-                scheme: <b className="ms-3">Total</b> ,
+                scheme: <b className="ms-3">Total</b>,
                 folio: ' ',
                 balance_unit: ' ',
-                purchase: <b>150006</b> ,
+                purchase: <b>150006</b>,
                 current_nav: '',
-                current_value:<b>4999.1</b>,
-                gain_loss:<b>4150</b>,
-                days :'',
-                absolute_return:'',
-                cagr:<b>40.55</b>,
+                current_value: <b>4999.1</b>,
+                gain_loss: <b>4150</b>,
+                days: '',
+                absolute_return: '',
+                cagr: <b>40.55</b>,
 
             },
-            
-            
+
+
 
 
         ]
     };
-    return(
+    return (
         <>
-         <main id="main">
+            <main id="main">
                 <div className="content-wrapper">
                     <div className="page-nav">
                         <div className="container-fluid">
@@ -125,111 +124,111 @@ const Portfolio=()=>
 
 
                     <div className="row  mt-5 shadow-search">
-                            <div className="col-12 col-md-4">
+                        <div className="col-12 col-md-4">
 
-                                <label htmlFor="applicant"><b>Applicant</b></label>
-                                <input type="text" className="form-control" />
+                            <label htmlFor="applicant"><b>Applicant</b></label>
+                            <input type="text" className="form-control" />
 
 
-                            </div>
-                           
-                            <div className="col-12 col-md-4 mt-lg-0 mt-3">
-                                <label htmlFor="applicant"><b>Category</b></label>
-                                <select class="form-select" aria-label="Default select example">
-                              <option selected>All</option>
+                        </div>
+
+                        <div className="col-12 col-md-4 mt-lg-0 mt-3">
+                            <label htmlFor="applicant"><b>Category</b></label>
+                            <select class="form-select" aria-label="Default select example">
+                                <option selected>All</option>
                                 <option value="1">One</option>
                                 <option value="2">Two</option>
                                 <option value="3">Three</option>
-                                </select>
+                            </select>
 
 
-                            </div>
-                            <div className="col-12 col-md-2 align-self-center mt-4">
+                        </div>
+                        <div className="col-12 col-md-2 align-self-center mt-4">
 
-                                <Link className='bg-gradient-primary text-white p-2 custom-button padding-btn '>SHOW</Link>
+                            <Link className='bg-gradient-primary text-white p-2 custom-button padding-btn '>SHOW</Link>
 
 
+                        </div>
+                    </div>
+
+                    <section className="upload-recm mt-5 portfolio">
+                        <div className="container-fluid">
+                            <div className="row">
+                                <div className="col-md-12 bg-white p-lg-5 p-4 table-shadow mb-5">
+                                    <div className='row shadowc p-3 mb-5 bg-hero'>
+                                        <div className="col-12 table-responsive">
+                                            <table className="table ">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Purchase Cost</th>
+                                                        <th>Market Value</th>
+                                                        <th>Day's Change</th>
+                                                        <th>Dividend</th>
+                                                        <th>Gain/Loss</th>
+                                                        <th>CAGR(%)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td>145500</td>
+                                                        <td>159625</td>
+                                                        <td>153</td>
+                                                        <td>16</td>
+                                                        <td>1400 <span><FaArrowUp className="text-success" /></span></td>
+                                                        <td>40.66</td>
+
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div className='row shadowc p-3 mb-5 bg-hero mt-3'>
+                                        <div className="col-12 table-responsive">
+                                            <table className="table ">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Name</th>
+                                                        <th>Purchase Cost</th>
+                                                        <th>Market Value</th>
+
+
+                                                        <th>Gain/Loss</th>
+                                                        <th>CAGR(%)</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr><td><a href="#">Shivam Shrivastav</a></td>
+                                                        <td>159625</td>
+
+                                                        <td>16</td>
+                                                        <td>1400 <span><FaArrowUp className="text-success" /></span></td>
+                                                        <td>40.66</td>
+
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    <div className="">
+                                        <MDBDataTable
+                                            data={data}
+                                            tableFoot={false}
+                                            responsive
+
+                                        />
+                                    </div>
+                                </div>
                             </div>
                         </div>
-
-                        <section className="upload-recm mt-5 portfolio">
-                                                <div className="container-fluid">
-                                                    <div className="row">
-                                                        <div className="col-md-12 bg-white p-lg-5 p-4 table-shadow mb-5">
-                                                        <div className='row shadowc p-3 mb-5 bg-hero'>
-                                                           <div className="col-12 table-responsive">
-                                                            <table className="table ">
-                                                                <thead>
-                                                                    <tr>
-                                                                        <th>Purchase Cost</th>
-                                                                    <th>Market Value</th>
-                                                                    <th>Day's Change</th>
-                                                                    <th>Dividend</th>
-                                                                    <th>Gain/Loss</th>
-                                                                    <th>CAGR(%)</th>
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody>
-                                                                    <tr><td>145500</td>
-                                                                    <td>159625</td>
-                                                                    <td>153</td>
-                                                                    <td>16</td>
-                                                                    <td>1400 <span><FaArrowUp className="text-success"/></span></td>
-                                                                    <td>40.66</td>
-                                                                    
-                                                                    </tr>
-                                                                </tbody>
-                                                            </table>
-                                                           </div>
-                                                            </div>
-                                                            <div className='row shadowc p-3 mb-5 bg-hero mt-3'>
-                                                           <div className="col-12 table-responsive">
-                                                            <table className="table ">
-                                                                <thead>
-                                                                    <tr>
-                                                                    <th>Name</th>
-                                                                        <th>Purchase Cost</th>
-                                                                    <th>Market Value</th>
-                                                                    
-                                                                   
-                                                                    <th>Gain/Loss</th>
-                                                                    <th>CAGR(%)</th>
-                                                                    </tr>
-                                                                </thead>
-                                                                <tbody>
-                                                                    <tr><td><a href="#">Shivam Shrivastav</a></td>
-                                                                    <td>159625</td>
-                                                                   
-                                                                    <td>16</td>
-                                                                    <td>1400 <span><FaArrowUp className="text-success"/></span></td>
-                                                                    <td>40.66</td>
-                                                                    
-                                                                    </tr>
-                                                                </tbody>
-                                                            </table>
-                                                           </div>
-                                                            </div>
-                                                            <div className="">
-                                                            <MDBDataTable
-                                                                data={data}
-                                                                tableFoot={false}
-                                                                responsive
-                                                                
-                                                                />
-                                                                </div>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </section>
+                    </section>
 
 
 
 
 
-</div>
-</main>
-        
-        
+                </div>
+            </main>
+
+
         </>
     )
 }

@@ -88,7 +88,7 @@ const Transaction = () => {
                                             <span className="page-title-icon bg-gradient-primary text-white me-2">
                                                 <span><BiTransfer size='23' /></span>
                                             </span>
-                                           My Transactions
+                                            My Transactions
                                         </h3>
                                     </div>
                                 </div>
@@ -121,18 +121,18 @@ const Transaction = () => {
                                                 <div className="container-fluid">
                                                     <div className="row">
                                                         <div className="col-md-12 bg-white p-lg-5 p-2 table-shadow mb-5">
-                                                           
+
                                                             <MDBDataTable
                                                                 data={data}
                                                                 tableFoot={false}
-                                                                responsive                                                             
-                                                                
-                                                                />
+                                                                responsive
+
+                                                            />
 
                                                         </div>
                                                     </div>
                                                 </div>
-                                                
+
                                             </section>
                                         </TabPanel>
 
@@ -141,19 +141,19 @@ const Transaction = () => {
                                                 <div className="container-fluid">
                                                     <div className="row">
                                                         <div className="col-md-12 bg-white p-lg-5 p-4 table-shadow mb-5">
-                                                        <div className='row shadowc p-3 mb-5 bg-hero'>
-                                                            <div className='col-12 col-md-4'>
-                                                            <h6 className='mb-3 text-black'>Applicant</h6>
-                                                                <input type="text" name="" id="" className='form-control' />
-                                                            </div>
-                                                            
+                                                            <div className='row shadowc p-3 mb-5 bg-hero'>
+                                                                <div className='col-12 col-md-4'>
+                                                                    <h6 className='mb-3 text-black'>Applicant</h6>
+                                                                    <input type="text" name="" id="" className='form-control' />
+                                                                </div>
+
                                                             </div>
                                                             <MDBDataTable
                                                                 data={data}
                                                                 tableFoot={false}
                                                                 responsive
-                                                                
-                                                                />
+
+                                                            />
                                                         </div>
                                                     </div>
                                                 </div>

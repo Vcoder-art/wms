@@ -1,4 +1,4 @@
-import {React, useState} from 'react';
+import { React, useState } from 'react';
 import { RiMapPinUserFill } from "react-icons/ri";
 import { Link } from 'react-router-dom';
 import { MDBDataTable, MDBInput } from 'mdbreact';
@@ -11,28 +11,28 @@ const Client_Mapping = () => {
         { label: "Franklin Templeton Mutual Fund", value: "Franklin Templeton Mutual Fund" },
         { label: "Franklin Templeton Mutual Fund", value: "Franklin Templeton Mutual Fund" },
         { label: "Franklin Templeton Mutual Fund", value: "Franklin Templeton Mutual Fund" }
-        
-      ];
-     
+
+    ];
+
     const data = {
         columns: [
             {
-                label: <input type="Checkbox"/>,
+                label: <input type="Checkbox" />,
                 field: 'checkbox',
                 sort: 'asc',
-                width : 150
+                width: 150
             },
             {
                 label: 'Applicant',
                 field: 'applicant',
                 sort: 'asc',
-               width:150
+                width: 150
             },
             {
                 label: 'Address',
                 field: 'address',
                 sort: 'asc',
-                width:150
+                width: 150
             },
             {
                 label: 'Create Date',
@@ -57,7 +57,7 @@ const Client_Mapping = () => {
         ],
         rows: [
             {
-                checkbox: <input type="Checkbox"/>,
+                checkbox: <input type="Checkbox" />,
                 applicant: 'Lorem Ipsum ',
                 address: 'Lorem Ipsum is simply dummy ',
                 create_date: '20/05/2024  ',
@@ -145,18 +145,18 @@ const Client_Mapping = () => {
 
                             <div className="col-12 col-md-4">
 
-                         <Select
-                           options={options}
-                          />
+                                <Select
+                                    options={options}
+                                />
 
                             </div>
                             <div className="col-12 col-md-8">
-                            <button className='text-white  custom-button  btn btn-success col-12 col-md-3 mt-3 mt-lg-0'>MERGE</button>
-                            <button className='text-white  custom-button  btn btn-success ms-0 ms-lg-3 col-12 col-md-3 mt-3 mt-lg-0'>SAVE</button>                           
-                            <button className='text-white  custom-button  btn btn-success ms-0 ms-lg-3 col-12 col-md-3 mt-3 mt-lg-0'>UPDATE</button>
+                                <button className='text-white  custom-button  btn btn-success col-12 col-md-3 mt-3 mt-lg-0'>MERGE</button>
+                                <button className='text-white  custom-button  btn btn-success ms-0 ms-lg-3 col-12 col-md-3 mt-3 mt-lg-0'>SAVE</button>
+                                <button className='text-white  custom-button  btn btn-success ms-0 ms-lg-3 col-12 col-md-3 mt-3 mt-lg-0'>UPDATE</button>
                             </div>
-                          
-                           
+
+
                         </div>
                     </div>
                 </div>
