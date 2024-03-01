@@ -84,7 +84,7 @@ const Sidebar = () => {
             </NavLink>
           </li>
           <li className="nav-item" >
-            <NavLink to="/Folio Details"  className="d-flex nav-link-c">
+            <NavLink to="/folio-details"  className="d-flex nav-link-c">
             <span className="menu-icon"><BiDetail /></span>
               <span className="menu-title">Folio Details</span>
              

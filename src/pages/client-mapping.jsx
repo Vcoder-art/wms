@@ -13,7 +13,7 @@ const options = [
 const data = {
 columns: [
 {
-label: <input type="Checkbox" />,
+label: <input type="Checkbox"  className='form-check-input ms-2'/>,
 field: 'checkbox',
 sort: 'asc',
 width: 150
@@ -51,7 +51,7 @@ width: 200
 ],
 rows: [
 {
-checkbox: <input type="Checkbox" />,
+checkbox: <input type="Checkbox"  className='form-check-input ms-2'/>,
 applicant: 'Lorem Ipsum ',
 address: 'Lorem Ipsum is simply dummy ',
 create_date: '20/05/2024  ',

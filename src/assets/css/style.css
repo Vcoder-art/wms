@@ -767,3 +767,7 @@ color: #6f53dc;
 background: #6f53dc;
 color: #fff;
 }
+.bb-dot
+{
+    border-bottom: 2px dotted #6f53dc;
+}

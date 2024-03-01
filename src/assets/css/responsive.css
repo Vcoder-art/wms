@@ -21,7 +21,7 @@
   {
     transform: translate3d(9.727px, 50.9091px, 0px)!important;
   }
-  .sipstpswp .dataTable tr th:nth-child(3),.sipstpswp .dataTable tr th:nth-child(2),.transaction .dataTable tr th:nth-child(3) ,.transaction .dataTable tr th:nth-child(2) ,.portfolio tr th,.portfolio .dataTable tr th,.taxsaving .dataTable tr th:nth-child(1),.taxsaving .dataTable tr th:nth-child(2),.sipstpswp .dataTable tr th:nth-child(1), .sipstpswp .dataTable tr th:nth-child(5),.clientmap .dataTable tr th:nth-child(2),.clientmap .dataTable tr th:nth-child(4),.clientmap .dataTable tr th:nth-child(5)
+  .sipstpswp .dataTable tr th:nth-child(3),.sipstpswp .dataTable tr th:nth-child(2),.transaction .dataTable tr th:nth-child(3) ,.transaction .dataTable tr th:nth-child(2) ,.portfolio tr th,.foliod tr th, .portfolio .dataTable tr th,.taxsaving .dataTable tr th:nth-child(1),.taxsaving .dataTable tr th:nth-child(2),.sipstpswp .dataTable tr th:nth-child(1), .sipstpswp .dataTable tr th:nth-child(5),.clientmap .dataTable tr th:nth-child(2),.clientmap .dataTable tr th:nth-child(4),.clientmap .dataTable tr th:nth-child(5)
   {
     min-width: 144px;
   }

@@ -16,6 +16,7 @@ import Tax_Saving_Investment from "./pages/tax-saving-investment";
 import Dividend from "./pages/dividend";
 import Transaction from "./pages/transaction";
 import Portfolio from "./pages/portfolio";
+import Folio_Details from "./pages/folio-details";
 const App = () => {
 
   return (
@@ -35,6 +36,7 @@ const App = () => {
           <Route  element={<Wrap Component={Dividend} />} path="/dividend"/>
           <Route  element={<Wrap Component={Transaction} />} path="/transaction"/>
           <Route  element={<Wrap Component={Portfolio} />} path="/portfolio"/>
+          <Route  element={<Wrap Component={Folio_Details} />} path="/folio-details"/>
           <Route path="/login" element={<Login />} />
     
          
