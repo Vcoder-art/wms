@@ -52,18 +52,15 @@ const Folio_Details = () => {
                         </div>
 
                         </div>
-                        <div className="folio-details foliod">
+                        <div className="folio-details foliod mb-5">
                         <h3 className="mt-5 text-center">Folio Details</h3>
                         <div className="row  mt-4 shadow-search">
-
                             <div className="col-12 table-responsive">
-                                <h5 className="bb-dot pb-3">Shivam Shrivastav</h5>
+                             <h5 className="bb-dot pb-3">Shivam Shrivastav</h5>
                                <table className="table">
-
                                 <thead>
                                     <tr>
                                         <th>Units</th>
-
                                         <th>Current value</th>
                                         <th>Bank</th>
                                         <th>Account No.</th>

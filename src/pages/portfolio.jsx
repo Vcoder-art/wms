@@ -134,47 +134,63 @@ return (
         SHOW</Link>
       </div>
     </div>
-    <section className="upload-recm mt-5 portfolio">
+    <section className="upload-recm my-5 portfolio">
       <div className="container-fluid">
-        <div className="row">
-          <div className="col-md-12 bg-white p-lg-5 p-4 table-shadow mb-5">
-            <div className='row shadowc p-3 mb-5 bg-hero'>
-              <div className="col-12 table-responsive">
-                <table className="table ">
-                  <thead>
+        <div className="row table-shadow bg-white">
+          <div className="col-md-4 px-4 pt-4 ">
+            <div className='row shadowc px-2 pt-3 pb-2 mb-4 bg-hero'>
+              <div className="col-12 table-responsive ">
+                <table className="table table-bordered">                 
                     <tr>
                       <th>Purchase Cost</th>
-                      <th>Market Value</th>
-                      <th>Day's Change</th>
-                      <th>Dividend</th>
-                      <th>Gain/Loss</th>
-                      <th>CAGR(%)</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    <tr>
+                      <th className="mw-3">:</th>
                       <td>145500</td>
+                      </tr>
+                      <tr>
+                      <th>Market Value</th>
+                      <th>:</th>
                       <td>159625</td>
+                      </tr>
+                      <tr>
+                      <th>Day's Change</th>
+                      <th>:</th>
                       <td>153</td>
+                      </tr>
+                      <tr>
+                      <th>Dividend</th>
+                      <th>:</th>
                       <td>16</td>
+                      </tr>
+                      <tr>
+                      <th>Gain/Loss</th>
+                      <th>:</th>
                       <td>
                         1400 
                         <span>
                           <FaArrowUp className="text-success" />
                         </span>
                       </td>
+                      </tr>
+                      <tr>
+                      <th>CAGR(%)</th>
+                      <th>:</th>
                       <td>40.66</td>
                     </tr>
-                  </tbody>
+                  
+                
+                  
+                 
                 </table>
               </div>
             </div>
-            <div className='row shadowc p-3 mb-5 bg-hero mt-3'>
-              <div className="col-12 table-responsive">
+            </div>
+            <div className="col-md-8 p-4">
+            <div className='row shadowc py-3  bg-hero '>
+              <div className="col-12 table-responsive vertical-scroll">
                 <table className="table ">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
+                  <thead className="sticky bg-white">
+                    <tr >
+                      <th> <span className="ms-2">Name</span></th>
                       <th>Purchase Cost</th>
                       <th>Market Value</th>
                       <th>Gain/Loss</th>
@@ -194,11 +210,50 @@ return (
                       </td>
                       <td>40.66</td>
                     </tr>
+                    <tr>
+                      <td><a href="#">Shivam Shrivastav</a></td>
+                      <td>159625</td>
+                      <td>16</td>
+                      <td>
+                        1400 
+                        <span>
+                          <FaArrowUp className="text-success" />
+                        </span>
+                      </td>
+                      <td>40.66</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#">Shivam Shrivastav</a></td>
+                      <td>159625</td>
+                      <td>16</td>
+                      <td>
+                        1400 
+                        <span>
+                          <FaArrowUp className="text-success" />
+                        </span>
+                      </td>
+                      <td>40.66</td>
+                    </tr>
+                    <tr>
+                      <td><a href="#">Shivam Shrivastav</a></td>
+                      <td>159625</td>
+                      <td>16</td>
+                      <td>
+                        1400 
+                        <span>
+                          <FaArrowUp className="text-success" />
+                        </span>
+                      </td>
+                      <td>40.66</td>
+                    </tr>
                   </tbody>
                 </table>
               </div>
             </div>
-            <div className="">
+            </div>
+            
+            <hr />
+            <div className="col-12 ">
               <MDBDataTable
                 data={data}
                 tableFoot={false}
@@ -207,7 +262,7 @@ return (
             </div>
           </div>
         </div>
-      </div>
+      
     </section>
   </div>
 </main>

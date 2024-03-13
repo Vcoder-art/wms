@@ -771,3 +771,22 @@ color: #fff;
 {
     border-bottom: 2px dotted #6f53dc;
 }
+.mw-3
+{
+    min-width: 3em;
+}
+.table-bordered>:not(caption)>* {
+    border-width: 1px 0;
+    padding: 7px 0px !important;
+}
+
+.vertical-scroll
+{
+    height: 242px;
+    overflow-y: scroll;
+}
+.sticky
+{
+    position: sticky;
+    top: 0;
+}
