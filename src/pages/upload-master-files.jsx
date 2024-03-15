@@ -9,9 +9,7 @@ import { Karvy } from "../upload-folios/karvy";
 import { toast } from "react-hot-toast";
 
 const Upload_Master_Files = () => {
-
-
-   const [inputMessage,setInputMessage] = useState("") 
+  const [inputMessage, setInputMessage] = useState("");
 
   const camsCallback = (json) => {
     const cams = new Cams(json);
@@ -34,7 +32,7 @@ const Upload_Master_Files = () => {
   };
 
   const camsUploader = (e) => {
-    clearFileInput(e)
+    clearFileInput(e);
     const upload = new Upload(e.target.files[0], camsCallback);
     upload.read();
   };
@@ -47,11 +45,11 @@ const Upload_Master_Files = () => {
 
   const clearFileInput = (e) => {
     setInputMessage("Input clear After 10 sec!");
-     setTimeout(() => {
-       e.target.value = null;
-       setInputMessage("")
-     }, 10000);
-  }
+    setTimeout(() => {
+      e.target.value = null;
+      setInputMessage("");
+    }, 10000);
+  };
 
   return (
     <>
@@ -77,7 +75,7 @@ const Upload_Master_Files = () => {
 
             <div className="row justify-content-center mt-5">
               <div className="col-12 col-md-4">
-                <div style={{textAlign:"center"}}>{inputMessage}</div>
+                <div style={{ textAlign: "center" }}>{inputMessage}</div>
 
                 <Tabs
                   defaultActiveKey="cams"
@@ -119,5 +117,4 @@ const Upload_Master_Files = () => {
     </>
   );
 };
-
 export default Upload_Master_Files;

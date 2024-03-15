@@ -47,7 +47,7 @@ const Header = () => {
         </div>
 
          <nav className="header-nav mr-auto">
-          <ul className="d-flex align-items-center">
+          <ul className="d-flex align-items-center justify-content-end">
 
             <li className="nav-item d-block d-lg-none">
               <Link className="nav-link nav-icon search-bar-toggle " to="#">

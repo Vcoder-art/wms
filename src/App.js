@@ -21,6 +21,9 @@ import { useLoader } from "./hooks/Loader";
 import { Http } from "./http";
 import { Routing } from "./utils/routing";
 
+import Transaction from "./pages/transaction";
+import Portfolio from "./pages/portfolio";
+import Folio_Details from "./pages/folio-details";
 const App = () => {
   const loader = useLoader();
   const navigate = useNavigate()
@@ -33,29 +36,17 @@ const App = () => {
         <Loader loader={loader.loader} />
         <Toaster />
         <Routes>
-          <Route element={<Wrap Component={Dashboard} />} path="/" />
-          <Route
-            element={<Wrap Component={Upload_Master_Files} />}
-            path="/upload-master-files"
-          />
-          <Route
-            element={<Wrap Component={Foliocamsmapping} />}
-            path="/foliocamsmapping"
-          />
-          <Route
-            element={<Wrap Component={Foliokarvymapping} />}
-            path="/foliokarvymapping"
-          />
-          <Route element={<Wrap Component={Sip_Stp_Swp} />} path="/sipstpswp" />
-          <Route
-            element={<Wrap Component={Client_Mapping} />}
-            path="/clientmapping"
-          />
-          <Route
-            element={<Wrap Component={Tax_Saving_Investment} />}
-            path="/tax-saving-investments"
-          />
-          <Route element={<Wrap Component={Dividend} />} path="/dividend" />
+          <Route  element={<Wrap Component={Dashboard} />} path="/"/>
+          <Route  element={<Wrap Component={Upload_Master_Files} />} path="/upload-master-files"/>
+          <Route  element={<Wrap Component={Foliocamsmapping} />} path="/foliocamsmapping"/>
+          <Route  element={<Wrap Component={Foliokarvymapping} />} path="/foliokarvymapping"/>
+          <Route  element={<Wrap Component={Sip_Stp_Swp} />} path="/sipstpswp"/>
+          <Route  element={<Wrap Component={Client_Mapping} />} path="/clientmapping"/>
+          <Route  element={<Wrap Component={Tax_Saving_Investment} />} path="/tax-saving-investments"/>
+          <Route  element={<Wrap Component={Dividend} />} path="/dividend"/>
+          <Route  element={<Wrap Component={Transaction} />} path="/transaction"/>
+          <Route  element={<Wrap Component={Portfolio} />} path="/portfolio"/>
+          <Route  element={<Wrap Component={Folio_Details} />} path="/folio-details"/>
           <Route path="/login" element={<Login />} />
           <Route
             path="/upload-master-files-trans"
