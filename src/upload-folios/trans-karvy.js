@@ -1,10 +1,9 @@
 import { Validators } from "./validator";
-import { Http } from "../http";
+import { Http,http } from "../http";
 import toast from "react-hot-toast";
 
 export class TransKarvy extends Validators {
   jsonDataForUpload = [];
-  http = new Http();
   static invalidMessage = "Invalid Trans Karvy File!";
 
   constructor(json) {
@@ -19,24 +18,27 @@ export class TransKarvy extends Validators {
   }
 
   uploadDumpAll(json = this.jsonDataForUpload) {
-    const request = this.http.post(Http.apis.uploadDump);
+    const request = http.post(Http.apis.uploadDump);
     request.setBody({ table: "transkarvy", uploaddata: json });
+    Http.loader(true)
     request.call({
       next: (res) => {
-        console.log(res);
-        // this.uploadFolioKarvy();
+        // console.log(res);
+        this.uploadTransKarvy();
         toast("Successfully Uploaded.");
       },
       error: (error) => {
         toast.error("Failed To Uploaded.");
+        Http.loader(false);
       },
     });
   }
 
-  // uploadFolioKarvy() {
-  //   const request = this.http.post(Http.apis.uploadFolioKarvy);
-  //   request.call({
-  //     next: (res) => {},
-  //   });
-  // }
+  uploadTransKarvy() {
+    const request = http.post(Http.apis.uploadTransKarvy);
+    request.call({
+      next: (res) => Http.loader(false),
+      error:()=> Http.loader(false)
+    });
+  }
 }

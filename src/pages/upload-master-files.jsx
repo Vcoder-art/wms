@@ -1,19 +1,23 @@
-import React from "react";
+import React, { useState } from "react";
 import { FaClipboardCheck, FaUpload } from "react-icons/fa";
 import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import { Fade } from "react-bootstrap";
 import { Upload } from "../uploader/upload";
-import { Cams } from "../validators/cams";
-import { Karvy } from "../validators/karvy";
-import {toast} from "react-hot-toast"
+import { Cams } from "../upload-folios/cams";
+import { Karvy } from "../upload-folios/karvy";
+import { toast } from "react-hot-toast";
 
 const Upload_Master_Files = () => {
+
+
+   const [inputMessage,setInputMessage] = useState("") 
+
   const camsCallback = (json) => {
     const cams = new Cams(json);
     cams.isKeysExist();
     if (cams.valid) {
-      cams.uploadDumpAll()
+      cams.uploadDumpAll();
     } else {
       toast.error(Cams.invalidMessage);
     }
@@ -23,21 +27,31 @@ const Upload_Master_Files = () => {
     const karvy = new Karvy(json);
     karvy.isKeysExist();
     if (karvy.valid) {
-      karvy.uploadDumpAll()
+      karvy.uploadDumpAll();
     } else {
       toast.error(Karvy.invalidMessage);
     }
   };
 
   const camsUploader = (e) => {
+    clearFileInput(e)
     const upload = new Upload(e.target.files[0], camsCallback);
     upload.read();
   };
 
   const karvyUploader = (e) => {
+    clearFileInput(e);
     const upload = new Upload(e.target.files[0], karvyCallback);
     upload.read();
   };
+
+  const clearFileInput = (e) => {
+    setInputMessage("Input clear After 10 sec!");
+     setTimeout(() => {
+       e.target.value = null;
+       setInputMessage("")
+     }, 10000);
+  }
 
   return (
     <>
@@ -52,7 +66,6 @@ const Upload_Master_Files = () => {
                       <span className="page-title-icon bg-gradient-primary text-white me-2">
                         <span>
                           <FaClipboardCheck size="20" />
-                        
                         </span>
                       </span>
                       Upload Master Files
@@ -64,6 +77,8 @@ const Upload_Master_Files = () => {
 
             <div className="row justify-content-center mt-5">
               <div className="col-12 col-md-4">
+                <div style={{textAlign:"center"}}>{inputMessage}</div>
+
                 <Tabs
                   defaultActiveKey="cams"
                   id="uncontrolled-tab-example"

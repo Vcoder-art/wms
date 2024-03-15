@@ -944,3 +944,62 @@ th .sorting {
 {
   color: #6f53dc;
 }
+
+
+#overlay {
+  background: #ffffff;
+  color: #666666;
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  z-index: 5000;
+  top: 0;
+  left: 0;
+  float: left;
+  text-align: center;
+
+  opacity: 0.8;
+}
+.loader
+{
+  position: fixed;
+    left: 0px;
+    top: 50%;
+    width: 100%;
+}
+.mx-144t tr th
+  {
+    min-width: 144px;
+  }
+  .sticky-table
+  {
+    position: sticky;
+    top: 0;
+    background: #fff;
+  }
+  .mx-h-500
+  {
+    height: 300px;
+  }
+  .custom-btnsm {
+   padding: 3px 6px !important;
+    font-size: 8px;
+    border: none;
+}
+.fcm .table>:not(caption)>*>* {
+    font-size: 10px;
+    padding: 6px 0px !important;
+    vertical-align: middle;
+}
+.mx-144t tr th:nth-child(1),.mx-144t tr th:nth-child(2) {
+    min-width: 63px;
+}
+.disabled-btn
+{
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+button
+{
+  border: none;
+}

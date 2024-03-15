@@ -17,7 +17,7 @@
   {
     transform: translate3d(9.727px, 50.9091px, 0px)!important;
   }
-  .taxsaving .dataTable tr th:nth-child(1),.taxsaving .dataTable tr th:nth-child(2),.sipstpswp .dataTable tr th:nth-child(1), .sipstpswp .dataTable tr th:nth-child(5),.clientmap .dataTable tr th:nth-child(2),.clientmap .dataTable tr th:nth-child(4),.clientmap .dataTable tr th:nth-child(5)
+  .mx-144t tr th,.taxsaving .dataTable tr th:nth-child(1),.taxsaving .dataTable tr th:nth-child(2),.sipstpswp .dataTable tr th:nth-child(1), .sipstpswp .dataTable tr th:nth-child(5),.clientmap .dataTable tr th:nth-child(2),.clientmap .dataTable tr th:nth-child(4),.clientmap .dataTable tr th:nth-child(5)
   {
     min-width: 144px;
   }

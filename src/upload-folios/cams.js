@@ -1,11 +1,10 @@
 import { Validators } from "./validator";
-import { Http } from "../http";
+import { Http,http } from "../http";
 import toast from "react-hot-toast";
 
 export class Cams extends Validators {
   jsonDataForUpload = [];
-  static invalidMessage = "Invalid Cams File!"
-  http = new Http();
+  static invalidMessage = "Invalid Cams File!";
 
   constructor(json) {
     super(json[0], {
@@ -19,15 +18,16 @@ export class Cams extends Validators {
   }
 
   uploadDumpAll(json = this.jsonDataForUpload) {
-    const request = this.http.post(Http.apis.uploadDump);
+    const request = http.post(Http.apis.uploadDump);
     request.setBody({ table: "foliocams", uploaddata: json });
+    Http.loader(true);
     request.call({
       next: (res) => {
-        // console.log(res);
         toast("Successfully Uploaded.");
-        this.uploadFolioCams()
+        this.uploadFolioCams();
       },
       error: (error) => {
+        Http.loader(false);
         toast.error("Failed To Uploaded.");
       },
     });
@@ -59,9 +59,30 @@ export class Cams extends Validators {
   }
 
   uploadFolioCams() {
-    const request = this.http.post(Http.apis.uploadFolioCams);
+    const request = http.post(Http.apis.uploadFolioCams);
     request.call({
-      next: (res) => {},
+      next: (res) => {
+        this.newFolioCamsList();
+      },
+      error: () => Http.loader(false),
+    });
+  }
+
+  newFolioCamsList() {
+    const request = http.get(Http.apis.newFolioCamsList);
+    request.call({
+      next: (res) => {
+        if (res.data.newfolios.length > 0) {
+         window.open(
+           "https://be73-122-176-44-236.ngrok-free.app/foliocamsmapping",
+           "_blank"
+         );
+        }
+        Http.loader(false);
+      },
+      error: () => {
+        Http.loader(false);
+      },
     });
   }
 }

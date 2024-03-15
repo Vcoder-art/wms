@@ -1,10 +1,9 @@
 import { Validators } from "./validator";
-import { Http } from "../http";
+import { Http,http } from "../http";
 import toast from "react-hot-toast";
 
 export class TransCams extends Validators {
   jsonDataForUpload = [];
-  http = new Http();
   static invalidMessage = "Invalid Trans Cams File!";
 
   constructor(json) {
@@ -19,24 +18,27 @@ export class TransCams extends Validators {
   }
 
   uploadDumpAll(json = this.jsonDataForUpload) {
-    const request = this.http.post(Http.apis.uploadDump);
+    const request = http.post(Http.apis.uploadDump);
     request.setBody({ table: "transcams", uploaddata: json });
+    Http.loader(true);
     request.call({
       next: (res) => {
         console.log(res);
-        this.uploadTrasnCams();
+        this.uploadTransCams();
         toast("Successfully Uploaded.");
       },
       error: (error) => {
         toast.error("Failed To Uploaded.");
+        Http.loader(false);
       },
     });
   }
 
-  uploadTrasnCams() {
-    const request = this.http.post(Http.apis.uploadTransCams);
+  uploadTransCams() {
+    const request = http.post(Http.apis.uploadTransCams);
     request.call({
-      next: (res) => {},
+      next: (res) => Http.loader(false),
+      error: () => Http.loader(false),
     });
   }
 }

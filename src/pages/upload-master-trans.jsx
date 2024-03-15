@@ -1,14 +1,16 @@
-import React from "react";
+import React,{useState} from "react";
 import { FaClipboardCheck, FaUpload } from "react-icons/fa";
 import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import { Fade } from "react-bootstrap";
 import { Upload } from "../uploader/upload";
-import { TransCams } from "../validators/trans-cams";
-import { TransKarvy } from "../validators/trans-karvy";
+import { TransCams } from "../upload-folios/trans-cams";
+import { TransKarvy } from "../upload-folios/trans-karvy";
 import toast from "react-hot-toast";
 
 const Upload_Master_Files_Trans = () => {
+  const [inputMessage, setInputMessage] = useState("");
+
   const transCamsCallback = (json) => {
     const cams = new TransCams(json);
     cams.isKeysExist();
@@ -30,13 +32,23 @@ const Upload_Master_Files_Trans = () => {
   };
 
   const transCamsUploader = (e) => {
+    clearFileInput(e);
     const upload = new Upload(e.target.files[0], transCamsCallback);
     upload.read();
   };
 
   const transKarvyUploader = (e) => {
+    clearFileInput(e);
     const upload = new Upload(e.target.files[0], transkarvyCallback);
     upload.read();
+  };
+
+  const clearFileInput = (e) => {
+    setInputMessage("Input clear After 10 sec!");
+    setTimeout(() => {
+      e.target.value = null;
+      setInputMessage("");
+    }, 10000);
   };
 
   return (
@@ -60,7 +72,7 @@ const Upload_Master_Files_Trans = () => {
                 </div>
               </div>
             </div>
-
+            <div style={{ textAlign: "center" }}>{inputMessage}</div>
             <div className="row justify-content-center mt-5">
               <div className="col-12 col-md-4">
                 <Tabs

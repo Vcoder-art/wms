@@ -7,6 +7,14 @@ function setApis() {
     uploadFolioCams: "/upload/upload-folio-cams",
     uploadFolioKarvy: "/upload/upload-folio-karvy",
     uploadTransCams: "/upload/upload-trans-cams",
+    uploadTransKarvy: "/upload/upload-trans-karvy",
+    clientMapping: "/mapping/client-mapping",
+    mergeClient: "/mapping/folio-merge-client",
+    newFolioCamsList: "/upload/new-foliocams-list",
+    uploadFolioCamsNew: "/upload/upload-folio-cams-new",
+    showClients: "/mapping/search-client",
+    newFolioKarvyList: "/upload/new-foliokarvy-list",
+    uploadFolioKarvyNew: "/upload/upload-folio-karvy-new",
   });
 }
 

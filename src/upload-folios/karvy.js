@@ -1,10 +1,9 @@
 import { Validators } from "./validator";
-import { Http } from "../http";
+import { Http,http } from "../http";
 import toast from "react-hot-toast";
 
 export class Karvy extends Validators {
   jsonDataForUpload = [];
-  http = new Http();
   static invalidMessage = "Invalid Karvy File!";
 
   constructor(json) {
@@ -18,8 +17,9 @@ export class Karvy extends Validators {
   }
 
   uploadDumpAll(json = this.jsonDataForUpload) {
-    const request = this.http.post(Http.apis.uploadDump);
+    const request = http.post(Http.apis.uploadDump);
     request.setBody({ table: "foliokarvy", uploaddata: json });
+    Http.loader(true);
     request.call({
       next: (res) => {
         toast("Successfully Uploaded.");
@@ -27,14 +27,35 @@ export class Karvy extends Validators {
       },
       error: (error) => {
         toast.error("Failed To Uploaded.");
+        Http.loader(false);
       },
     });
   }
 
   uploadFolioKarvy() {
-    const request = this.http.post(Http.apis.uploadFolioKarvy);
+    console.log("running");
+    const request = http.post(Http.apis.uploadFolioKarvy);
     request.call({
-      next: (res) => {},
+      next: (res) =>this.newFolioKarvyList(),
+      error: () => Http.loader(false),
+    });
+  }
+
+  newFolioKarvyList() {
+    const request = http.get(Http.apis.newFolioKarvyList);
+    request.call({
+      next: (res) => {
+        if (res.data.newfolios.length > 0) {
+          window.open(
+            "https://be73-122-176-44-236.ngrok-free.app/foliokarvymapping",
+            "_blank"
+          );
+        }
+        Http.loader(false);
+      },
+      error: () => {
+        Http.loader(false);
+      },
     });
   }
 }
