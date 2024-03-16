@@ -47,7 +47,7 @@ export class Karvy extends Validators {
       next: (res) => {
         if (res.data.newfolios.length > 0) {
           window.open(
-            "https://be73-122-176-44-236.ngrok-free.app/foliokarvymapping",
+            "https://55bf-122-176-44-236.ngrok-free.app/foliokarvymapping",
             "_blank"
           );
         }

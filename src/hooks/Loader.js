@@ -1,7 +1,7 @@
-import { createContext, useState } from "react";
+import { useState } from "react";
 
 export function useLoader() {
-  const [loader, setLoader] = useState(false);
+  const [loader, setLoader] = useState(true);
   return {
     loader,
     setLoader,

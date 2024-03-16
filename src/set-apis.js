@@ -15,6 +15,9 @@ function setApis() {
     showClients: "/mapping/search-client",
     newFolioKarvyList: "/upload/new-foliokarvy-list",
     uploadFolioKarvyNew: "/upload/upload-folio-karvy-new",
+    getFamilySnapshot: "/portfolio/get-family-snapshot",
+    getFamilyPortfolio: "/portfolio/get-family-portfolio",
+    getDetailedPortfolio: "/portfolio/get-detailed-portfolio"
   });
 }
 

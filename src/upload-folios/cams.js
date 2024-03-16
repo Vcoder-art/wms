@@ -20,7 +20,7 @@ export class Cams extends Validators {
   uploadDumpAll(json = this.jsonDataForUpload) {
     const request = http.post(Http.apis.uploadDump);
     request.setBody({ table: "foliocams", uploaddata: json });
-    Http.loader(true);
+    Http.loader(true)
     request.call({
       next: (res) => {
         toast("Successfully Uploaded.");
@@ -74,7 +74,7 @@ export class Cams extends Validators {
       next: (res) => {
         if (res.data.newfolios.length > 0) {
          window.open(
-           "https://be73-122-176-44-236.ngrok-free.app/foliocamsmapping",
+           "https://55bf-122-176-44-236.ngrok-free.app/foliocamsmapping",
            "_blank"
          );
         }
