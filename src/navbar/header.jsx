@@ -39,27 +39,27 @@ const Header = () => {
         </div>
 
         <div className="search-bar ms-auto">
-          <form className="search-form d-flex align-items-center" method="POST" action="#">
+          {/* <form className="search-form d-flex align-items-center" method="POST" action="#">
             <input type="text" name="query" placeholder="Search" title="Enter search keyword" />
             <button type="submit" title="Search"> <FaSearch /></button>
 
-          </form>
+          </form> */}
         </div>
 
          <nav className="header-nav mr-auto">
           <ul className="d-flex align-items-center justify-content-end">
 
-            <li className="nav-item d-block d-lg-none">
+            {/* <li className="nav-item d-block d-lg-none">
               <Link className="nav-link nav-icon search-bar-toggle " to="#">
                 <i className="bi bi-search"></i>
               </Link>
-            </li>
+            </li> */}
            <li className="nav-item dropdown">
            <Dropdown>
-           <Dropdown.Toggle className="nav-link nav-icon bg-white border-0" id="dropdown-basic1">
+           {/* <Dropdown.Toggle className="nav-link nav-icon bg-white border-0" id="dropdown-basic1">
            <FaBell className="2x" />
                 <span className="badge bg-primary badge-number text-white">4</span>
-        </Dropdown.Toggle>
+        </Dropdown.Toggle> */}
              
  {/* ======Notifications ======= */}
  <Notifications/>
@@ -69,10 +69,10 @@ const Header = () => {
             </li>
             <li className="nav-item dropdown pe-3">
             <Dropdown>
-           <Dropdown.Toggle className="nav-link nav-profile d-flex align-items-center pe-0" id="dropdown-basic">
+           {/* <Dropdown.Toggle className="nav-link nav-profile d-flex align-items-center pe-0" id="dropdown-basic">
            <img src={profileimg} alt="Profile" className="rounded-circle" />
                 <span className="d-none d-md-block  ps-2">Shivam</span>
-        </Dropdown.Toggle>
+        </Dropdown.Toggle> */}
         {/* ======Profile Dropdown ======= */}
         <Profile_Dropdown/>
 

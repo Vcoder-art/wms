@@ -1,6 +1,6 @@
 export const columns = [
   {
-    label: "Scheme/Company",
+    label: <span className="ms-3"> Scheme/Company</span>,
     field: "scheme",
     sort: "asc",
     width: "500",
@@ -48,7 +48,7 @@ export const columns = [
     width: 200,
   },
   {
-    label: "Absolute Return %",
+    label: "Abs Return%",
     field: "absolute",
     sort: "asc",
     width: 200,
@@ -60,16 +60,3 @@ export const columns = [
     width: 200,
   },
 ];
-
-export const totalrow =   {
-    scheme: <b className="ms-3">Total</b>,
-    folio: " ",
-    balance_unit: " ",
-    purchase: <b>150006</b>,
-    current_nav: "",
-    current_value: <b>4999.1</b>,
-    gain_loss: <b>4150</b>,
-    days: "",
-    absolute_return: "",
-    cagr: <b>40.55</b>,
-  }

@@ -1,0 +1,101 @@
+import {toast} from "react-hot-toast";
+import { Http, http } from "../http";
+
+export class DataManagement {
+  static getClientDetails(
+    { Pan, Name },
+    setClientDetails,
+    getFullFolioDetails
+  ) {
+    const request = http.post(Http.apis.getClientDetails);
+    request.setBody({
+      pan: Pan,
+      name: Name,
+    });
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        setClientDetails(
+          DataManagement.transform(res.data.alldata, getFullFolioDetails)
+        );
+        Http.loader(false);
+      },
+      error: (error) => {
+        setClientDetails([]);
+        Http.loader(false);
+      },
+    });
+  }
+
+  static transform(data, getFullFolioDetails) {
+    data.forEach((el) => {
+      el.SCHEME_NAME = (
+        <span
+          className="text-primary ps-2"
+          role="button"
+          onClick={() => {
+            sessionStorage.setItem("transaction", JSON.stringify(el));
+            window.open("/transaction-detail-report", "_blank");
+          }}
+        >
+          {el.SCHEME}
+        </span>
+      );
+
+      el.FOLIO_NAME = (
+        <span
+          className="text-primary ps-2"
+          role="button"
+          onClick={() => getFullFolioDetails(el)}
+        >
+          {el.FOLIO}
+        </span>
+      );
+    });
+    return data;
+  }
+
+  static getFullFolioDetails(data, setFullFolioDetails, setPopup) {
+    const request = http.post(Http.apis.getFullFolioDetails);
+    request.setBody({
+      rta: data.RTA,
+      folio: data.FOLIO,
+      product: data.PRODCODE,
+    });
+
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        setFullFolioDetails(res.data.data);
+        setPopup(true);
+        Http.loader(false);
+      },
+      error: (error) => {
+        setFullFolioDetails("");
+        Http.loader(false);
+      },
+    });
+  }
+
+  static getShortFolioDetail(folio, setShortFolioDetails, getFullFolioDetails) {
+    const request = http.post(Http.apis.folioShortDetail);
+    request.setBody({
+      searchvalue: folio.trim(),
+    });
+
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        setShortFolioDetails(
+          DataManagement.transform(res.data.alldata, getFullFolioDetails)
+        );
+        Http.loader(false);
+      },
+      error: (error) => {
+        setShortFolioDetails([]);
+        toast.error("Not Found!")
+        Http.loader(false);
+      },
+    });
+  }
+}

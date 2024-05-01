@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 export function useLoader() {
-  const [loader, setLoader] = useState(true);
+  const [loader, setLoader] = useState(false);
   return {
     loader,
     setLoader,

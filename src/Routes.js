@@ -1,4 +1,4 @@
-import { Routes, Route} from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Sip_Stp_Swp from "./pages/sip_stp_swp";
 import Client_Mapping from "./pages/client-mapping";
 import Tax_Saving_Investment from "./pages/tax-saving-investment";
@@ -13,10 +13,41 @@ import Upload_Master_Files_Trans from "./pages/upload-master-trans";
 import Transaction from "./pages/transaction";
 import Portfolio from "./pages/portfolio";
 import Folio_Details from "./pages/folio-details";
+import AUMUploadFiles from "./pages/aum-upload-files";
+import FolioTransCamsMapping from "./pages/folio-trans-cams-mapping";
+import FolioTransKarvyMapping from "./pages/folio-trans-karvy-mapping";
+import Portfolio_Detail_Report from "./pages/portfolio-detail-report";
+import Data_Management from "./pages/data-management";
+import Aum_Listing from "./pages/aum-listing";
+import Reconciliation_Listing from "./pages/reconciliation-listing";
+import Transaction_Detail_Report from "./pages/transaction-details-report";
 
 const ApplicationRoutes = () => {
   return (
     <Routes>
+      <Route
+        element={<Transaction_Detail_Report />}
+        path="/transaction-detail-report"
+      />
+      <Route
+        element={<Reconciliation_Listing />}
+        path="/reconciliation-listing"
+      />
+      <Route element={<Aum_Listing />} path="/aum-listing" />
+      <Route element={<Data_Management />} path="/data-management" />
+      <Route
+        element={<Portfolio_Detail_Report />}
+        path="/portfolio-detail-report"
+      />
+      <Route
+        element={<FolioTransKarvyMapping />}
+        path="/foliotranskarvymapping"
+      />
+      <Route
+        element={<FolioTransCamsMapping />}
+        path="/foliotranscamsmapping"
+      />
+      <Route element={<AUMUploadFiles />} path="/aum-upload-files" />
       <Route element={<Dashboard />} path="/" />
       <Route element={<Upload_Master_Files />} path="/upload-master-files" />
       <Route element={<Foliocamsmapping />} path="/foliocamsmapping" />

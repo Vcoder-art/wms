@@ -14,6 +14,7 @@ const App = () => {
   const navigate = useNavigate();
   Http.loader = loader.setLoader;
   Routing.navigate = navigate;
+  
   return   <Main loader={loader.loader}/>;
 };
 

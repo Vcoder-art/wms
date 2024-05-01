@@ -1,7 +1,8 @@
-import React, { useState } from "react";
-import { FaArrowUp, FaChartLine } from "react-icons/fa";
+import React, { useEffect, useState } from "react";
+import { FaArrowDown, FaArrowUp, FaChartLine } from "react-icons/fa";
 import { MDBDataTable } from "mdbreact";
 import { columns, PortfolioController } from "../portfolio";
+import Select from "react-select";
 
 const data = {
   columns,
@@ -9,20 +10,73 @@ const data = {
 };
 
 const Portfolio = () => {
-  const [applicant, setApplicant] = useState("");
   const [familySnapshot, setFamilySnapshot] = useState("");
   const [familyPortfolio, setFamilyPortfolio] = useState([]);
-  const [detailedPortfolio, setDetailedPortfolio] = useState(data);
+  const [equityWisedData, setEquityWisedData] = useState(data);
+  const [debtWisedData, setDebtWisedData] = useState(data);
+  const [otherWisedData, setOtherWisedData] = useState(data); 
+  const [equityTotal, setEquityTotal] = useState("");
+  const [debtTotal, setDebtTotal] = useState("");
+  const [otherTotal,setOtherTotal] = useState("")
+  
+  const [portfolioTotal, setPortfolioTotal] = useState("");
+
+  //dropdown related states
+  const [nameOrPanList, setNameOrPanList] = useState([]);
+  const [applicant, setApplicant] = useState("");
+  const [nameOrPanValue, setNameOrPanValue] = useState("");
+
+  //showing message top on table
+  const [showingName, setShowingName] = useState("");
+
+  useEffect(() => {
+    if (applicant) {
+      const time = setTimeout(() => {
+        //api call and set setNameOrPanList
+        PortfolioController.searchNameOrPan(applicant, setNameOrPanList);
+      }, 500);
+      return () => clearTimeout(time);
+    }
+  }, [applicant]);
 
   const onShow = () => {
-    PortfolioController.getFamilySnapshot(setFamilySnapshot);
-    PortfolioController.getFamilyPortfolio(setFamilyPortfolio);
-    PortfolioController.getDetailedPortfolio(handleDetailedPortfolio);
+    setShowingName(nameOrPanValue.label);
+    PortfolioController.getFamilySnapshot(
+      nameOrPanValue.value,
+      setFamilySnapshot
+    );
+    PortfolioController.getFamilyPortfolio(
+      nameOrPanValue.value,
+      setFamilyPortfolio
+    );
+    PortfolioController.getDetailedPortfolio(
+      nameOrPanValue.value,
+      handleDetailedPortfolio,
+      false
+    );
   };
 
-  const handleDetailedPortfolio = (data) => {
-    setDetailedPortfolio({ ...detailedPortfolio, rows: data });
+  const handleDetailedPortfolio = (data, total) => {
+    setEquityWisedData({ ...equityWisedData, rows: data.equity.data });
+    setDebtWisedData({ ...debtWisedData, rows: data.debt.data });
+    setOtherWisedData({ ...otherWisedData, rows: data.other.data });
+    setEquityTotal(data.equity.total)
+    setDebtTotal(data.debt.total)
+    setOtherTotal(data.other.total)
+    // setDetailedPortfolio({ ...detailedPortfolio, rows: data.rows });
+    setPortfolioTotal(total);
   };
+
+  const loadPortfolioDetailed = (el) => {
+    if (el.Pan) {
+      setShowingName(`${el.Name}/${el.Pan}`);
+    } else {
+      setShowingName(`${el.Name}/${el.Gpan}`);
+    }
+    PortfolioController.getDetailedPortfolio(el, handleDetailedPortfolio, true);
+  };
+
+
 
   return (
     <>
@@ -51,28 +105,34 @@ const Portfolio = () => {
               <label htmlFor="applicant">
                 <b>Applicant</b>
               </label>
-              <input
-                type="text"
-                className="form-control"
-                value={applicant}
-                onChange={(e) => setApplicant(e.target.value)}
+              <Select
+                onInputChange={(e) => setApplicant(e)}
+                inputValue={applicant}
+                options={nameOrPanList}
+                value={nameOrPanValue}
+                onChange={(e) => setNameOrPanValue(e)}
               />
             </div>
-            <div className="col-12 col-md-4 mt-lg-0 mt-3">
+            {/* <div className="col-12 col-md-4 mt-lg-0 mt-3">
               <label htmlFor="applicant">
                 <b>Category</b>
               </label>
-              <select class="form-select" aria-label="Default select example">
-                <option selected>All</option>
+              <select
+                defaultValue={"1"}
+                className="form-select"
+                aria-label="Default select example"
+              >
+                <option>All</option>
                 <option value="1">One</option>
                 <option value="2">Two</option>
                 <option value="3">Three</option>
               </select>
-            </div>
+            </div> */}
             <div className="col-12 col-md-2 align-self-center mt-4">
               <button
                 onClick={onShow}
                 className="bg-gradient-primary text-white p-2 custom-button padding-btn "
+                disabled={!nameOrPanValue}
               >
                 SHOW
               </button>
@@ -85,42 +145,44 @@ const Portfolio = () => {
                   <div className="col-md-4 px-4 pt-4 ">
                     <div className="row shadowc px-2 pt-3 pb-2 mb-4 bg-hero">
                       <div className="col-12 table-responsive ">
-                        <table className="table table-bordered">
-                          <tr>
-                            <th>Purchase Cost</th>
-                            <th className="mw-3">:</th>
-                            <td>{familySnapshot.Totalpurchase}</td>
-                          </tr>
-                          <tr>
-                            <th>Market Value</th>
-                            <th>:</th>
-                            <td>{familySnapshot.Totalmarketvalue}</td>
-                          </tr>
-                          <tr>
-                            <th>Day's Change</th>
-                            <th>:</th>
-                            <td>{familySnapshot.Finaldays}</td>
-                          </tr>
-                          <tr>
-                            <th>Dividend</th>
-                            <th>:</th>
-                            <td>{familySnapshot.Dividend}</td>
-                          </tr>
-                          <tr>
-                            <th>Gain/Loss</th>
-                            <th>:</th>
-                            <td>
-                              {familySnapshot.Gainloss}
-                              <span>
-                                <FaArrowUp className="text-success" />
-                              </span>
-                            </td>
-                          </tr>
-                          <tr>
-                            <th>CAGR(%)</th>
-                            <th>:</th>
-                            <td>{familySnapshot.Finalcagr}</td>
-                          </tr>
+                        <table className="table">
+                          <tbody>
+                            <tr>
+                              <th>Purchase Cost</th>
+                              <th className="mw-3">:</th>
+                              <td>{familySnapshot.Totalpurchase}</td>
+                            </tr>
+                            <tr>
+                              <th>Market Value</th>
+                              <th>:</th>
+                              <td>{familySnapshot.Totalmarketvalue}</td>
+                            </tr>
+                            <tr>
+                              <th>Day's Change</th>
+                              <th>:</th>
+                              <td>{familySnapshot.Finaldays}</td>
+                            </tr>
+                            <tr>
+                              <th>Dividend</th>
+                              <th>:</th>
+                              <td>{familySnapshot.Dividend}</td>
+                            </tr>
+                            <tr>
+                              <th>Gain/Loss</th>
+                              <th>:</th>
+                              <td>
+                                {familySnapshot.Gainloss}
+                                <span>
+                                  <FaArrowUp className="text-success" />
+                                </span>
+                              </td>
+                            </tr>
+                            <tr>
+                              <th>CAGR(%)</th>
+                              <th>:</th>
+                              <td>{familySnapshot.Finalcagr}</td>
+                            </tr>
+                          </tbody>
                         </table>
                       </div>
                     </div>
@@ -146,7 +208,15 @@ const Portfolio = () => {
                                 return (
                                   <tr key={i}>
                                     <td>
-                                      <a href="#">{el.Name}</a>
+                                      <a
+                                        href="#"
+                                        className="ms-2 text-primary"
+                                        onClick={() =>
+                                          loadPortfolioDetailed(el)
+                                        }
+                                      >
+                                        {el.Name}
+                                      </a>
                                     </td>
                                     <td>{el.Totalpurchase}</td>
                                     <td>{el.TotalMarketValue}</td>
@@ -167,12 +237,185 @@ const Portfolio = () => {
                   </div>
 
                   <hr />
-                  <div className="col-12 ">
-                    <MDBDataTable
-                      data={detailedPortfolio}
-                      tableFoot={false}
-                      responsive
-                    />
+                  <span>
+                    <b>{showingName}</b>
+                  </span>
+                  <div className="col-12 portfolio port-vertical">
+                    {equityWisedData.rows.length > 0 && (
+                      <>
+                        <span className="text-b">Equity</span>
+                        <MDBDataTable
+                          data={equityWisedData}
+                          tablefoot="false"
+                          responsive
+                          paging={false}
+                        />
+
+                        <div className="row portfolio2 py-3">
+                          <div className="col-5">
+                            <span className="ms-2">Total</span>
+                          </div>
+
+                          <div className="col-2 ">
+                            <span className="ps-5 ms-4">
+                              <span>&#8377;</span>
+                              {equityTotal.purchase.toFixed(2)}
+                            </span>
+                          </div>
+                          <div className="col-1"></div>
+                          <div className="col-2 ps-5">
+                            <span>
+                              <span>&#8377;</span>
+                              {equityTotal.marketValue.toFixed(2)}
+                            </span>
+                          </div>
+                          <div className="col-2">
+                            <span>
+                              <span>&#8377;</span>
+                              {equityTotal.gainLoss.toFixed(2)}
+                              <span>
+                                {parseInt(equityTotal.gainLoss) > 0 ? (
+                                  <FaArrowUp className="text-success" />
+                                ) : (
+                                  <FaArrowDown className="text-danger" />
+                                )}
+                              </span>
+                            </span>
+                          </div>
+                        </div>
+                      </>
+                    )}
+
+                    {debtWisedData.rows.length > 0 && (
+                      <>
+                        <span className="text-b">Debt</span>
+                        <MDBDataTable
+                          data={debtWisedData}
+                          tablefoot="false"
+                          responsive
+                          paging={false}
+                        />
+
+                        <div className="row portfolio2 py-3">
+                          <div className="col-5">
+                            <span className="ms-2">Total</span>
+                          </div>
+
+                          <div className="col-2 ">
+                            <span className="ps-5 ms-4">
+                              <span>&#8377;</span>
+                              {debtTotal.purchase.toFixed(2)}
+                            </span>
+                          </div>
+                          <div className="col-1"></div>
+                          <div className="col-2 ps-5">
+                            <span>
+                              <span>&#8377;</span>
+                              {debtTotal.marketValue.toFixed(2)}
+                            </span>
+                          </div>
+                          <div className="col-2">
+                            <span>
+                              <span>&#8377;</span>
+                              {debtTotal.gainLoss.toFixed(2)}
+                              <span>
+                                {parseInt(debtTotal.gainLoss) > 0 ? (
+                                  <FaArrowUp className="text-success" />
+                                ) : (
+                                  <FaArrowDown className="text-danger" />
+                                )}
+                              </span>
+                            </span>
+                          </div>
+                        </div>
+                      </>
+                    )}
+
+                    {otherWisedData.rows.length > 0 && (
+                      <>
+                        <span className="text-b">other</span>
+                        <MDBDataTable
+                          data={otherWisedData}
+                          tablefoot="false"
+                          responsive
+                          paging={false}
+                        />
+                        <div className="row portfolio2 py-3">
+                          <div className="col-5">
+                            <span className="ms-2">Total</span>
+                          </div>
+
+                          <div className="col-2 ">
+                            <span className="ps-5 ms-4">
+                              <span>&#8377;</span>
+                              {otherTotal.purchase.toFixed(2)}
+                            </span>
+                          </div>
+                          <div className="col-1"></div>
+                          <div className="col-2 ps-5">
+                            <span>
+                              <span>&#8377;</span>
+                              {otherTotal.marketValue.toFixed(2)}
+                            </span>
+                          </div>
+                          <div className="col-2">
+                            <span>
+                              <span>&#8377;</span>
+                              {otherTotal.gainLoss.toFixed(2)}
+                              <span>
+                                {parseInt(otherTotal.gainLoss) > 0 ? (
+                                  <FaArrowUp className="text-success" />
+                                ) : (
+                                  <FaArrowDown className="text-danger" />
+                                )}
+                              </span>
+                            </span>
+                          </div>
+                        </div>
+                      </>
+                    )}
+
+                    <div className="table-responsive">
+                      <table className="table">
+                        <tbody>
+                          <tr className="bg-total bg-black">
+                            <th>
+                              <span className="ms-2"></span>
+                            </th>
+                            <th> Purchase</th>
+                            <th>Market Value</th>
+                            <th> Gain/Loss</th>
+                            <th>Cagr Value</th>
+                          </tr>
+                          <tr className="">
+                            <th>
+                              <span className="ms-2">Total</span>
+                            </th>
+                            <th>
+                              <span>&#8377;</span>
+                              {portfolioTotal.totalPurchase}
+                            </th>
+                            <th>
+                              <span>&#8377;</span>
+                              {portfolioTotal.totalMarketValue}
+                            </th>
+                            <th>
+                              <span>&#8377;</span>
+                              {portfolioTotal.gainLoss}
+                              <span>
+                                {parseInt(portfolioTotal.gainLoss) > 0 ? (
+                                  <FaArrowUp className="text-success" />
+                                ) : (
+                                  <FaArrowDown className="text-danger" />
+                                )}
+                              </span>
+                            </th>
+
+                            <th>{portfolioTotal.cagr}</th>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 </div>
               </div>

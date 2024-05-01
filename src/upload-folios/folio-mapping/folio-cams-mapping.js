@@ -68,7 +68,7 @@ export class FolioCamsMapping extends Validators {
   }
 
   static merge(body, callBack) {
-    const request = http.post(Http.apis.mergeClient);
+    const request = http.post(Http.apis.folioMergeClient);
     request.setBody(body);
     Http.loader(true);
     request.call({

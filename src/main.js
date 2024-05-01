@@ -14,13 +14,13 @@ const Main = ({loader}) => {
       <Toaster />
       {pathname !== "/login" && (
         <>
-          {/* <Header />
-          <Sidebar /> */}
+          <Header />
+          <Sidebar />
         </>
       )}
 
       <ApplicationRoutes />
-      {/* {pathname !== "/login" && <Footer />} */}
+      {pathname !== "/login" && <Footer />}
     </>
   );
 };

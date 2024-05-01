@@ -7,7 +7,7 @@ import toast from "react-hot-toast";
 import { columns } from "../client-mapping/table-columns";
 
 const Client_Mapping = () => {
-  const [applicant, setApplicant] = useState("wani");
+  const [applicant, setApplicant] = useState("");
   const [pan, setPan] = useState("");
   const [fromDate, setFromDate] = useState("2017-01-01");
   const [toDate, setToDate] = useState(
@@ -48,7 +48,10 @@ const Client_Mapping = () => {
       mergingIds.splice(existingIndex, 1);
       setCheckedList([...checkedList]);
     } else {
-      const item = { label: `${el.NAME}/${el.ADDRESS}`, value: el._id };
+      const item = {
+        label: `${el.NAME} - ${el.PAN} - ${el.ADDRESS}`,
+        value: el._id,
+      };
       checkedList.push(item);
       mergingIds.push(el._id);
       setCheckedList([...checkedList]);
@@ -164,10 +167,10 @@ const Client_Mapping = () => {
             </div>
 
             <div className="row bg-white p-3 shadow-search mb-5">
-              <div className="col-12 col-md-4">
+              <div className="col-12 col-md-6">
                 <Select options={checkedList} onChange={handleSelect} />
               </div>
-              <div className="col-12 col-md-8">
+              <div className="col-12 col-md-6">
                 <button className="text-white  custom-button  btn btn-success ms-0 ms-lg-3 col-12 col-md-3 mt-3 mt-lg-0" onClick={submitMergeRequest} disabled={!body}>
                   UPDATE
                 </button>

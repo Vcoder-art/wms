@@ -20,7 +20,7 @@ export class TransKarvy extends Validators {
   uploadDumpAll(json = this.jsonDataForUpload) {
     const request = http.post(Http.apis.uploadDump);
     request.setBody({ table: "transkarvy", uploaddata: json });
-    Http.loader(true)
+    Http.loader(true);
     request.call({
       next: (res) => {
         // console.log(res);
@@ -37,8 +37,26 @@ export class TransKarvy extends Validators {
   uploadTransKarvy() {
     const request = http.post(Http.apis.uploadTransKarvy);
     request.call({
-      next: (res) => Http.loader(false),
-      error:()=> Http.loader(false)
+      next: (res) => this.folioTransKarvyList(),
+      error: () => Http.loader(false),
+    });
+  }
+
+  folioTransKarvyList() {
+    const request = http.get(Http.apis.folioTransKarvyList);
+    request.call({
+      next: (res) => {
+        if (res.data.newfolios.length > 0) {
+          window.open(
+            "http://wmsfrontendnew.s3-website-ap-southeast-1.amazonaws.com/foliotranskarvymapping",
+            "_blank"
+          );
+        }
+        Http.loader(false);
+      },
+      error: (error) => {
+        Http.loader(false);
+      },
     });
   }
 }

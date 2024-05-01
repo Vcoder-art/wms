@@ -74,7 +74,7 @@ export class Cams extends Validators {
       next: (res) => {
         if (res.data.newfolios.length > 0) {
          window.open(
-           "https://55bf-122-176-44-236.ngrok-free.app/foliocamsmapping",
+           "http://wmsfrontendnew.s3-website-ap-southeast-1.amazonaws.com/foliocamsmapping",
            "_blank"
          );
         }

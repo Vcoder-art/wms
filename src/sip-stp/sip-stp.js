@@ -1,0 +1,68 @@
+import { Http, http } from "../http";
+import { toast } from "react-hot-toast";
+
+export class SipStpController {
+
+  static getAllData = ({ fromDate, toDate, transType }, setClientList) => {
+    const fromIsoDate = new Date(fromDate).toISOString();
+    const toIsoDate = new Date(toDate).toISOString();
+
+    const request = http.post(Http.apis.getAllSipStp);
+    request.setBody({
+      startDate: fromIsoDate,
+      endDate: toIsoDate,
+      trans_type: transType,
+    });
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        setClientList(
+          res.data.data,
+          SipStpController.totalCountOfAmountOfAllData(res.data.data)
+        );
+        Http.loader(false);
+      },
+      error: (error) => {
+        toast.error("data not found!");
+        setClientList([],0);
+        Http.loader(false);
+      },
+    });
+  };
+
+  static getClientWiseData = (
+    { fromDate, toDate, clientTransType, client },
+    setClientWiseList
+  ) => {
+    const fromIsoDate = new Date(fromDate).toISOString();
+    const toIsoDate = new Date(toDate).toISOString();
+
+    const request = http.post(Http.apis.getSipStpClientWise);
+    request.setBody({
+      startDate: fromIsoDate,
+      endDate: toIsoDate,
+      pan: client.Pan,
+      name: client.Name,
+      trans_type: clientTransType,
+    });
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        setClientWiseList(res.data.data);
+        Http.loader(false);
+      },
+      error: (error) => {
+        toast.error("data not found!");
+        Http.loader(false);
+      },
+    });
+  };
+
+  static totalCountOfAmountOfAllData(data) {
+    let count = 0;
+    data.forEach(el => {
+      count += el.AMOUNT; 
+    })
+    return count;
+  }
+}

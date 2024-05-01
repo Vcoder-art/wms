@@ -1,9 +1,10 @@
 @import url(https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap);
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 :root {
 scroll-behavior: smooth;
 }
 body {
-font-family: 'DM Sans', sans-serif !important;
+  font-family: "Poppins", sans-serif;
 background: #f5f5f5;
 color: #444444;
 }
@@ -14,6 +15,11 @@ text-decoration: none;
 a:hover {
 color: #717ff5;
 text-decoration: none;
+}
+.text-b
+{
+color: #012970;
+    font-weight: 600;
 }
 .text-bluec {
 color: #3f51b5;
@@ -646,7 +652,7 @@ justify-content: end !important;
 }
 .table>:not(caption)>*>* { 
 font-size: 15px;
-padding: 18px 0px !important;
+/* padding: 12px 0px ; */
 }
 th .sorting {
 font-weight: 500;
@@ -762,10 +768,21 @@ border-radius: 10px;
 {
 color: #6f53dc;
 }
-.portfolio .dataTable tr:nth-last-child(1)
+.portfolio .dataTable thead,.bg-total
 {
 background: #6f53dc;
 color: #fff;
+position: sticky;
+   
+    top: 0;
+}
+.portfolio tr td
+{
+  margin-left: 1rem;
+}
+.dataTable thead:nth-child(1)
+{
+    display: none;
 }
 .bb-dot
 {
@@ -782,11 +799,116 @@ color: #fff;
 
 .vertical-scroll
 {
-    height: 242px;
+    height: 236px;
     overflow-y: scroll;
 }
 .sticky
 {
     position: sticky;
     top: 0;
+}
+
+#overlay {
+  background: #ffffff;
+  color: #666666;
+  position: fixed;
+  height: 100%;
+  width: 100%;
+  z-index: 5000;
+  top: 0;
+  left: 0;
+  float: left;
+  text-align: center;
+
+  opacity: 0.8;
+}
+.loader
+{
+  position: fixed;
+    left: 0px;
+    top: 50%;
+    width: 100%;
+}
+.portfolio .dataTable tr th:nth-child(1)
+  {
+    min-width: 300px;
+  }
+  .portfolio .dataTable tr th
+  {
+    min-width: 140px;
+  }
+  button
+  {
+    border: none;
+  }
+  .port-vertical .table-responsive:nth-child(1)
+  {
+   height: 400px;
+  }
+  .portfolio2 span
+  {
+    font-weight: 600;
+  }
+   .portfolio3 .table tr th:nth-child(1)
+  {
+    min-width: 300px;
+  }
+  .portfolio3 .table tr th
+  {
+    min-width: 174px;
+  }
+  /* aum */
+.aum-listing .table p
+{
+    font-size: 12px;
+    font-weight:400;
+    margin-bottom: 0px;
+}
+.aum-listing .table-bordered>:not(caption)>*>* {
+    border-width: 1px 1px;
+}
+.aum-listing.shadow-search {
+
+padding: 10px;
+height: 243px;
+    overflow-y: scroll;
+}
+.aum-listing .table-bordered th input
+{
+    border-color: #fff;
+}
+.sticky-aum
+{
+    position: sticky;
+    top: -15px;
+}
+.sticky-bottom
+{
+    position: sticky;
+    bottom: 0px;
+    z-index: 0;
+}
+.ms-2rem {
+    margin-left: 2rem !important;
+}
+.reconciliation td
+{
+    font-size: 12px;
+}
+.p-report
+{
+    padding: 15px 8px !important;
+}
+.grand-total-bg
+{
+    background: #6f53dc;
+    color: #fff;
+}
+td
+{
+font-size: 12px !important;
+}
+th
+{
+  font-size: 14px !important;
 }

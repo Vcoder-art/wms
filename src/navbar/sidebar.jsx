@@ -1,5 +1,5 @@
 import React from "react";
-import { FaChevronUp, FaChevronDown, FaHome, FaUpload } from "react-icons/fa";
+import { FaChevronUp, FaChevronDown, FaHome, FaUpload,FaUser } from "react-icons/fa";
 import { NavLink, Link } from "react-router-dom";
 import {
   FaClipboardCheck,
@@ -85,6 +85,7 @@ const Sidebar = () => {
               </li>
             </ul>
           </li>
+
           <li className="nav-item">
             <NavLink to="/sipstpswp" className="d-flex nav-link-c">
               <span className="menu-icon">
@@ -134,7 +135,7 @@ const Sidebar = () => {
             </NavLink>
           </li>
           <li className="nav-item">
-            <NavLink to="/Data Management" className="d-flex nav-link-c">
+            <NavLink to="/data-management" className="d-flex nav-link-c">
               <span className="menu-icon">
                 <FaDatabase />
               </span>
@@ -149,6 +150,128 @@ const Sidebar = () => {
               <span className="menu-title">Client Mapping</span>
             </NavLink>
           </li>
+
+          <li className="nav-item drop">
+            <Link
+              className="nav-link collapsed navc"
+              onClick={() => {
+                setToggle1(!toggle1);
+              }}
+            >
+              <span className="menu-icon">
+                <FaUser />
+              </span>
+              <span className="ps-3 main-sidenav">AUM Reconciliation </span>
+              <FaChevronDown
+                className={
+                  toggle1 ? "ms-2rem  dshow d-none" : "ms-2rem  dshow "
+                }
+              />
+              <FaChevronUp
+                className={
+                  toggle1
+                    ? "ms-2rem  ddshow collapseshow "
+                    : "ms-2rem  ddshow collapseshow d-none"
+                }
+              />
+            </Link>
+            <ul
+              id="components-nav"
+              className={
+                toggle1 ? `nav-content collapse show` : `nav-content collapse`
+              }
+              data-bs-parent="#sidebar-nav"
+            >
+              <li className="ps-3">
+                <NavLink to="/aum-upload-files" className="nav-link ">
+                  <span className="menu-icon">
+                    <FaUpload className="nav-icon" />
+                  </span>
+                  <span className="ps-2"> AUM Uploading</span>
+                </NavLink>
+              </li>
+              <li className="ps-3">
+                <NavLink to="/aum-listing" activeClassName="nav-link ">
+                  <span className="menu-icon">
+                    {" "}
+                    <BiDetail className="nav-icon" />
+                  </span>
+                  <span className="ps-2">AUM Listing</span>
+                </NavLink>
+              </li>
+              <li className="ps-3">
+                <NavLink
+                  to="/reconciliation-listing"
+                  activeClassName="nav-link "
+                >
+                  <span className="menu-icon">
+                    <BiDetail size={25} />{" "}
+                  </span>
+                  <span className="ps-2">Reconciliation Listing</span>
+                </NavLink>
+              </li>
+            </ul>
+          </li>
+          {/* <li className="nav-item drop">
+            <Link
+              className="nav-link collapsed navc"
+              onClick={() => {
+                setToggle1(!toggle1);
+              }}
+            >
+              <span className="menu-icon">
+                <FaUpload />
+              </span>
+              <span className="ps-3 main-sidenav">AUM Reconciliation </span>
+              <FaChevronDown
+                className={toggle1 ? "ms-8  dshow d-none" : "ms-8  dshow "}
+              />
+              <FaChevronUp
+                className={
+                  toggle1
+                    ? "ms-8  ddshow collapseshow "
+                    : "ms-8  ddshow collapseshow d-none"
+                }
+              />
+            </Link>
+            <ul
+              id="components-nav"
+              className={
+                toggle1 ? `nav-content collapse show` : `nav-content collapse`
+              }
+              data-bs-parent="#sidebar-nav"
+            >
+              <li className="nav-item">
+                <NavLink to="/aum-upload-files" className="d-flex nav-link-c">
+                  <span className="menu-icon">
+                    <RiMapPinUserFill />
+                  </span>
+                  <span className="menu-title">AUM Upload</span>
+                </NavLink>
+              </li>
+
+              <li className="nav-item">
+                <NavLink to="/aum-listing" className="d-flex nav-link-c">
+                  <span className="menu-icon">
+                    <RiMapPinUserFill />
+                  </span>
+                  <span className="menu-title">AUM Listing</span>
+                </NavLink>
+              </li>
+
+              <li className="nav-item">
+                <NavLink
+                  to="/reconciliation-listing"
+                  className="d-flex nav-link-c"
+                >
+                  <span className="menu-icon">
+                    <RiMapPinUserFill />
+                  </span>
+                  <span className="menu-title">Reconciliation Listing</span>
+                </NavLink>
+              </li>
+            </ul>
+          </li> */}
         </ul>
       </aside>
     </>
