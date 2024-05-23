@@ -1,34 +1,45 @@
 export const columns = [
   {
-    name: "SCHEME",
-    sortable: true,
-    selector: (row) => row.SCHEME,
-    cell: (row) => row.SCHEME_NAME,
+    label: "SCHEME",
+    field: "SCHEME",
+    sort: "asc",
+    width: "500",
   },
   {
-    name: "Folio",
-    selector: (row) => row.FOLIO,
-    cell: (row) => row.FOLIO_NAME,
+    label: "Folio",
+    field: "FOLIO_NAME",
+    sort: "asc",
+    width: "500",
   },
 
   {
-    name: "Applicant",
-    sortable: true,
-    selector: (row) => row.NAME,
+    label: "Applicant",
+    field: "NAME",
+    sort: "asc",
+    width: "500",
   },
   {
-    name: "Pan",
-    selector: (row) => row.PAN,
+    label: "Pan",
+    field: "PAN",
+    sort: "asc",
+    width: "500",
   },
   {
-    name: "AUM",
-    selector: (row) => row.UNIT,
+    label: "AUM",
+    field: "UNIT",
+    sort: "asc",
+    width: "500",
   },
   {
-    name: "Valuation Date",
-    selector: (row) => row.DATE,
+    label: "Valuation Date",
+    field: "DATE",
+    sort: "asc",
+    width: "500",
+  },
+  {
+    label: "Transaction Details",
+    field: "SCHEME_NAME",
+    sort: "asc",
+    width: "500",
   },
 ];
-
-
-

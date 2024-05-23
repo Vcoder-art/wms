@@ -1,12 +1,24 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaUser, FaEnvelope, FaLock } from "react-icons/fa";
 import logo from "../assets/img/logo/logo-bfc.png";
+import {AuthSetter} from "../auth"
+import { CustomValidators} from "../custom_validators/validators"
+
 const Login = () => {
-return (
-<>
-<style>
-  {`
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+
+
+  const login = (e) => {
+    e.preventDefault();
+    AuthSetter.login(email, password)
+  }
+
+  return (
+    <>
+      <style>
+        {`
   body {
   min-height: 100vh;
   display: grid;
@@ -76,50 +88,58 @@ return (
   width: 100%;
   }
   `}
-</style>
-<div className="signup-form">
-  <div className="container">
-    <div className="row">
-      <div className="col-12">
-        <Link
-          to="/"
-          className="logo d-flex align-items-center text-decoration-none justify-content-center mb-5"
-          >
-        <div className="logo-pt">
-          <img src={logo} alt="" />
+      </style>
+      <div className="signup-form">
+        <div className="container">
+          <div className="row">
+            <div className="col-12">
+              <Link
+                to="/folio-details"
+                className="logo d-flex align-items-center text-decoration-none justify-content-center mb-5"
+              >
+                <div className="logo-pt">
+                  <img src={logo} alt="" />
+                </div>
+                <span className="d-none d-lg-block">WMS</span>
+              </Link>
+            </div>
+          </div>
+          <form onSubmit={login}>
+            <div className="input">
+              <i>
+                <FaEnvelope />
+              </i>
+              <input
+                type="email"
+                placeholder="Email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+            </div>
+            <div className="input">
+              <i>
+                <FaLock />
+              </i>
+              <input
+                type="password"
+                placeholder="Password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+            <div className="col-12">
+              <button
+                disabled={!CustomValidators.isEmail(email) || (password.length < 5)}
+                className="btn btn-primary"
+                type="submit"
+              >
+                LOG IN
+              </button>
+            </div>
+          </form>
         </div>
-        <span className="d-none d-lg-block">WMS</span>
-        </Link>
       </div>
-    </div>
-    <form>
-      <div className="input">
-        <i>
-          <FaUser />
-        </i>
-        <input type="text" placeholder="Username" />
-      </div>
-      <div className="input">
-        <i>
-          <FaEnvelope />
-        </i>
-        <input type="email" placeholder="Email" />
-      </div>
-      <div className="input">
-        <i>
-          <FaLock />
-        </i>
-        <input type="password" placeholder="Password" />
-      </div>
-      <div className="col-12">
-        <Link to="/" className="signup-btn bg-gradient-primary py-2">
-        LOG IN
-        </Link>
-      </div>
-    </form>
-  </div>
-</div>
-</>
-);
+    </>
+  );
 };
 export default Login;

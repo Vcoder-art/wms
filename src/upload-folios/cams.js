@@ -1,5 +1,5 @@
 import { Validators } from "./validator";
-import { Http,http } from "../http";
+import { Http, http } from "../http";
 import toast from "react-hot-toast";
 
 export class Cams extends Validators {
@@ -20,15 +20,14 @@ export class Cams extends Validators {
   uploadDumpAll(json = this.jsonDataForUpload) {
     const request = http.post(Http.apis.uploadDump);
     request.setBody({ table: "foliocams", uploaddata: json });
-    Http.loader(true)
+    Http.loader(true);
     request.call({
       next: (res) => {
-        toast("Successfully Uploaded.");
         this.uploadFolioCams();
       },
       error: (error) => {
         Http.loader(false);
-        toast.error("Failed To Uploaded.");
+        toast.error("Failed To Upload.");
       },
     });
   }
@@ -64,7 +63,10 @@ export class Cams extends Validators {
       next: (res) => {
         this.newFolioCamsList();
       },
-      error: () => Http.loader(false),
+      error: () => {
+        Http.loader(false);
+        toast.error("Failed To Upload.");
+      },
     });
   }
 
@@ -72,16 +74,19 @@ export class Cams extends Validators {
     const request = http.get(Http.apis.newFolioCamsList);
     request.call({
       next: (res) => {
-        if (res.data.newfolios.length > 0) {
-         window.open(
-           "http://wmsfrontendnew.s3-website-ap-southeast-1.amazonaws.com/foliocamsmapping",
-           "_blank"
-         );
-        }
         Http.loader(false);
+        if (res.data.newfolios.length > 0) {
+          window.open(
+            "http://wmsfrontendnew.s3-website-ap-southeast-1.amazonaws.com/foliocamsmapping",
+            "_blank"
+          );
+        } else {
+          toast.success("Successfully Uploaded.");
+        }
       },
       error: () => {
         Http.loader(false);
+        toast.error("Failed To Upload.");
       },
     });
   }

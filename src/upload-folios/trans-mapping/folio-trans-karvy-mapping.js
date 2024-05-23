@@ -93,20 +93,15 @@ export class FolioTransKarvyMapping extends Validators {
     const finalArray = data.filter((el) => {
       if (
         alreadyVisited.has(
-          `${el.FOLIOCHK}/${el.INV_NAME}/${el.PAN_NO}/${el.PRODUCT}`
+          `${el.INV_NAME}/${el.PAN_NO}`
         )
       ) {
-        let value = alreadyVisited.get(
-          `${el.FOLIOCHK}/${el.INV_NAME}/${el.PAN_NO}/${el.PRODUCT}`
-        );
+        let value = alreadyVisited.get(`${el.INV_NAME}/${el.PAN_NO}`);
         value.push(el._id);
 
         return false;
       }
-      alreadyVisited.set(
-        `${el.FOLIOCHK}/${el.INV_NAME}/${el.PAN_NO}/${el.PRODUCT}`,
-        [el._id]
-      );
+      alreadyVisited.set(`${el.INV_NAME}/${el.PAN_NO}`, [el._id]);
       return true;
     });
    

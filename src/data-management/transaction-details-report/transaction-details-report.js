@@ -1,3 +1,4 @@
+import toast from "react-hot-toast";
 import { Http, http } from "../../http";
 
 export class TransactionDetailsReport {
@@ -32,6 +33,7 @@ export class TransactionDetailsReport {
     Http.loader(true);
     request.call({
       next: (res) => {
+        toast.success("deleted successfully!")
         init();
       },
       error: (error) => {

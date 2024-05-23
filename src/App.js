@@ -7,7 +7,8 @@ import { useLoader } from "./hooks/Loader";
 import { Http } from "./http";
 import { Routing } from "./utils/routing";
 import Main from "./main";
-
+import "@fortawesome/fontawesome-free/css/all.min.css";
+import "mdbreact/dist/css/mdb.css";
 
 const App = () => {
   const loader = useLoader();
@@ -15,6 +16,7 @@ const App = () => {
   Http.loader = loader.setLoader;
   Routing.navigate = navigate;
   
+
   return   <Main loader={loader.loader}/>;
 };
 

@@ -90,7 +90,7 @@ export class PortfolioController {
     };
 
     data.forEach((el) => {
-      el.scheme = (
+      el.scheme_name = (
         <span
           className="text-primary ps-2"
           role="button"
@@ -99,7 +99,7 @@ export class PortfolioController {
             window.open("/portfolio-detail-report", "_blank");
           }}
         >
-          {el.scheme}
+          show details
         </span>
       );
       el.finalcagr = +el.finalcagr.toFixed(2);

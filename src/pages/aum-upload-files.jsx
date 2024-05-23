@@ -110,7 +110,7 @@ const AUM_Master_Files = () => {
               className="btn btn-success mt-2"
               onClick={() => setPopup(true)}
             >
-            Delete AUM Files
+              Delete AUM Files
             </button>
 
             <div className="row justify-content-center mt-5">
@@ -131,6 +131,7 @@ const AUM_Master_Files = () => {
                         type="file"
                         name="file"
                         // id=""
+                        accept=".xlsx,.xls"
                         onChange={camsUploader}
                         className="input-style"
                       />
@@ -141,6 +142,7 @@ const AUM_Master_Files = () => {
                       <FaUpload className="fs-2 me-3 align-self-center" />
                       <input
                         type="file"
+                        accept=".xlsx,.xls"
                         name=""
                         id=""
                         onChange={karvyUploader}

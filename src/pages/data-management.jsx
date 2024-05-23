@@ -2,19 +2,24 @@ import { React, useState, useEffect } from "react";
 import { FaDatabase } from "react-icons/fa";
 import { Tab, Tabs, TabList, TabPanel } from "react-tabs";
 import "react-tabs/style/react-tabs.css";
-import MDBDataTable from "react-data-table-component";
+import { MDBDataTable } from "mdbreact";
 import { PortfolioController } from "../portfolio";
 import Select from "react-select";
 import { columns, DataManagement } from "../data-management";
 import DetailsPopup from "../components/details";
 
+const data = {
+  columns,
+  rows: [],
+};
+
 const Data_Management = () => {
   const [applicant, setApplicant] = useState("");
   const [nameOrPanList, setNameOrPanList] = useState([]);
   const [nameOrPanValue, setNameOrPanValue] = useState("");
-  const [clientDetails, setClientDetails] = useState([]);
+  const [clientDetails, setClientDetails] = useState(data);
   const [fullFolioDetails, setFullFolioDetails] = useState("");
-  const [shortFolioDetails, setShortFolioDetails] = useState([]);
+  const [shortFolioDetails, setShortFolioDetails] = useState(data);
   const [popup, setPopup] = useState(false);
   const [folio, setFolio] = useState("");
 
@@ -32,7 +37,7 @@ const Data_Management = () => {
     setNameOrPanValue(e);
     DataManagement.getClientDetails(
       e.value,
-      setClientDetails,
+      (data) => setClientDetails({ ...clientDetails, rows: data }),
       getFullFolioDetails
     );
   };
@@ -44,7 +49,7 @@ const Data_Management = () => {
   const getShortFolioDetail = () => {
     DataManagement.getShortFolioDetail(
       folio,
-      setShortFolioDetails,
+      (data)=>setShortFolioDetails({...shortFolioDetails,rows:data}),
       getFullFolioDetails
     );
   };
@@ -110,7 +115,6 @@ const Data_Management = () => {
                                 <div className="col-md-12 bg-white p-lg-5 p-2 table-shadow mb-5">
                                   <MDBDataTable
                                     data={clientDetails}
-                                    columns={columns}
                                     pagination
                                   />
                                 </div>
@@ -151,7 +155,6 @@ const Data_Management = () => {
                                   <div className="col-md-12 bg-white p-lg-5 p-2 table-shadow mb-5">
                                     <MDBDataTable
                                       data={shortFolioDetails}
-                                      columns={columns}
                                       pagination
                                     />
                                   </div>

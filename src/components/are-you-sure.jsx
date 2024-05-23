@@ -1,12 +1,20 @@
-import { useState } from "react";
 import Button from "react-bootstrap/Button";
 import Modal from "react-bootstrap/Modal";
+import AreYouSureSound from "../assets/music/are-you-sure.mp3";
+import GoodSound from "../assets/music/good.mp3";
 
-function AreYouSure({ show, setShow, callBack ,message}) {
+function AreYouSure({ show, setShow, callBack, message }) {
   const handleClose = (result) => {
+    const audio = new Audio(GoodSound);
+    audio.play();
     setShow(false);
     callBack(result);
   };
+
+  if (show) {
+    const audio = new Audio(AreYouSureSound);
+    audio.play();
+  }
 
   return (
     <>

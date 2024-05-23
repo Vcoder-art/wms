@@ -1,29 +1,39 @@
-
 export const columns = [
   {
-    name: <span className="ps-3">Date</span>,
-    selector: (row) => row.navdate,
-    sortable: true,
+    label: "Date",
+    field: "navdate",
+    sort: "asc",
+    width: "500",
   },
 
   {
-    name: "Nature",
-    selector: (row) => row.desc,
+    label: "Nature",
+    field: "desc",
+    sort: "asc",
+    width: "500",
   },
   {
-    name: "Amount",
-    selector: (row) => row.amount,
+    label: "Amount",
+    field: "amount",
+    sort: "asc",
+    width: "500",
   },
   {
-    name: "NAV/Rate",
-    selector: (row) => row.nav,
+    label: "NAV/Rate",
+    field: "nav",
+    sort: "asc",
+    width: "500",
   },
   {
-    name: "Unit/Nos",
-    selector: (row) => row.unit,
+    label: "Unit/Nos",
+    field: "unit",
+    sort: "asc",
+    width: "500",
   },
   {
-    name: "Balance",
-    selector: (row) => row.balance,
+    label: "Balance",
+    field: "balance",
+    sort: "asc",
+    width: "500",
   },
 ];

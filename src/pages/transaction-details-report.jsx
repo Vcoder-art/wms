@@ -1,8 +1,10 @@
 import React, { useEffect, useState } from "react";
 import { FaChartLine } from "react-icons/fa";
 import MDBDataTable from "react-data-table-component";
-import { columns } from "../portfolio/portfolio-details-report";
-import { TransactionDetailsReport } from "../data-management";
+import {
+  TransactionDetailsReport,
+  transactionColumns,
+} from "../data-management";
 import AreYouSure from "../components/are-you-sure";
 
 const Transaction_Detail_Report = () => {
@@ -19,12 +21,12 @@ const Transaction_Detail_Report = () => {
   const state = JSON.parse(sessionStorage.getItem("transaction"));
 
   useEffect(() => {
-    initList()
+    initList();
   }, []);
 
   const initList = () => {
-       TransactionDetailsReport.getTransactionDetails(state, setAllStatesValue);
-  }
+    TransactionDetailsReport.getTransactionDetails(state, setAllStatesValue);
+  };
 
   const setAllStatesValue = ({
     totalUnits,
@@ -45,15 +47,15 @@ const Transaction_Detail_Report = () => {
 
   const onDeleteAttempt = (result) => {
     if (result) {
-      setToggleClearRows(!toggledClearRows);
+      setToggleClearRows(!toggledClearRows)
       TransactionDetailsReport.deleteTransaction({
         ids: selectedRows,
         rta: RTA,
         clientObject: state,
-        init:()=> {
+        init: () => {
           setSelectedRows([]);
-          initList()
-        }
+          initList();
+        },
       });
     }
   };
@@ -125,13 +127,14 @@ const Transaction_Detail_Report = () => {
                 <div className="col-12">
                   <MDBDataTable
                     data={transactionData}
-                    columns={columns}
-                    pagination
+                    columns={transactionColumns}
                     selectableRows
                     onSelectedRowsChange={(e) => {
                       setSelectedRows(e.selectedRows.map((el) => el._id));
                     }}
-                    clearSelectedRows={toggledClearRows}
+                    sortable={true}
+                    pagination
+                    paginationPerPage={50}
                   />
                 </div>
               </div>

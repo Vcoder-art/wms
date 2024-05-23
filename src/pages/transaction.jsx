@@ -109,6 +109,7 @@ const Transaction = () => {
                     type="date"
                     value={fromDate}
                     onChange={(e) => setFromDate(e.target.value)}
+                    onKeyDown={(e) => e.preventDefault()}
                     className="form-control"
                     name=""
                     id=""
@@ -120,6 +121,7 @@ const Transaction = () => {
                     type="date"
                     value={toDate}
                     onChange={(e) => setToDate(e.target.value)}
+                    onKeyDown={(e) => e.preventDefault()}
                     className="form-control"
                     name=""
                     id=""

@@ -1,5 +1,5 @@
 import { Validators } from "./validator";
-import { Http,http } from "../http";
+import { Http, http } from "../http";
 import toast from "react-hot-toast";
 
 export class Karvy extends Validators {
@@ -22,12 +22,11 @@ export class Karvy extends Validators {
     Http.loader(true);
     request.call({
       next: (res) => {
-        toast("Successfully Uploaded.");
         this.uploadFolioKarvy();
       },
       error: (error) => {
-        toast.error("Failed To Uploaded.");
         Http.loader(false);
+        toast.error("Failed To Upload.");
       },
     });
   }
@@ -36,8 +35,11 @@ export class Karvy extends Validators {
     console.log("running");
     const request = http.post(Http.apis.uploadFolioKarvy);
     request.call({
-      next: (res) =>this.newFolioKarvyList(),
-      error: () => Http.loader(false),
+      next: (res) => this.newFolioKarvyList(),
+      error: () => {
+        Http.loader(false);
+        toast.error("Failed To Upload.");
+      },
     });
   }
 
@@ -45,16 +47,19 @@ export class Karvy extends Validators {
     const request = http.get(Http.apis.newFolioKarvyList);
     request.call({
       next: (res) => {
+        Http.loader(false);
         if (res.data.newfolios.length > 0) {
           window.open(
             "http://wmsfrontendnew.s3-website-ap-southeast-1.amazonaws.com/foliokarvymapping",
             "_blank"
           );
+        } else {
+          toast.success("Successfully Uploaded.");
         }
-        Http.loader(false);
       },
       error: () => {
         Http.loader(false);
+        toast.error("Failed To Upload.");
       },
     });
   }

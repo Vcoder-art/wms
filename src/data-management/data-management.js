@@ -38,7 +38,7 @@ export class DataManagement {
             window.open("/transaction-detail-report", "_blank");
           }}
         >
-          {el.SCHEME}
+          Show Details
         </span>
       );
 

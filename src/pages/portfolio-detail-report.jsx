@@ -1,20 +1,24 @@
 import React, { useEffect, useState } from "react";
 import { FaChartLine } from "react-icons/fa";
-import  MDBDataTable  from "react-data-table-component";
+import { MDBDataTable } from "mdbreact";
 import {
   columns,
   PortfolioDetailReport,
 } from "../portfolio/portfolio-details-report";
 
+const tableData = {
+  columns,
+  rows:[]
+}
 
 const Portfolio_Detail_Report = () => {
   const [cNav, setCNav] = useState("");
   const [folioData, setFolioData] = useState("");
-  const [transactionData, setTransactionData] = useState([]);
+  const [transactionData, setTransactionData] = useState(tableData);
   const [amount, setAmount] = useState("");
   const [totalUnits, setTotalUnits] = useState(0);
   const state = JSON.parse(sessionStorage.getItem("portfolio"));
-  
+
   useEffect(() => {
     PortfolioDetailReport.getPortfolioTransactionDetail(
       state,
@@ -29,7 +33,7 @@ const Portfolio_Detail_Report = () => {
   }) => {
     setCNav(cnav);
     setFolioData(foliodata);
-    setTransactionData(data);
+    setTransactionData({...transactionData ,rows:data});
     setAmount(amount);
     setTotalUnits(totalUnits);
   };
@@ -84,11 +88,7 @@ const Portfolio_Detail_Report = () => {
             <div className="container-fluid">
               <div className="row table-shadow bg-white  px-3 py-3">
                 <div className="col-12">
-                  <MDBDataTable
-                    data={transactionData}
-                    columns={columns}
-                    pagination
-                  />
+                  <MDBDataTable data={transactionData} pagesAmount={50} />
                 </div>
               </div>
             </div>

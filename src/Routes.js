@@ -1,12 +1,10 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route,Navigate } from "react-router-dom";
 import Sip_Stp_Swp from "./pages/sip_stp_swp";
 import Client_Mapping from "./pages/client-mapping";
 import Tax_Saving_Investment from "./pages/tax-saving-investment";
 import Dividend from "./pages/dividend";
 import Dashboard from "./pages/dashboard";
 import Upload_Master_Files from "./pages/upload-master-files";
-import Login from "./pages/login";
-import NotFound from "./pages/not-found";
 import Foliocamsmapping from "./pages/foliocamsmapping";
 import Foliokarvymapping from "./pages/foliokarvymapping";
 import Upload_Master_Files_Trans from "./pages/upload-master-trans";
@@ -21,10 +19,17 @@ import Data_Management from "./pages/data-management";
 import Aum_Listing from "./pages/aum-listing";
 import Reconciliation_Listing from "./pages/reconciliation-listing";
 import Transaction_Detail_Report from "./pages/transaction-details-report";
+import User from "./pages/user";
+import RmMapping from "./pages/rm-mapping";
+import CreateRm from "./pages/rm-creator";
 
 const ApplicationRoutes = () => {
   return (
     <Routes>
+      <Route element={<CreateRm />} path="/create-rm" />
+      <Route element={<RmMapping />} path="/rm-mapping" />
+      <Route element={<User />} path="/user" />
+
       <Route
         element={<Transaction_Detail_Report />}
         path="/transaction-detail-report"
@@ -62,12 +67,12 @@ const ApplicationRoutes = () => {
       <Route element={<Transaction />} path="/transaction" />
       <Route element={<Portfolio />} path="/portfolio" />
       <Route element={<Folio_Details />} path="/folio-details" />
-      <Route path="/login" element={<Login />} />
+
       <Route
         path="/upload-master-files-trans"
         element={<Upload_Master_Files_Trans />}
       />
-      <Route path="*" element={<NotFound />} />
+      <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );
 };

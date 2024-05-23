@@ -29,6 +29,7 @@ export class TaxSavingController {
       fromyear: splittedDate[0],
       toyear: splittedDate[1],
       pan: body.Pan,
+      name:body.Name
     });
     Http.loader(true);
     request.call({

@@ -5,10 +5,12 @@ import "react-tabs/style/react-tabs.css";
 import { MDBDataTable } from "mdbreact";
 import { data } from "../sip-stp/columns";
 import { yesterday, currentDate } from "../transaction";
-import { SipStpController } from "../sip-stp";
+import { SipStpController,themes } from "../sip-stp";
 import { PortfolioController } from "../portfolio";
 import Select from "react-select";
-import {ExcelDownloader } from "../uploader/excel-downloader"
+import { ExcelDownloader } from "../uploader/excel-downloader"
+
+
 
 const Sip_Stp_Swp = () => {
   const [fromDate, setFromDate] = useState(yesterday);
@@ -21,6 +23,7 @@ const Sip_Stp_Swp = () => {
   const [tabName, setTabName] = useState("all_data");
   const [totalAmount, setTotalAmount] = useState(0);
   const [allTotal, setAllTotal] = useState(0);
+  const [theme,setTheme] = useState(themes[0])
 
   //dropdown related states
   const [nameOrPanList, setNameOrPanList] = useState([]);
@@ -29,6 +32,8 @@ const Sip_Stp_Swp = () => {
   const [familyDropdownValue, setFamilyDropdownValue] = useState("");
   const [clientTotalData, setClientTotalData] = useState("");
   const [applicant, setApplicant] = useState("");
+  const [paging, setPaging] = useState(true)
+  
 
   useEffect(() => {
     if (applicant) {
@@ -110,6 +115,10 @@ const Sip_Stp_Swp = () => {
     setTotalAmount(total);
   };
 
+  const themeToggling = () => {
+   theme == themes[0] ? setTheme(themes[1]) : setTheme(themes[0]);
+  }
+
   return (
     <>
       <main id="main">
@@ -142,6 +151,7 @@ const Sip_Stp_Swp = () => {
                     onChange={(e) => setFromDate(e.target.value)}
                     type="date"
                     className="form-control"
+                    onKeyDown={(e) => e.preventDefault()}
                     name=""
                     id=""
                   />
@@ -154,6 +164,7 @@ const Sip_Stp_Swp = () => {
                     onChange={(e) => setToDate(e.target.value)}
                     type="date"
                     className="form-control"
+                    onKeyDown={(e) => e.preventDefault()}
                     name=""
                     id=""
                   />
@@ -242,12 +253,33 @@ const Sip_Stp_Swp = () => {
                                   SWP
                                 </label>
                               </div>
+                              <button
+                                className="btn btn-secondary"
+                                onClick={() => {
+                                  setPaging(!paging);
+                                  setClientList({ ...clientList });
+                                }}
+                              >
+                                {paging ? "Off" : "On"} paging
+                              </button>
+
+                              <button
+                                className="btn btn-secondary"
+                                onClick={themeToggling}
+                              >
+                                toggle theme
+                              </button>
+
                               <MDBDataTable
                                 data={clientList}
                                 tableFoot={false}
                                 responsive
                                 sortable={true}
-                                order={["INVNAME", "asc"]}
+                                paging={paging}
+                                tbodyColor={theme.tbodyColor}
+                                theadColor={theme.theadColor}
+                                theadTextWhite={theme.textColor}
+                                tbodyTextWhite={theme.textColor}
                               />
 
                               <div className="table-responsive portfolio3">

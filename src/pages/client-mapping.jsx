@@ -1,6 +1,6 @@
 import { React, useState } from "react";
 import { RiMapPinUserFill } from "react-icons/ri";
-import { MDBDataTable } from "mdbreact";
+import MDBDataTable from "react-data-table-component";
 import Select from "react-select";
 import { ClientMapping } from "../client-mapping/client-mapping";
 import toast from "react-hot-toast";
@@ -16,19 +16,20 @@ const Client_Mapping = () => {
   const [list, setList] = useState([]);
   const [checkedList, setCheckedList] = useState([]);
   const [mergingIds, setmergingIds] = useState([]);
-  const [body,setBody] = useState(null)
-
-  const data = {
-    columns,
-    rows: list,
-  };
+  const [body, setBody] = useState(null);
+  const [client, setClient] = useState("");
+  const [compactIds, setCompactIds] = useState(new Map());
+  const [clearTableCheck, setClearTableCheck] = useState(false);
+  const [MID,setMID] = useState("");
 
   const getRecords = () => {
     const clientMapping = new ClientMapping(applicant, pan, fromDate, toDate);
     clientMapping.validate();
+    setClient(clientMapping);
     if (clientMapping.valid) {
-      clientMapping.fetch((res) => {
-        setList(clientMapping.transform(res, checkItem));
+      clientMapping.fetch(({ finalArray, compactIds }) => {
+        setCompactIds(compactIds);
+        setList(clientMapping.transform(finalArray));
       });
     } else {
       toast.error(clientMapping.errorMessage);
@@ -36,29 +37,29 @@ const Client_Mapping = () => {
   };
 
   const checkItem = (el) => {
-    let existingIndex = null;
-    for (let i = 0; i < checkedList.length; i++) {
-      if (checkedList[i].value === el._id) {
-        existingIndex = i;
-        break;
-      }
-    }
-    if (existingIndex != null) {
-      checkedList.splice(existingIndex, 1);
-      mergingIds.splice(existingIndex, 1);
-      setCheckedList([...checkedList]);
-    } else {
-      const item = {
-        label: `${el.NAME} - ${el.PAN} - ${el.ADDRESS}`,
-        value: el._id,
-      };
-      checkedList.push(item);
-      mergingIds.push(el._id);
-      setCheckedList([...checkedList]);
-    }
+    console.log(el)
+    console.log(compactIds)
+    setCheckedList(
+      el.selectedRows.map((el) => {
+        return {
+          label: `${el.NAME} - ${el.PAN} - ${el.ADDRESS}`,
+          value: el._id,
+        };
+      })
+    );
+
+    const tempArray = [];
+
+    el.selectedRows.map((el) =>
+      tempArray.push(...compactIds.get(`${el.NAME}/${el.PAN}/${el.ADDRESS1}`))
+    );
+    console.log(tempArray)
+    setmergingIds(tempArray);
+
   };
 
   const handleSelect = (e) => {
+    setMID(e);
     const selectedData = list.find((el) => el._id == e.value);
     //remove this id from mergeIds
     const filteredMergeIds = mergingIds.filter((el) => el != selectedData._id);
@@ -75,8 +76,18 @@ const Client_Mapping = () => {
   };
 
   const submitMergeRequest = () => {
-    ClientMapping.updateMerge(body)
-  }
+    ClientMapping.updateMerge(body, () => {
+      client.fetch(({ finalArray, compactIds }) => {
+        setClearTableCheck(!clearTableCheck);
+        setCompactIds(compactIds);
+        setList(client.transform(finalArray));
+        setCheckedList([])
+        setmergingIds([]);
+        setMID("");
+        setBody(null)
+      });
+    });
+  };
 
   return (
     <>
@@ -158,20 +169,26 @@ const Client_Mapping = () => {
             <div className="row mt-5 clientmap">
               <div className="col-12 bg-white p-3 table-shadow mb-5">
                 <MDBDataTable
-                  data={data}
+                  data={list}
+                  columns={columns}
                   tableFoot={false}
-                  responsive
-                  checkbox
+                  selectableRows
+                  onSelectedRowsChange={checkItem}
+                  clearSelectedRows={clearTableCheck}
                 />
               </div>
             </div>
 
             <div className="row bg-white p-3 shadow-search mb-5">
               <div className="col-12 col-md-6">
-                <Select options={checkedList} onChange={handleSelect} />
+                <Select options={checkedList}  onChange={handleSelect} value={MID} />
               </div>
               <div className="col-12 col-md-6">
-                <button className="text-white  custom-button  btn btn-success ms-0 ms-lg-3 col-12 col-md-3 mt-3 mt-lg-0" onClick={submitMergeRequest} disabled={!body}>
+                <button
+                  className="text-white  custom-button  btn btn-success ms-0 ms-lg-3 col-12 col-md-3 mt-3 mt-lg-0"
+                  onClick={submitMergeRequest}
+                  disabled={!body}
+                >
                   UPDATE
                 </button>
               </div>

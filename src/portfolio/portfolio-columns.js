@@ -5,6 +5,13 @@ export const columns = [
     sort: "asc",
     width: "500",
   },
+
+  {
+    label: <span className="ms-3"> Details</span>,
+    field: "scheme_name",
+    sort: "asc",
+    width: "500",
+  },
   {
     label: "Folio",
     field: "folio",

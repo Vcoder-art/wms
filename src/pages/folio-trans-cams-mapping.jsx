@@ -9,7 +9,7 @@ const FolioTransCamsMapping = () => {
   const [newClientList, setNewClientList] = useState([]);
   const [mergingId, setMergingId] = useState("");
   const [mergingClient, setMergingClient] = useState("");
-  const [compactIds,setCompactIds] = useState();
+  const [compactIds, setCompactIds] = useState(new Map());
 
   const [pan, setPan] = useState("");
 
@@ -21,8 +21,12 @@ const FolioTransCamsMapping = () => {
     setFoliosList(finalArray);
     setCompactIds(compactIds);
   };
-  const onNewClientClick = (id) => {
-    FolioCamsMapping.newClientApi(id, foliosCallBack);
+
+  const onNewClientClick = (el) => {
+    FolioCamsMapping.newClientApi(
+      compactIds.get(`${el.INV_NAME}/${el.PAN_NO}`),
+      foliosCallBack
+    );
   };
 
   const onShowClient = () => {
@@ -41,14 +45,13 @@ const FolioTransCamsMapping = () => {
     setTimeout(() => {
       window.scrollTo(0, document.body.scrollHeight);
     }, 1000);
-    //window.scrollTo(0, document.body.scrollHeight);
   };
 
   const onMergingClient = () => {
     const body = {
       // mergingIds: [mergingId.id],
       mergingIds: compactIds.get(
-        `${mergingId.FOLIOCHK}/${mergingId.INV_NAME}/${mergingId.pan}/${mergingId.PRODUCT}`
+        `${mergingId.INV_NAME}/${mergingId.pan}`
       ),
       seletedId: mergingClient._id,
       pan: mergingClient.PAN,
@@ -139,7 +142,7 @@ const FolioTransCamsMapping = () => {
                             <td>{el.GUARD_PAN ? el.GUARD_PAN : "-"}</td>
                             <td>
                               <button
-                                onClick={() => onNewClientClick(el._id)}
+                                onClick={() => onNewClientClick(el)}
                                 className="bg-gradient-primary text-white p-2 custom-button custom-btnsm"
                               >
                                 NEW CLIENT

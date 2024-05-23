@@ -1,5 +1,11 @@
 import React from "react";
-import { FaChevronUp, FaChevronDown, FaHome, FaUpload,FaUser } from "react-icons/fa";
+import {
+  FaChevronUp,
+  FaChevronDown,
+  FaHome,
+  FaUpload,
+  FaUser,
+} from "react-icons/fa";
 import { NavLink, Link } from "react-router-dom";
 import {
   FaClipboardCheck,
@@ -142,6 +148,7 @@ const Sidebar = () => {
               <span className="menu-title">Data Management</span>
             </NavLink>
           </li>
+
           <li className="nav-item">
             <NavLink to="/clientmapping" className="d-flex nav-link-c">
               <span className="menu-icon">
@@ -193,7 +200,6 @@ const Sidebar = () => {
               <li className="ps-3">
                 <NavLink to="/aum-listing" activeClassName="nav-link ">
                   <span className="menu-icon">
-                    {" "}
                     <BiDetail className="nav-icon" />
                   </span>
                   <span className="ps-2">AUM Listing</span>
@@ -212,66 +218,33 @@ const Sidebar = () => {
               </li>
             </ul>
           </li>
-          {/* <li className="nav-item drop">
-            <Link
-              className="nav-link collapsed navc"
-              onClick={() => {
-                setToggle1(!toggle1);
-              }}
-            >
+
+          <li className="nav-item">
+            <NavLink to="/user" className="d-flex nav-link-c">
               <span className="menu-icon">
-                <FaUpload />
+                <FaUser />
               </span>
-              <span className="ps-3 main-sidenav">AUM Reconciliation </span>
-              <FaChevronDown
-                className={toggle1 ? "ms-8  dshow d-none" : "ms-8  dshow "}
-              />
-              <FaChevronUp
-                className={
-                  toggle1
-                    ? "ms-8  ddshow collapseshow "
-                    : "ms-8  ddshow collapseshow d-none"
-                }
-              />
-            </Link>
-            <ul
-              id="components-nav"
-              className={
-                toggle1 ? `nav-content collapse show` : `nav-content collapse`
-              }
-              data-bs-parent="#sidebar-nav"
-            >
-              <li className="nav-item">
-                <NavLink to="/aum-upload-files" className="d-flex nav-link-c">
-                  <span className="menu-icon">
-                    <RiMapPinUserFill />
-                  </span>
-                  <span className="menu-title">AUM Upload</span>
-                </NavLink>
-              </li>
+              <span className="menu-title">Prodigy-Pro User</span>
+            </NavLink>
+          </li>
 
-              <li className="nav-item">
-                <NavLink to="/aum-listing" className="d-flex nav-link-c">
-                  <span className="menu-icon">
-                    <RiMapPinUserFill />
-                  </span>
-                  <span className="menu-title">AUM Listing</span>
-                </NavLink>
-              </li>
+          <li className="nav-item">
+            <NavLink to="/rm-mapping" className="d-flex nav-link-c">
+              <span className="menu-icon">
+                <FaUser />
+              </span>
+              <span className="menu-title">RM Mapping</span>
+            </NavLink>
+          </li>
 
-              <li className="nav-item">
-                <NavLink
-                  to="/reconciliation-listing"
-                  className="d-flex nav-link-c"
-                >
-                  <span className="menu-icon">
-                    <RiMapPinUserFill />
-                  </span>
-                  <span className="menu-title">Reconciliation Listing</span>
-                </NavLink>
-              </li>
-            </ul>
-          </li> */}
+         <li className="nav-item">
+            <NavLink to="/create-rm" className="d-flex nav-link-c">
+              <span className="menu-icon">
+                <FaUser />
+              </span>
+              <span className="menu-title">Create RM</span>
+            </NavLink>
+          </li>
         </ul>
       </aside>
     </>

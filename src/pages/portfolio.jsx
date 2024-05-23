@@ -246,7 +246,6 @@ const Portfolio = () => {
                         <span className="text-b">Equity</span>
                         <MDBDataTable
                           data={equityWisedData}
-                          tablefoot="false"
                           responsive
                           paging={false}
                         />
@@ -374,46 +373,66 @@ const Portfolio = () => {
                         </div>
                       </>
                     )}
-
+                  </div>
+                </div>
+                <div className="row shadowc px-2 pt-3 pb-2 mt-4 bg-white">
+                  <div className="col-12">
                     <div className="table-responsive">
                       <table className="table">
                         <tbody>
-                          <tr className="bg-total bg-black">
+                          <tr className="bg-total ">
                             <th>
                               <span className="ms-2"></span>
                             </th>
-                            <th> Purchase</th>
-                            <th>Market Value</th>
-                            <th> Gain/Loss</th>
-                            <th>Cagr Value</th>
-                          </tr>
-                          <tr className="">
                             <th>
-                              <span className="ms-2">Total</span>
+                              {" "}
+                              <b>Purchase</b>
                             </th>
                             <th>
-                              <span>&#8377;</span>
-                              {portfolioTotal.totalPurchase}
+                              <b>Market Value</b>
                             </th>
                             <th>
-                              <span>&#8377;</span>
-                              {portfolioTotal.totalMarketValue}
+                              <b> Gain/Loss</b>
                             </th>
                             <th>
-                              <span>&#8377;</span>
-                              {portfolioTotal.gainLoss}
-                              <span>
-                                {parseInt(portfolioTotal.gainLoss) > 0 ? (
-                                  <FaArrowUp className="text-success" />
-                                ) : (
-                                  <FaArrowDown className="text-danger" />
-                                )}
-                              </span>
+                              <b>Cagr Value</b>
                             </th>
-
-                            <th>{portfolioTotal.cagr}</th>
                           </tr>
                         </tbody>
+                        <tr className="">
+                          <th>
+                            <span className="ms-2 fw-bold">Grand Total</span>
+                          </th>
+                          <th>
+                            <b>
+                              <span>&#8377;</span>{" "}
+                              {portfolioTotal.totalPurchase}
+                            </b>
+                          </th>
+                          <th>
+                            <b>
+                            
+                              <span className="pe-2">&#8377;</span>
+                              {portfolioTotal.totalMarketValue}
+                            </b>
+                          </th>
+                          <th>
+                            <b>
+                              <span>&#8377;</span> {portfolioTotal.gainLoss}
+                            </b>
+                            <span>
+                              {parseInt(portfolioTotal.gainLoss) > 0 ? (
+                                <FaArrowUp className="text-success" />
+                              ) : (
+                                <FaArrowDown className="text-danger" />
+                              )}
+                            </span>
+                          </th>
+
+                          <th>
+                            <b>{portfolioTotal.cagr}</b>
+                          </th>
+                        </tr>
                       </table>
                     </div>
                   </div>

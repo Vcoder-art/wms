@@ -9,19 +9,23 @@ const Foliocamsmapping = () => {
   const [newClientList, setNewClientList] = useState([]);
   const [mergingId, setMergingId] = useState("");
   const [mergingClient, setMergingClient] = useState("");
-
+  const [compactIds, setCompactIds] = useState(new Map());
   const [pan, setPan] = useState("");
 
   useEffect(() => {
     FolioCamsMapping.getNewFolioList(foliosCallBack);
   }, []);
 
-  const foliosCallBack = (list) => {
-    setFoliosList(list);
+  const foliosCallBack = ({ finalArray, compactIds }) => {
+    setFoliosList(finalArray);
+    setCompactIds(compactIds);
   };
 
-  const onNewClientClick = (id) => {
-    FolioCamsMapping.newClientApi(id, foliosCallBack);
+  const onNewClientClick = (el) => {
+    FolioCamsMapping.newClientApi(
+      compactIds.get(`${el.INV_NAME}/${el.PAN_NO}`),
+      foliosCallBack
+    );
   };
 
   const onShowClient = () => {
@@ -35,17 +39,17 @@ const Foliocamsmapping = () => {
   };
 
   const handleNewClientList = (list) => {
-    setMergingClient("")
-    setNewClientList(list)
+    setMergingClient("");
+    setNewClientList(list);
     setTimeout(() => {
-       window.scrollTo(0, document.body.scrollHeight);
-    },1000)
+      window.scrollTo(0, document.body.scrollHeight);
+    }, 1000);
     //window.scrollTo(0, document.body.scrollHeight);
-  }
+  };
 
   const onMergingClient = () => {
     const body = {
-      mergingIds: [mergingId.id],
+      mergingIds: compactIds.get(`${mergingId.INV_NAME}/${mergingId.pan}`),
       seletedId: mergingClient._id,
       pan: mergingClient.PAN,
       name: mergingClient.NAME,
@@ -114,6 +118,7 @@ const Foliocamsmapping = () => {
                                 value={JSON.stringify({
                                   id: el._id,
                                   pan: el.PAN_NO,
+                                  INV_NAME: el.INV_NAME,
                                 })}
                                 onChange={(e) => {
                                   setMergingId(JSON.parse(e.target.value));
@@ -132,7 +137,7 @@ const Foliocamsmapping = () => {
                             <td>{el.GUARD_PAN ? el.GUARD_PAN : "-"}</td>
                             <td>
                               <button
-                                onClick={() => onNewClientClick(el._id)}
+                                onClick={() => onNewClientClick(el)}
                                 className="bg-gradient-primary text-white p-2 custom-button custom-btnsm"
                               >
                                 NEW CLIENT
@@ -240,7 +245,7 @@ const Foliocamsmapping = () => {
                         mergingClient &&
                         mergingId.pan != mergingClient.PAN && (
                           <label className="alert alert-danger mt-2">
-                          Different Pan Could not be merged!
+                            Different Pan Could not be merged!
                           </label>
                         )}
                     </div>

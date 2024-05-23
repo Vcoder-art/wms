@@ -54,10 +54,10 @@ export const yesterday = new Date(Date.now() - 86400000)
   .toISOString()
   .split("T")[0];
 
-const today = new Date();
+// const today = new Date();
 
-// Set the day to the first of the month
-const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
-console.log(firstDay.toDateString())
+// // Set the day to the first of the month
+// const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
+// console.log(firstDay.toDateString())
 
 export const currentDate = new Date(Date.now()).toISOString().split("T")[0];

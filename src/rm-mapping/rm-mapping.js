@@ -1,0 +1,102 @@
+import toast from "react-hot-toast";
+import { Http, http } from "../http";
+
+export class RMappingCtrl {
+  
+  static getRmUsers(callBack) {
+    const request = http.get(Http.apis.rmUsers);
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        callBack(RMappingCtrl.transformToLabelAndValue(res.data.list));
+        Http.loader(false);
+      },
+      error: (error) => {
+        console.log(error);
+        Http.loader(false);
+      },
+    });
+  }
+
+  static RmMapping({ rm, clientname, pan, rmid }, setRmClients) {
+    const request = http.post(Http.apis.rmMapping);
+    request.setBody({ rm, clientname, pan, rmid });
+
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        RMappingCtrl.rmClientList(rm, setRmClients);
+        toast.success("Client map successfully.");
+        Http.loader(false);
+      },
+      error: (error) => {
+        toast.error("Failed to map.");
+        Http.loader(false);
+      },
+    });
+  }
+
+  static transformToLabelAndValue(data) {
+    return data.map((el) => {
+      return { label: el.RM, value: el.RMID };
+    });
+  }
+
+  static searchNameOrPan(data, setNameOrPanList) {
+    const request = http.post(Http.apis.searchNameOrPan);
+    request.setBody({ name: data });
+
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        setNameOrPanList(RMappingCtrl.dataTransformForSearch(res.data.data));
+        Http.loader(false);
+      },
+      error: (error) => {
+        setNameOrPanList([]);
+        Http.loader(false);
+      },
+    });
+  }
+
+  static dataTransformForSearch = (data) => {
+    const alreadyVisited = new Set();
+    const tempArray = [];
+
+    data.forEach((el) => {
+      if (!el.PAN) {
+        return;
+      }
+
+      if (alreadyVisited.has(`${el.INVNAME}/${el.PAN}`)) {
+        return false;
+      }
+      alreadyVisited.add(`${el.INVNAME}/${el.PAN}`);
+      tempArray.push({
+        value: { Name: el.INVNAME, Pan: el.PAN, Gpan: el.GPAN },
+        label: `${el.INVNAME}/${el.PAN}`,
+      });
+      return true;
+    });
+
+    return tempArray;
+  };
+
+  static rmClientList(rm, setRmClients) {
+    const request = http.post(Http.apis.rmClientList);
+    request.setBody({ rm });
+
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        setRmClients(res.data.list);
+        Http.loader(false);
+      },
+      error: (error) => {
+        setRmClients([]);
+        Http.loader(false);
+        toast.error("Failed to fetch.");
+      },
+    });
+  }
+}

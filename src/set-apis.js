@@ -47,6 +47,15 @@ function setApis() {
     getFullFolioDetails: "/datamanage/folio-full-detail",
     deleteTransaction: "/datamanage/delete-transaction",
     folioShortDetail: "/datamanage/folio-short-detail",
+    getUserByNameAndEmail: "/users/user-via-name",
+    getUsersForProdigy: "/users/get-user",
+    getUserDetailsByEmail: "/users/user-via-email",
+    loginUser: "/users/login-user",
+    rmUsers: "/users/rm-list",
+    rmMapping: "/users/rm-mapping",
+    rmClientList: "/users/rm-client-list",
+    createrm: "/users/create-rm",
+    editrm: "/users/edit-rm",
   });
 }
 

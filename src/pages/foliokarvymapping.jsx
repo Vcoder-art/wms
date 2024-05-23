@@ -10,17 +10,22 @@ const FolioKarvyMapping = () => {
   const [mergingId, setMergingId] = useState("");
   const [mergingClient, setMergingClient] = useState("");
   const [pan, setPan] = useState("");
+  const [compactIds, setCompactIds] = useState();
 
   useEffect(() => {
     Karvy.getNewFolioList(foliosCallBack);
   }, []);
 
-  const foliosCallBack = (list) => {
-    setFoliosList(list);
+  const foliosCallBack = ({ finalArray, compactIds }) => {
+    setFoliosList(finalArray);
+    setCompactIds(compactIds);
   };
 
-  const onNewClientClick = (id) => {
-    Karvy.newClientApi(id, foliosCallBack);
+  const onNewClientClick = (el) => {
+    Karvy.newClientApi(
+      compactIds.get(`${el.INV_NAME}/${el.PAN_NO}`),
+      foliosCallBack
+    );
   };
 
   const onShowClient = () => {
@@ -34,7 +39,7 @@ const FolioKarvyMapping = () => {
   };
 
   const handleNewClientList = (list) => {
-    setMergingClient("")
+    setMergingClient("");
     setNewClientList(list);
     setTimeout(() => {
       window.scrollTo(0, document.body.scrollHeight);
@@ -43,7 +48,7 @@ const FolioKarvyMapping = () => {
 
   const onMergingClient = () => {
     const body = {
-      mergingIds: [mergingId.id],
+      mergingIds: compactIds.get(`${mergingId.INV_NAME}/${mergingId.pan}`),
       seletedId: mergingClient._id,
       pan: mergingClient.PAN,
       name: mergingClient.NAME,
@@ -112,6 +117,7 @@ const FolioKarvyMapping = () => {
                                 value={JSON.stringify({
                                   id: el._id,
                                   pan: el.PAN_NO,
+                                  INV_NAME: el.INV_NAME,
                                 })}
                                 onChange={(e) => {
                                   setMergingId(JSON.parse(e.target.value));
@@ -130,7 +136,7 @@ const FolioKarvyMapping = () => {
                             <td>{el.GUARD_PAN ? el.GUARD_PAN : "-"}</td>
                             <td>
                               <button
-                                onClick={() => onNewClientClick(el._id)}
+                                onClick={() => onNewClientClick(el)}
                                 className="bg-gradient-primary text-white p-2 custom-button custom-btnsm"
                               >
                                 NEW CLIENT

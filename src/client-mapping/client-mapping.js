@@ -27,7 +27,7 @@ export class ClientMapping extends Validators {
     Http.loader(true);
     request.call({
       next: (response) => {
-        callBack(response);
+        callBack(ClientMapping.removeDuplicatesFolio(response.data.finalData));
         Http.loader(false);
       },
       error: (error) => {
@@ -37,28 +37,29 @@ export class ClientMapping extends Validators {
     });
   }
 
-  transform(res, checkItem) {
-    return res.data.finalData.map((el) => {
+  transform(data) {
+    return data.map((el) => {
       el.ADDRESS = `${el.ADDRESS1}/${el.ADDRESS2}/${el.ADDRESS3}`;
-      el.checkbox = (
-        <input
-          type="Checkbox"
-          value={JSON.stringify(el)}
-          onChange={(e) => checkItem(JSON.parse(e.target.value))}
-        />
-      );
+      // el.checkbox = (
+      //   <input
+      //     type="Checkbox"
+      //     value={JSON.stringify(el)}
+      //     onChange={(e) => checkItem(JSON.parse(e.target.value))}
+      //   />
+      // );
       el.PAN = el.PAN ? el.PAN : "-";
       return el;
     });
   }
 
-  static updateMerge(body) {
+  static updateMerge(body, getRecords) {
     const request = http.post(Http.apis.mergeClient);
     request.setBody(body);
     Http.loader(true);
     request.call({
       next: (response) => {
         toast.success("Merged Successfully!");
+        getRecords();
         Http.loader(false);
       },
       error: (error) => {
@@ -67,5 +68,25 @@ export class ClientMapping extends Validators {
         Http.loader(false);
       },
     });
+  }
+
+  static removeDuplicatesFolio(data) {
+    const alreadyVisited = new Map();
+
+    const finalArray = data.filter((el) => {
+      if (
+        alreadyVisited.has(`${el.NAME}/${el.PAN}/${el.ADDRESS1}`)
+      ) {
+        let value = alreadyVisited.get(`${el.NAME}/${el.PAN}/${el.ADDRESS1}`);
+        value.push(el._id);
+        return false;
+      }
+      alreadyVisited.set(
+        `${el.NAME}/${el.PAN}/${el.ADDRESS1}`,
+        [el._id]
+      );
+      return true;
+    });
+    return { finalArray, compactIds: alreadyVisited };
   }
 }

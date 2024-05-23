@@ -1,0 +1,50 @@
+import { Routes ,Route,Navigate} from "react-router-dom";
+import AdminRoutes from "../Routes";
+import ExecutiveRoutes from "../executive-routes";
+import RMRoutes from "../rm-routes";
+import Login from "../pages/login";
+import NotFound from "../pages/not-found";
+import Sidebar from "../navbar/sidebar";
+import RMSidebar from "../navbar/sidebar-rm";
+import ExecutiveSidebar from "../navbar/sidebar-executive";
+import LoginRedirector from "./loginRedirecter";
+
+export class Auth {
+
+  static currentPath=""
+
+  static get routes() {
+    if (Auth.user && Auth.user.userRole === "admin") {
+      return <AdminRoutes />;
+    } else if (Auth.user && Auth.user.userRole === "executive") {
+      return <ExecutiveRoutes />;
+    } else if (Auth.user && Auth.user.userRole === "rm") {
+      return <RMRoutes />;
+    } else {
+      return (
+        <Routes>
+          <Route path="/login" element={<Login />} />
+          <Route path="*" element={<LoginRedirector/>} />
+        </Routes>
+      );
+    }
+  }
+
+  static get Sidebar() {
+    if (Auth.user && Auth.user.userRole === "admin") {
+      return <Sidebar />;
+    } else if (Auth.user && Auth.user.userRole === "executive") {
+      return <ExecutiveSidebar />;
+    } else if (Auth.user && Auth.user.userRole === "rm") {
+      return <RMSidebar />;
+    }
+  }
+
+  constructor(token, name, userRole) {
+    this.token = token;
+    this.name = name;
+    this.userRole = userRole;
+  }
+
+  static user = null;
+}

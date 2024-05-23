@@ -1,13 +1,22 @@
 import Header from "./navbar/header";
-import Sidebar from "./navbar/sidebar";
+
 import Footer from "./navbar/footer";
-import ApplicationRoutes from "./Routes";
 import { Toaster } from "react-hot-toast";
 import { useLocation } from "react-router-dom";
 import Loader from "./loader/loader";
+import { Auth, AuthSetter } from "./auth";
+import { useEffect, useState } from "react";
 
-const Main = ({loader}) => {
+
+const Main = ({ loader }) => {
   const { pathname } = useLocation();
+  const [reloader, setReloader] = useState("")
+  Auth.currentPath = pathname;
+    
+  useEffect(() => {
+    AuthSetter.refreshUser(setReloader);
+  }, []);
+
   return (
     <>
       <Loader loader={loader} />
@@ -15,11 +24,11 @@ const Main = ({loader}) => {
       {pathname !== "/login" && (
         <>
           <Header />
-          <Sidebar />
+          {Auth.Sidebar}
         </>
       )}
 
-      <ApplicationRoutes />
+      {Auth.routes}
       {pathname !== "/login" && <Footer />}
     </>
   );

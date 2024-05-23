@@ -17,7 +17,7 @@ export class FolioCamsMapping extends Validators {
     const request = http.get(Http.apis.newFolioCamsList);
     request.call({
       next: (res) => {
-        callBack(res.data.newfolios);
+        callBack(FolioCamsMapping.removeDuplicatesFolio(res.data.newfolios));
       },
       error: () => {
         toast.error("Failed To Fetch Cams List!");
@@ -65,6 +65,27 @@ export class FolioCamsMapping extends Validators {
       el.ADDRESS = `${el.ADDRESS1}/${el.ADDRESS2}/${el.ADDRESS3}`;
     });
     return data;
+  }
+
+  static removeDuplicatesFolio(data) {
+    const alreadyVisited = new Map();
+
+    const finalArray = data.filter((el) => {
+      if (
+        alreadyVisited.has(
+          `${el.INV_NAME}/${el.PAN_NO}`
+        )
+      ) {
+        let value = alreadyVisited.get(`${el.INV_NAME}/${el.PAN_NO}`);
+        value.push(el._id);
+
+        return false;
+      }
+      alreadyVisited.set(`${el.INV_NAME}/${el.PAN_NO}`, [el._id]);
+      return true;
+    });
+
+    return { finalArray, compactIds: alreadyVisited };
   }
 
   static merge(body, callBack) {

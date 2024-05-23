@@ -21,8 +21,11 @@ const FolioTransKarvyMapping = () => {
     setCompactIds(compactIds);
   };
 
-  const onNewClientClick = (id) => {
-    Karvy.newClientApi(id, foliosCallBack);
+  const onNewClientClick = (el) => {
+    Karvy.newClientApi(
+      compactIds.get(`${el.INV_NAME}/${el.PAN_NO}`),
+      foliosCallBack
+    );
   };
 
   const onShowClient = () => {
@@ -46,9 +49,7 @@ const FolioTransKarvyMapping = () => {
   const onMergingClient = () => {
     const body = {
       // mergingIds: [mergingId.id],
-      mergingIds: compactIds.get(
-        `${mergingId.FOLIOCHK}/${mergingId.INV_NAME}/${mergingId.pan}/${mergingId.PRODUCT}`
-      ),
+      mergingIds: compactIds.get(`${mergingId.INV_NAME}/${mergingId.pan}`),
       seletedId: mergingClient._id,
       pan: mergingClient.PAN,
       name: mergingClient.NAME,
@@ -132,13 +133,13 @@ const FolioTransKarvyMapping = () => {
                               <b>{i + 1}. </b>
                             </td>
                             <td>{el.INV_NAME} </td>
-                            <td> {el.PAN_NO} </td>
+                            <td>{el.PAN_NO}</td>
                             <td>{el.FOLIOCHK} </td>
                             <td>{el.ADDRESS1}</td>
                             <td>{el.GUARD_PAN ? el.GUARD_PAN : "-"}</td>
                             <td>
                               <button
-                                onClick={() => onNewClientClick(el._id)}
+                                onClick={() => onNewClientClick(el)}
                                 className="bg-gradient-primary text-white p-2 custom-button custom-btnsm"
                               >
                                 NEW CLIENT
