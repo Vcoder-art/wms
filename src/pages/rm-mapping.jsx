@@ -1,13 +1,13 @@
 import React, { useEffect, useState } from "react";
 import { FaChartLine } from "react-icons/fa";
 import { RMappingCtrl } from "../rm-mapping";
-import { MDBDataTable } from "mdbreact";
 import Select from "react-select";
 
 const RmMapping = () => {
   const [rmList, setRmList] = useState([]);
   const [rm, setRm] = useState("");
   const [rmClients, setRmClients] = useState([]);
+  const [clientDetails, setClientDetails] = useState("");
 
   //dropdown related state
   const [nameOrPanList, setNameOrPanList] = useState([]);
@@ -32,18 +32,23 @@ const RmMapping = () => {
     RMappingCtrl.RmMapping(
       {
         rm: rm.label,
-
         rmid: rm.value,
         clientname: nameOrPanValue.value.Name,
         pan: nameOrPanValue.value.Pan,
       },
-      setRmClients
+      setRmClients,
+      setClientDetails
     );
   };
 
   const rmChangeHandler = (e) => {
     setRm(e);
     RMappingCtrl.rmClientList(e.label, setRmClients);
+  };
+
+  const clientChangeHandler = (e) => {
+    setNameOrPanValue(e);
+    RMappingCtrl.clientDetails(e.value.Pan, setClientDetails);
   };
 
   return (
@@ -68,6 +73,7 @@ const RmMapping = () => {
               </div>
             </div>
           </div>
+
           <div className="row  mt-5 shadow-search">
             <div className="col-12 col-md-4">
               <label htmlFor="applicant">
@@ -81,12 +87,12 @@ const RmMapping = () => {
                 <b>Client Search</b>
               </label>
               <Select
-                isDisabled={!Boolean(rm)}
+                // isDisabled={!Boolean(rm)}
                 onInputChange={(e) => setApplicant(e)}
                 inputValue={applicant}
                 options={nameOrPanList}
                 value={nameOrPanValue}
-                onChange={setNameOrPanValue}
+                onChange={clientChangeHandler}
               />
             </div>
 
@@ -94,12 +100,41 @@ const RmMapping = () => {
               <button
                 onClick={onMap}
                 className="bg-gradient-primary text-white p-2 custom-button padding-btn "
-                disabled={!nameOrPanValue}
+                disabled={!nameOrPanValue || !rm}
               >
                 Map
               </button>
             </div>
           </div>
+          {clientDetails && (
+            <>
+              <div className="row mt-5 table-shadow bg-white p-2">
+                <h4>Client Details</h4>
+                <section className="upload-recm ">
+                  <table className="table" id="printedData">
+                    <thead>
+                      <tr>
+                        <th>Date</th>
+                        <th>RM</th>
+                        <th>Name</th>
+                        <th>Pan</th>
+                        <th>RMID</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <td>{clientDetails.ENTRY_DATE}</td>
+                        <td>{clientDetails.RM}</td>
+                        <td>{clientDetails.CLIENTNAME}</td>
+                        <td>{clientDetails.PAN}</td>
+                        <td>{clientDetails.RMID}</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </section>
+              </div>
+            </>
+          )}
 
           {rmClients.length > 0 && (
             <div className="row mt-5 table-shadow bg-white p-2">
@@ -114,9 +149,9 @@ const RmMapping = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {rmClients.map((el,i) => (
-                      <tr>
-                        <td>{i+1}</td>
+                    {rmClients.map((el, i) => (
+                      <tr key={i}>
+                        <td>{i + 1}</td>
                         <td>{el.CLIENTNAME}</td>
                         <td>{el.PAN}</td>
                         <td>{el.ENTRY_DATE}</td>

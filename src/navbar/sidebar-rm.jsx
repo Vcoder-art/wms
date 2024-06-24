@@ -29,7 +29,7 @@ const RMSidebar = () => {
               <span className="menu-icon">
                 <MdSip />
               </span>
-              <span className="menu-title">SIP / STP</span>
+              <span className="menu-title">SIP / STP / SWP</span>
             </NavLink>
           </li>
           <li className="nav-item">
@@ -70,6 +70,14 @@ const RMSidebar = () => {
                 <FaChartLine />
               </span>
               <span className="menu-title">Portfolio</span>
+            </NavLink>
+          </li>
+          <li className="nav-item">
+            <NavLink to="/rm-client-list" className="d-flex nav-link-c">
+              <span className="menu-icon">
+                <FaChartLine />
+              </span>
+              <span className="menu-title">Client list</span>
             </NavLink>
           </li>
         </ul>

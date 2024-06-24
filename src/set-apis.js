@@ -56,6 +56,8 @@ function setApis() {
     rmClientList: "/users/rm-client-list",
     createrm: "/users/create-rm",
     editrm: "/users/edit-rm",
+    rmLoginClients: "/users/rm-login-clients",
+    clientSearch: "/users/client-mapped-rm"
   });
 }
 

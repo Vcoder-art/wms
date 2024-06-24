@@ -7,6 +7,7 @@ import Transaction from "./pages/transaction";
 import Portfolio from "./pages/portfolio";
 import Folio_Details from "./pages/folio-details";
 import Portfolio_Detail_Report from "./pages/portfolio-detail-report";
+import RMClients from "./pages/rm-clients"
 
 const RMRoutes = () => {
   return (
@@ -26,6 +27,7 @@ const RMRoutes = () => {
       <Route element={<Transaction />} path="/transaction" />
       <Route element={<Portfolio />} path="/portfolio" />
       <Route element={<Folio_Details />} path="/folio-details" />
+      <Route element={<RMClients />} path="/rm-client-list" />
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );

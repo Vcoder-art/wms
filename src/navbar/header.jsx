@@ -7,7 +7,7 @@ import Notifications from "../components/notifications";
 import logo from "../assets/img/logo/logo-bfc.png";
 import { options } from "./header/header";
 import {AuthSetter} from "../auth"
-
+import { Auth } from "../auth";
 
 const Header = () => {
   const location = useLocation();
@@ -24,7 +24,6 @@ const Header = () => {
     } else {
       document.body.classList.remove("toggle-sidebar");
     }
-    // console.log("toggled from useeffect ", toggle);
   }, [toggle]);
 
   return (
@@ -63,7 +62,19 @@ const Header = () => {
               Routing.navigate(e.value);
             }}
           /> */}
-          <button className="btn btn-danger" onClick={()=>AuthSetter.logout()} >logout</button>
+          <span>
+            {" "}
+            <b>Name </b> : {Auth.user ? Auth.user.name : ""}
+          </span>
+          <span className="ms-4">
+            <b> UserId </b>: {Auth.user ? Auth.user.rmid : ""}
+          </span>
+          <button
+            className="btn btn-danger"
+            onClick={() => AuthSetter.logout()}
+          >
+            logout
+          </button>
         </div>
 
         <nav className="header-nav mr-auto">

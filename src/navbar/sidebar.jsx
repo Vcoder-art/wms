@@ -97,7 +97,7 @@ const Sidebar = () => {
               <span className="menu-icon">
                 <MdSip />
               </span>
-              <span className="menu-title">SIP / STP</span>
+              <span className="menu-title">SIP / STP / SWP</span>
             </NavLink>
           </li>
           <li className="nav-item">

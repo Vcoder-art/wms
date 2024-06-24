@@ -2,7 +2,6 @@ import toast from "react-hot-toast";
 import { Http, http } from "../http";
 
 export class RMappingCtrl {
-  
   static getRmUsers(callBack) {
     const request = http.get(Http.apis.rmUsers);
     Http.loader(true);
@@ -18,13 +17,14 @@ export class RMappingCtrl {
     });
   }
 
-  static RmMapping({ rm, clientname, pan, rmid }, setRmClients) {
+  static RmMapping({ rm, clientname, pan, rmid }, setRmClients,setClientDetails) {
     const request = http.post(Http.apis.rmMapping);
     request.setBody({ rm, clientname, pan, rmid });
 
     Http.loader(true);
     request.call({
       next: (res) => {
+        setClientDetails("")
         RMappingCtrl.rmClientList(rm, setRmClients);
         toast.success("Client map successfully.");
         Http.loader(false);
@@ -38,7 +38,7 @@ export class RMappingCtrl {
 
   static transformToLabelAndValue(data) {
     return data.map((el) => {
-      return { label: el.RM, value: el.RMID };
+      return { label: el.NAME, value: el.RMID };
     });
   }
 
@@ -96,6 +96,22 @@ export class RMappingCtrl {
         setRmClients([]);
         Http.loader(false);
         toast.error("Failed to fetch.");
+      },
+    });
+  }
+
+  static clientDetails(pan, setClientDetails) {
+    const request = http.post(Http.apis.clientSearch);
+    request.setBody({ pan });
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        Http.loader(false);
+        setClientDetails(res.data.mappedRm);
+      },
+      error: (error) => {
+        Http.loader(false);
+        setClientDetails("")
       },
     });
   }

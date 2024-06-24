@@ -13,41 +13,30 @@ const CreateRm = () => {
   const [editObject, setEditObject] = useState("");
   const [editMode, setEditMode] = useState(false);
   const [RMID, setRMID] = useState("");
+  const [password, setPassword] = useState("");
 
   useEffect(() => {
     RMCreator.getRmUsers(setRmList);
   }, []);
 
   const onSubmit = () => {
-    const rm = new RMCreator(name, mobile, email);
+    const rm = new RMCreator(name, mobile, email, password);
     rm.createRM();
   };
 
   function attemptToEdit(el) {
-    // if (result) {
-    //   setEditMode(true);
-    //   setName(editObject.RM);
-    //   setEmail(editObject.MAILID);
-    //   setMobile(editObject.MOBILE);
-    //   setRMID(editObject.RMID);
-    //   window.scroll(0,0)
-    // }
     setEditObject(el);
     setEditMode(true);
-    setName(el.RM);
-    setEmail(el.MAILID);
+    setName(el.NAME);
+    setEmail(el.EMAIL);
     setMobile(el.MOBILE);
     setRMID(el.RMID);
+    setPassword(el.PASS);
     window.scroll(0, 0);
   }
 
-  const openPopup = (el) => {
-    setShow(true);
-    setEditObject(el);
-  };
-
   const onEdit = () => {
-    const rm = new RMCreator(name, mobile, email);
+    const rm = new RMCreator(name, mobile, email, password);
     rm.editRM(
       { id: editObject._id, rmid: RMID ? RMID : editObject.RMID },
       setRmList,
@@ -62,6 +51,7 @@ const CreateRm = () => {
     setName("");
     setMobile("");
     setRMID("");
+    setPassword("");
   };
 
   return (
@@ -128,6 +118,19 @@ const CreateRm = () => {
                 onChange={(e) => setEmail(e.target.value)}
               />
             </div>
+
+            <div className="col-12 col-md-4">
+              <label htmlFor="applicant">
+                <b>Password</b>
+              </label>
+              <input
+                type="text"
+                className="form-control"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+              />
+            </div>
+
             {editMode && (
               <div className="col-12 col-md-4">
                 <label htmlFor="applicant">
@@ -162,16 +165,19 @@ const CreateRm = () => {
                       <th>Mobile</th>
                       <th>Email</th>
                       <th>RMID</th>
+                      <th>Password</th>
                       <th>Edit</th>
                     </tr>
                   </thead>
                   <tbody>
                     {rmList.map((el) => (
                       <tr>
-                        <td>{el.RM}</td>
+                        <td>{el.NAME}</td>
                         <td>{el.MOBILE}</td>
-                        <td>{el.MAILID}</td>
+                        <td>{el.EMAIL}</td>
                         <td>{el.RMID}</td>
+
+                        <td>{el.PASS}</td>
                         <td>
                           <FaEdit
                             onClick={() => attemptToEdit(el)}

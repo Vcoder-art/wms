@@ -40,10 +40,11 @@ export class Auth {
     }
   }
 
-  constructor(token, name, userRole) {
+  constructor(token, name, userRole,rmid) {
     this.token = token;
     this.name = name;
     this.userRole = userRole;
+    this.rmid = rmid
   }
 
   static user = null;

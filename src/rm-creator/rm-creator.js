@@ -3,10 +3,11 @@ import { CustomValidators } from "../custom_validators/validators";
 import { http, Http } from "../http";
 
 export class RMCreator {
-  constructor(name, mobile, email) {
+  constructor(name, mobile, email, password) {
     this.name = name;
     this.mobile = mobile;
     this.email = email;
+    this.password = password;
   }
 
   createRM() {
@@ -16,6 +17,7 @@ export class RMCreator {
         rm: this.name,
         mobile: this.mobile,
         email: this.email,
+        password: this.password,
       });
 
       Http.loader(true);
@@ -38,7 +40,7 @@ export class RMCreator {
   }
 
   validate() {
-    if (!this.name) {
+    if (!this.name.trim()) {
       toast.error("Name is mandatory!");
       return false;
     }
@@ -46,7 +48,6 @@ export class RMCreator {
     if (this.mobile) {
       if (!CustomValidators.isMobileNo(this.mobile)) {
         toast.error("Mobile no is invalid!");
-        this.valid = false;
         return false;
       }
     }
@@ -54,9 +55,13 @@ export class RMCreator {
     if (this.email) {
       if (!CustomValidators.isEmail(this.email)) {
         toast.error("Email  is invalid!");
-        this.valid = false;
         return false;
       }
+    }
+
+    if (!this.password.trim()) {
+      toast.error("Password is mandatory!");
+      return false;
     }
 
     return true;
@@ -67,7 +72,7 @@ export class RMCreator {
     Http.loader(true);
     request.call({
       next: (res) => {
-        console.log(res.data.list);
+        // console.log(res.data.list);
         callBack(res.data.list);
         Http.loader(false);
       },
@@ -79,13 +84,13 @@ export class RMCreator {
   }
 
   editRM = ({ id, rmid }, setRmList, clearEditMode) => {
-
     if (this.validate()) {
       const request = http.post(Http.apis.editrm);
       request.setBody({
         rm: this.name,
         mobile: this.mobile,
         email: this.email,
+        password: this.password,
         _id: id,
         rmid,
       });

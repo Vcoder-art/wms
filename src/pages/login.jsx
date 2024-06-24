@@ -110,8 +110,8 @@ const Login = () => {
                 <FaEnvelope />
               </i>
               <input
-                type="email"
-                placeholder="Email"
+                type="text"
+                placeholder="user id"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
               />
@@ -129,7 +129,7 @@ const Login = () => {
             </div>
             <div className="col-12">
               <button
-                disabled={!CustomValidators.isEmail(email) || (password.length < 5)}
+                disabled={!email || (password.length < 5)}
                 className="btn btn-primary"
                 type="submit"
               >
