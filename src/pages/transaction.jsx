@@ -6,6 +6,7 @@ import { MDBDataTable } from "mdbreact";
 import { data } from "../transaction/columns";
 import { yesterday, TransactionController, currentDate } from "../transaction";
 import { PortfolioController } from "../portfolio";
+import { ExcelDownloader } from "../uploader/excel-downloader";
 import Select from "react-select";
 
 const Transaction = () => {
@@ -55,7 +56,7 @@ const Transaction = () => {
     setFamilyDropdownList([]);
     setFamilyDropdownValue("");
     setFamilyData(data);
-    
+
     TransactionController.getClientWiseData(
       { fromDate, toDate },
       e.value,
@@ -141,6 +142,32 @@ const Transaction = () => {
                       </TabList>
                     </div>
                   </div>
+
+                  {tabName == "all_data" ? (
+                    <button
+                      className="btn btn-success"
+                      disabled={clientList.rows.length < 1}
+                      onClick={() =>
+                        ExcelDownloader.ExportToExcel(clientList.rows)
+                      }
+                    >
+                      export xlsx
+                    </button>
+                  ) : (
+                    <button
+                      className="btn btn-success"
+                      disabled={familyData.rows.length < 1}
+                      onClick={() =>
+                        ExcelDownloader.ExportToExcel(
+                          familyData.rows,
+                          familyData.rows[0].INVNAME
+                        )
+                      }
+                    >
+                      export xlsx
+                    </button>
+                  )}
+
                   <div className="my-5">
                     <TabPanel className="">
                       <section className="upload-recm ">

@@ -802,7 +802,24 @@ th .sorting {
 /* .dataTable thead:nth-child(1) {
   display: none;
 } */
-
+.port-tw
+{
+  width: 88em;
+}
+.port-height
+{
+  height: 500px;
+}
+.port-tw th,.port-tw td
+{
+  width: 10em;
+  text-align: center;
+}
+.port-tw .sn
+{
+  width: 20em;
+ 
+}
 .bb-dot {
   border-bottom: 2px dotted #6f53dc;
 }

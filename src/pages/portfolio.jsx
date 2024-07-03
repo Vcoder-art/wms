@@ -14,11 +14,11 @@ const Portfolio = () => {
   const [familyPortfolio, setFamilyPortfolio] = useState([]);
   const [equityWisedData, setEquityWisedData] = useState(data);
   const [debtWisedData, setDebtWisedData] = useState(data);
-  const [otherWisedData, setOtherWisedData] = useState(data); 
+  const [otherWisedData, setOtherWisedData] = useState(data);
   const [equityTotal, setEquityTotal] = useState("");
   const [debtTotal, setDebtTotal] = useState("");
-  const [otherTotal,setOtherTotal] = useState("")
-  
+  const [otherTotal, setOtherTotal] = useState("");
+
   const [portfolioTotal, setPortfolioTotal] = useState("");
 
   //dropdown related states
@@ -60,9 +60,9 @@ const Portfolio = () => {
     setEquityWisedData({ ...equityWisedData, rows: data.equity.data });
     setDebtWisedData({ ...debtWisedData, rows: data.debt.data });
     setOtherWisedData({ ...otherWisedData, rows: data.other.data });
-    setEquityTotal(data.equity.total)
-    setDebtTotal(data.debt.total)
-    setOtherTotal(data.other.total)
+    setEquityTotal(data.equity.total);
+    setDebtTotal(data.debt.total);
+    setOtherTotal(data.other.total);
     // setDetailedPortfolio({ ...detailedPortfolio, rows: data.rows });
     setPortfolioTotal(total);
   };
@@ -75,8 +75,6 @@ const Portfolio = () => {
     }
     PortfolioController.getDetailedPortfolio(el, handleDetailedPortfolio, true);
   };
-
-
 
   return (
     <>
@@ -240,139 +238,247 @@ const Portfolio = () => {
                   <span>
                     <b>{showingName}</b>
                   </span>
-                  <div className="col-12 portfolio port-vertical">
-                    {equityWisedData.rows.length > 0 && (
-                      <>
-                        <span className="text-b">Equity</span>
-                        <MDBDataTable
-                          data={equityWisedData}
-                          responsive
-                          paging={false}
-                        />
+                  <div className="col-12 portfolio port-vertical ">
+                    <>
+                      <div className="table-responsive port-height">
+                        <table className="table table-striped table-bordered port-tw">
+                          <tr className="position-sticky top-0 bg-gradient-primary text-white">
+                            <th className="sn">Scheme/Company</th>
+                            <th>Details</th>
+                            <th>Folio</th>
+                            <th>Balance Units</th>
+                            <th>Purchase</th>
+                            <th>Current NAV</th>
+                            <th>Current Value</th>
+                            <th>Gain/Loss</th>
+                            <th>Days</th>
+                            <th>Abs Return%</th>
+                            <th>CAGR %</th>
+                          </tr>
+                          {equityWisedData.rows.length > 0 && (
+                            <>
+                              <tr>
+                                <th colSpan={10} className="text-start">
+                                  <span className="text-b">Equity</span>
+                                </th>
+                              </tr>
+                              {equityWisedData.rows.map((el) => {
+                                return (
+                                  <tr>
+                                    <td>{el.scheme}</td>
+                                    <td>{el.scheme_name}</td>
+                                    <td>{el.folio}</td>
+                                    <td>{el.unit}</td>
+                                    <td>{el.purchase}</td>
+                                    <td>{el.cnav}</td>
+                                    <td>{el.currentvalue}</td>
+                                    <td>{el.gain_loss}</td>
+                                    <td>{el.days}</td>
+                                    <td>{el.absolute}</td>
+                                    <td>{el.finalcagr}</td>
+                                  </tr>
+                                );
+                              })}
+                              <tr>
+                                <th>
+                                  <b>
+                                    <span className="ms-2">Total</span>
+                                  </b>
+                                </th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th>
+                                  <span className="">
+                                    <b>
+                                      <span className="pe-1">&#8377;</span>
+                                      {equityTotal.purchase.toFixed(2)}
+                                    </b>
+                                  </span>
+                                </th>
 
-                        <div className="row portfolio2 py-3">
-                          <div className="col-5">
-                            <span className="ms-2">Total</span>
-                          </div>
+                                <th></th>
+                                <th>
+                                  <span>
+                                    <b>
+                                      <span>&#8377;</span>
+                                      {equityTotal.marketValue.toFixed(2)}
+                                    </b>
+                                  </span>
+                                </th>
+                                <th>
+                                  <span>
+                                    <b>
+                                      <span>&#8377;</span>
+                                      {equityTotal.gainLoss.toFixed(2)}
+                                    </b>
+                                    <span>
+                                      {parseInt(equityTotal.gainLoss) > 0 ? (
+                                        <FaArrowUp className="text-success" />
+                                      ) : (
+                                        <FaArrowDown className="text-danger" />
+                                      )}
+                                    </span>
+                                  </span>
+                                </th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                              </tr>
+                            </>
+                          )}
 
-                          <div className="col-2 ">
-                            <span className="ps-5 ms-4">
-                              <span>&#8377;</span>
-                              {equityTotal.purchase.toFixed(2)}
-                            </span>
-                          </div>
-                          <div className="col-1"></div>
-                          <div className="col-2 ps-5">
-                            <span>
-                              <span>&#8377;</span>
-                              {equityTotal.marketValue.toFixed(2)}
-                            </span>
-                          </div>
-                          <div className="col-2">
-                            <span>
-                              <span>&#8377;</span>
-                              {equityTotal.gainLoss.toFixed(2)}
-                              <span>
-                                {parseInt(equityTotal.gainLoss) > 0 ? (
-                                  <FaArrowUp className="text-success" />
-                                ) : (
-                                  <FaArrowDown className="text-danger" />
-                                )}
-                              </span>
-                            </span>
-                          </div>
-                        </div>
-                      </>
-                    )}
+                          {debtWisedData.rows.length > 0 && (
+                            <>
+                              <tr>
+                                <th colSpan={10} className="text-start">
+                                  <span className="text-b ">Debt</span>
+                                </th>
+                              </tr>
 
-                    {debtWisedData.rows.length > 0 && (
-                      <>
-                        <span className="text-b">Debt</span>
-                        <MDBDataTable
-                          data={debtWisedData}
-                          tablefoot="false"
-                          responsive
-                          paging={false}
-                        />
+                              {debtWisedData.rows.map((el) => {
+                                return (
+                                  <tr>
+                                    <td>{el.scheme}</td>
+                                    <td>{el.scheme_name}</td>
+                                    <td>{el.folio}</td>
+                                    <td>{el.unit}</td>
+                                    <td>{el.purchase}</td>
+                                    <td>{el.cnav}</td>
+                                    <td>{el.currentvalue}</td>
+                                    <td>{el.gain_loss}</td>
+                                    <td>{el.days}</td>
+                                    <td>{el.absolute}</td>
+                                    <td>{el.finalcagr}</td>
+                                  </tr>
+                                );
+                              })}
 
-                        <div className="row portfolio2 py-3">
-                          <div className="col-5">
-                            <span className="ms-2">Total</span>
-                          </div>
+                              <tr>
+                                <th>
+                                  <b>
+                                    <span className="ms-2">Total</span>
+                                  </b>
+                                </th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th>
+                                  <span>
+                                    <b>
+                                      <span>&#8377;</span>
+                                      {debtTotal.purchase.toFixed(2)}
+                                    </b>
+                                  </span>
+                                </th>
 
-                          <div className="col-2 ">
-                            <span className="ps-5 ms-4">
-                              <span>&#8377;</span>
-                              {debtTotal.purchase.toFixed(2)}
-                            </span>
-                          </div>
-                          <div className="col-1"></div>
-                          <div className="col-2 ps-5">
-                            <span>
-                              <span>&#8377;</span>
-                              {debtTotal.marketValue.toFixed(2)}
-                            </span>
-                          </div>
-                          <div className="col-2">
-                            <span>
-                              <span>&#8377;</span>
-                              {debtTotal.gainLoss.toFixed(2)}
-                              <span>
-                                {parseInt(debtTotal.gainLoss) > 0 ? (
-                                  <FaArrowUp className="text-success" />
-                                ) : (
-                                  <FaArrowDown className="text-danger" />
-                                )}
-                              </span>
-                            </span>
-                          </div>
-                        </div>
-                      </>
-                    )}
+                                <th></th>
+                                <th>
+                                  <span>
+                                    <b>
+                                      <span>&#8377;</span>
+                                      {debtTotal.marketValue.toFixed(2)}
+                                    </b>
+                                  </span>
+                                </th>
+                                <th>
+                                  <span>
+                                    <b>
+                                      <span>&#8377;</span>
+                                      {debtTotal.gainLoss.toFixed(2)}
+                                    </b>
+                                    <span>
+                                      {parseInt(debtTotal.gainLoss) > 0 ? (
+                                        <FaArrowUp className="text-success" />
+                                      ) : (
+                                        <FaArrowDown className="text-danger" />
+                                      )}
+                                    </span>
+                                  </span>
+                                </th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                              </tr>
+                            </>
+                          )}
 
-                    {otherWisedData.rows.length > 0 && (
-                      <>
-                        <span className="text-b">other</span>
-                        <MDBDataTable
-                          data={otherWisedData}
-                          tablefoot="false"
-                          responsive
-                          paging={false}
-                        />
-                        <div className="row portfolio2 py-3">
-                          <div className="col-5">
-                            <span className="ms-2">Total</span>
-                          </div>
+                          {otherWisedData.rows.length > 0 && (
+                            <>
+                              <tr>
+                                <th colSpan={10} className="text-start">
+                                  <span className="text-b ">Other</span>
+                                </th>
+                              </tr>
+                              {otherWisedData.rows.map((el) => {
+                                return (
+                                  <tr>
+                                    <td>{el.scheme}</td>
+                                    <td>{el.scheme_name}</td>
+                                    <td>{el.folio}</td>
+                                    <td>{el.unit}</td>
+                                    <td>{el.purchase}</td>
+                                    <td>{el.cnav}</td>
+                                    <td>{el.currentvalue}</td>
+                                    <td>{el.gain_loss}</td>
+                                    <td>{el.days}</td>
+                                    <td>{el.absolute}</td>
+                                    <td>{el.finalcagr}</td>
+                                  </tr>
+                                );
+                              })}
 
-                          <div className="col-2 ">
-                            <span className="ps-5 ms-4">
-                              <span>&#8377;</span>
-                              {otherTotal.purchase.toFixed(2)}
-                            </span>
-                          </div>
-                          <div className="col-1"></div>
-                          <div className="col-2 ps-5">
-                            <span>
-                              <span>&#8377;</span>
-                              {otherTotal.marketValue.toFixed(2)}
-                            </span>
-                          </div>
-                          <div className="col-2">
-                            <span>
-                              <span>&#8377;</span>
-                              {otherTotal.gainLoss.toFixed(2)}
-                              <span>
-                                {parseInt(otherTotal.gainLoss) > 0 ? (
-                                  <FaArrowUp className="text-success" />
-                                ) : (
-                                  <FaArrowDown className="text-danger" />
-                                )}
-                              </span>
-                            </span>
-                          </div>
-                        </div>
-                      </>
-                    )}
+                              <tr>
+                                <th>
+                                  <span className="ms-2">
+                                    <b>Total</b>
+                                  </span>
+                                </th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th>
+                                  <span className="">
+                                    <b>
+                                      <span className="pe-1">&#8377;</span>
+                                      {otherTotal.purchase.toFixed(2)}
+                                    </b>
+                                  </span>
+                                </th>
+
+                                <th></th>
+                                <th>
+                                  <span>
+                                    <b>
+                                      <span>&#8377;</span>
+                                      {otherTotal.marketValue.toFixed(2)}
+                                    </b>
+                                  </span>
+                                </th>
+                                <th>
+                                  <span>
+                                    <b>
+                                      <span>&#8377;</span>
+                                      {otherTotal.gainLoss.toFixed(2)}
+                                    </b>
+                                    <span>
+                                      {parseInt(otherTotal.gainLoss) > 0 ? (
+                                        <FaArrowUp className="text-success" />
+                                      ) : (
+                                        <FaArrowDown className="text-danger" />
+                                      )}
+                                    </span>
+                                  </span>
+                                </th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                              </tr>
+                            </>
+                          )}
+                        </table>
+                      </div>
+                    </>
                   </div>
                 </div>
                 <div className="row shadowc px-2 pt-3 pb-2 mt-4 bg-white">
@@ -380,12 +486,11 @@ const Portfolio = () => {
                     <div className="table-responsive">
                       <table className="table">
                         <tbody>
-                          <tr className="bg-total ">
+                          <tr className="bg-gradient-primary text-white">
                             <th>
                               <span className="ms-2"></span>
                             </th>
                             <th>
-                              {" "}
                               <b>Purchase</b>
                             </th>
                             <th>
@@ -405,13 +510,12 @@ const Portfolio = () => {
                           </th>
                           <th>
                             <b>
-                              <span>&#8377;</span>{" "}
+                              <span>&#8377;</span>
                               {portfolioTotal.totalPurchase}
                             </b>
                           </th>
                           <th>
                             <b>
-                            
                               <span className="pe-2">&#8377;</span>
                               {portfolioTotal.totalMarketValue}
                             </b>

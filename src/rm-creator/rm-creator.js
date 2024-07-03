@@ -10,7 +10,7 @@ export class RMCreator {
     this.password = password;
   }
 
-  createRM() {
+  createRM(setRmList) {
     if (this.validate()) {
       const request = http.post(Http.apis.createrm);
       request.setBody({
@@ -24,7 +24,8 @@ export class RMCreator {
 
       request.call({
         next: (res) => {
-          Http.loader(false);
+          // Http.loader(false);
+          RMCreator.getRmUsers(setRmList);
           toast.success("RM saved Successfully.");
         },
         error: ({
@@ -115,4 +116,21 @@ export class RMCreator {
       });
     }
   };
+
+  static deleteRm(_id, setRmList) {
+    const request = http.post(Http.apis.deleteRm);
+    request.setBody({ _id });
+    Http.loader(true);
+
+    request.call({
+      next: (res) => {
+        RMCreator.getRmUsers(setRmList);
+        toast.success("RM Deletion successfully.");
+      },
+      error: (error) => {
+        Http.loader(false);
+        toast.error(error.response.data.msg);
+      },
+    });
+  }
 }

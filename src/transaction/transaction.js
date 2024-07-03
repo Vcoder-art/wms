@@ -3,11 +3,15 @@ import { Http, http } from "../http";
 
 export class TransactionController {
   static getAllData = ({ fromDate, toDate }, setClientList) => {
-    const fromIsoDate = new Date(fromDate).toISOString();
-    const toIsoDate = new Date(toDate).toISOString();
+    const fromIsoDate = new Date(fromDate);
+    const toIsoDate = new Date(toDate);
+    toIsoDate.setUTCHours(23, 0, 0, 0);
 
     const request = http.post(Http.apis.getAllTransaction);
-    request.setBody({ startDate: fromIsoDate, endDate: toIsoDate });
+    request.setBody({
+      startDate: fromIsoDate.toISOString(),
+      endDate: toIsoDate.toISOString(),
+    });
     Http.loader(true);
     request.call({
       next: (res) => {
@@ -27,12 +31,14 @@ export class TransactionController {
   ) => {
     const request = http.post(Http.apis.getTransactionClientWise);
 
-    const fromIsoDate = new Date(fromDate).toISOString();
-    const toIsoDate = new Date(toDate).toISOString();
+    const fromIsoDate = new Date(fromDate);
+    const toIsoDate = new Date(toDate);
+    toIsoDate.setUTCHours(23, 0, 0, 0);
+
 
     request.setBody({
-      startDate: fromIsoDate,
-      endDate: toIsoDate,
+      startDate: fromIsoDate.toISOString(),
+      endDate: toIsoDate.toISOString(),
       pan: body.Pan,
       name: body.Name,
     });

@@ -6,6 +6,7 @@ import "react-tabs/style/react-tabs.css";
 import { MDBDataTable } from "mdbreact";
 import { yearsList, data, DividendController } from "../dividend";
 import { PortfolioController } from "../portfolio";
+import { ExcelDownloader } from "../uploader/excel-downloader";
 
 const Dividend = () => {
   const [year, setYear] = useState(yearsList[0]);
@@ -118,6 +119,32 @@ const Dividend = () => {
                       </TabList>
                     </div>
                   </div>
+
+                  {tabName == "all_data" ? (
+                    <button
+                      className="btn btn-success"
+                      disabled={clientList.rows.length < 1}
+                      onClick={() =>
+                        ExcelDownloader.ExportToExcel(clientList.rows)
+                      }
+                    >
+                      export xlsx
+                    </button>
+                  ) : (
+                    <button
+                      className="btn btn-success"
+                      disabled={familyData.rows.length < 1}
+                      onClick={() =>
+                        ExcelDownloader.ExportToExcel(
+                          familyData.rows,
+                          familyData.rows[0].INVNAME
+                        )
+                      }
+                    >
+                      export xlsx
+                    </button>
+                  )}
+
                   <div className="my-5">
                     <TabPanel className="">
                       <section className="upload-recm ">

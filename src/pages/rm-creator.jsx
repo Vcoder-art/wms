@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
 import { FaChartLine } from "react-icons/fa";
 import { RMCreator } from "../rm-creator/rm-creator";
-import { FaEdit } from "react-icons/fa";
+import { FaEdit, FaTrash } from "react-icons/fa";
 import AreYouSure from "../components/are-you-sure";
+
 
 const CreateRm = () => {
   const [name, setName] = useState("");
@@ -14,6 +15,7 @@ const CreateRm = () => {
   const [editMode, setEditMode] = useState(false);
   const [RMID, setRMID] = useState("");
   const [password, setPassword] = useState("");
+  const [rmId,setRmId] = useState("")
 
   useEffect(() => {
     RMCreator.getRmUsers(setRmList);
@@ -21,7 +23,7 @@ const CreateRm = () => {
 
   const onSubmit = () => {
     const rm = new RMCreator(name, mobile, email, password);
-    rm.createRM();
+    rm.createRM(setRmList);
   };
 
   function attemptToEdit(el) {
@@ -54,13 +56,24 @@ const CreateRm = () => {
     setPassword("");
   };
 
+  const attemptToDelete = (result) => {
+    if (result) {
+     RMCreator.deleteRm(rmId, setRmList);
+   }
+  } 
+  
+  const deleteHandler = (id) => {
+    setRmId(id)
+    setShow(true)
+  }
+
   return (
     <>
       <AreYouSure
-        callBack={attemptToEdit}
+        callBack={attemptToDelete}
         show={show}
         setShow={setShow}
-        message={"Are you sure to Edit ?"}
+        message={"Are you sure to Delete ?"}
       />
       <main id="main">
         <div className="content-wrapper">
@@ -161,17 +174,20 @@ const CreateRm = () => {
                 <table className="table" id="printedData">
                   <thead>
                     <tr>
+                      <th>Sr. no</th>
                       <th>Name</th>
                       <th>Mobile</th>
                       <th>Email</th>
                       <th>RMID</th>
                       <th>Password</th>
                       <th>Edit</th>
+                      <th>Delete</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {rmList.map((el) => (
-                      <tr>
+                    {rmList.map((el, i) => (
+                      <tr key={i}>
+                        <td>{i + 1}</td>
                         <td>{el.NAME}</td>
                         <td>{el.MOBILE}</td>
                         <td>{el.EMAIL}</td>
@@ -183,6 +199,14 @@ const CreateRm = () => {
                             onClick={() => attemptToEdit(el)}
                             size={20}
                             color="blue"
+                            cursor="pointer"
+                          />
+                        </td>
+                        <td>
+                          <FaTrash
+                            onClick={() => deleteHandler(el._id)}
+                            size={20}
+                            color="red"
                             cursor="pointer"
                           />
                         </td>

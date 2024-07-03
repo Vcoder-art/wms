@@ -17,14 +17,18 @@ export class RMappingCtrl {
     });
   }
 
-  static RmMapping({ rm, clientname, pan, rmid }, setRmClients,setClientDetails) {
+  static RmMapping(
+    { rm, clientname, pan, rmid },
+    setRmClients,
+    setClientDetails
+  ) {
     const request = http.post(Http.apis.rmMapping);
     request.setBody({ rm, clientname, pan, rmid });
 
     Http.loader(true);
     request.call({
       next: (res) => {
-        setClientDetails("")
+        setClientDetails("");
         RMappingCtrl.rmClientList(rm, setRmClients);
         toast.success("Client map successfully.");
         Http.loader(false);
@@ -111,7 +115,22 @@ export class RMappingCtrl {
       },
       error: (error) => {
         Http.loader(false);
-        setClientDetails("")
+        setClientDetails("");
+      },
+    });
+  }
+
+  static getUnmappedRmList(setUnmappedRMList) {
+    const request = http.get(Http.apis.unmappedRmList);
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        Http.loader(false);
+        setUnmappedRMList(res.data.unmappedClients);
+      },
+      error: () => {
+        Http.loader(false);
+        setUnmappedRMList([]);
       },
     });
   }

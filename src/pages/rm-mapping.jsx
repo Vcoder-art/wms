@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { FaChartLine } from "react-icons/fa";
 import { RMappingCtrl } from "../rm-mapping";
+import { ExcelDownloader } from "../uploader/excel-downloader";
 import Select from "react-select";
 
 const RmMapping = () => {
@@ -8,6 +9,7 @@ const RmMapping = () => {
   const [rm, setRm] = useState("");
   const [rmClients, setRmClients] = useState([]);
   const [clientDetails, setClientDetails] = useState("");
+  const [unmappedRMList, setUnmappedRMList] = useState([]);
 
   //dropdown related state
   const [nameOrPanList, setNameOrPanList] = useState([]);
@@ -16,6 +18,7 @@ const RmMapping = () => {
 
   useEffect(() => {
     RMappingCtrl.getRmUsers(setRmList);
+    RMappingCtrl.getUnmappedRmList(setUnmappedRMList);
   }, []);
 
   useEffect(() => {
@@ -42,6 +45,7 @@ const RmMapping = () => {
   };
 
   const rmChangeHandler = (e) => {
+    clearClientDetails();
     setRm(e);
     RMappingCtrl.rmClientList(e.label, setRmClients);
   };
@@ -49,6 +53,12 @@ const RmMapping = () => {
   const clientChangeHandler = (e) => {
     setNameOrPanValue(e);
     RMappingCtrl.clientDetails(e.value.Pan, setClientDetails);
+  };
+
+  const clearClientDetails = () => {
+    setNameOrPanList([]);
+    setNameOrPanValue("");
+    setClientDetails("");
   };
 
   return (
@@ -73,6 +83,19 @@ const RmMapping = () => {
               </div>
             </div>
           </div>
+
+          <button
+            className="btn btn-success"
+            disabled={unmappedRMList.length < 1}
+            onClick={() =>
+              ExcelDownloader.ExportToExcel(
+                unmappedRMList,
+                "Unmapped-client-list"
+              )
+            }
+          >
+            Unmapped Clients
+          </button>
 
           <div className="row  mt-5 shadow-search">
             <div className="col-12 col-md-4">
@@ -137,7 +160,18 @@ const RmMapping = () => {
           )}
 
           {rmClients.length > 0 && (
-            <div className="row mt-5 table-shadow bg-white p-2">
+            <button
+              className="btn btn-success mt-5"
+              onClick={() =>
+                ExcelDownloader.ExportToExcel(rmClients, rm.label.toLowerCase())
+              }
+            >
+              Export{" "}
+            </button>
+          )}
+
+          {rmClients.length > 0 && (
+            <div className="row table-shadow bg-white p-2">
               <section className="upload-recm ">
                 <table className="table" id="printedData">
                   <thead>

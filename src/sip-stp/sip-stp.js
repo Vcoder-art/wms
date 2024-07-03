@@ -34,13 +34,15 @@ export class SipStpController {
     { fromDate, toDate, clientTransType, client },
     setClientWiseList
   ) => {
-    const fromIsoDate = new Date(fromDate).toISOString();
-    const toIsoDate = new Date(toDate).toISOString();
+    const fromIsoDate = new Date(fromDate)
+    const toIsoDate = new Date(toDate)
+    toIsoDate.setUTCHours(23, 0, 0, 0);
+
 
     const request = http.post(Http.apis.getSipStpClientWise);
     request.setBody({
-      startDate: fromIsoDate,
-      endDate: toIsoDate,
+      startDate: fromIsoDate.toISOString(),
+      endDate: toIsoDate.toISOString(),
       pan: client.Pan,
       name: client.Name,
       trans_type: clientTransType,
