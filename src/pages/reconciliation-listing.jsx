@@ -52,7 +52,7 @@ const Reconciliation_Listing = () => {
             </div>
           </div>
 
-          <div className="row justify-content-center mt-5  reconciliation">
+          <div className="row justify-content-center mt-2  reconciliation">
             <div className="col-12 ">
               {tabName == "unmatched" ? (
                 <button
@@ -80,7 +80,7 @@ const Reconciliation_Listing = () => {
               )}
 
               <div className="row justify-content-center">
-                <Tabs className="mt-5 sipstpswp transaction">
+                <Tabs className="mt-2 sipstpswp transaction">
                   <div className="row justify-content-center ">
                     <div className="col-12 col-md-6">
                       <TabList>

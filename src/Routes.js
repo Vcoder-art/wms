@@ -22,11 +22,13 @@ import Transaction_Detail_Report from "./pages/transaction-details-report";
 import User from "./pages/user";
 import RmMapping from "./pages/rm-mapping";
 import CreateRm from "./pages/rm-creator";
+import RMwisereport from "./pages/rm-wise-report";
 
 const ApplicationRoutes = () => {
   return (
     <Routes>
       <Route element={<CreateRm />} path="/create-rm" />
+      <Route element={<RMwisereport />} path="/rm-wise-report" />
       <Route element={<RmMapping />} path="/rm-mapping" />
       <Route element={<User />} path="/user" />
 

@@ -13,7 +13,7 @@ import {
   FaChartLine,
   FaDatabase,
 } from "react-icons/fa";
-
+import { TbReportAnalytics } from "react-icons/tb";
 import { BiTransfer, BiDetail } from "react-icons/bi";
 import { MdSip, MdSavings } from "react-icons/md";
 import { BsBank } from "react-icons/bs";
@@ -243,6 +243,14 @@ const Sidebar = () => {
                 <FaUser />
               </span>
               <span className="menu-title">Create RM</span>
+            </NavLink>
+          </li>
+          <li className="nav-item">
+            <NavLink to="/rm-wise-report" className="d-flex nav-link-c">
+              <span className="menu-icon">
+                <TbReportAnalytics />
+              </span>
+              <span className="menu-title">RM Wise Report</span>
             </NavLink>
           </li>
         </ul>
