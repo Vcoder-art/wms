@@ -26,6 +26,7 @@ export class Upload {
           const worksheet = workbook.Sheets[sheetName];
           let content = utils.sheet_to_csv(worksheet);
           const jsonArray = await csv().fromString(content);
+          console.log(jsonArray)
           this.#callback(jsonArray, this.#file.name);
         };
         reader.readAsArrayBuffer(this.#file);

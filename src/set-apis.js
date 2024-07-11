@@ -60,6 +60,8 @@ function setApis() {
     clientSearch: "/users/client-mapped-rm",
     deleteRm: "/users/delete-rm",
     unmappedRmList: "/users/unmapped-rm-list",
+    downloadFolioDetails: "/reports/download-folio-detail",
+    downloadFamilyPortfolio: "/portfolio/download-family-portfolio",
   });
 }
 

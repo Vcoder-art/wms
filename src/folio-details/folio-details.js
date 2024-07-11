@@ -1,7 +1,8 @@
+import toast from "react-hot-toast";
 import { Http, http } from "../http";
+import { ExcelDownloader } from "../uploader/excel-downloader";
 
 export class FolioDetailsController {
-
   static getFolios(client, setFolios) {
     const request = http.post(Http.apis.getFolioList);
     request.setBody({ name: client.Name, pan: client.Pan });
@@ -37,6 +38,26 @@ export class FolioDetailsController {
       },
       error: (error) => {
         setFolioDetails([]);
+        Http.loader(false);
+      },
+    });
+  }
+
+  static downloadFolioDetails(data) {
+    const request = http.post(Http.apis.downloadFolioDetails);
+    request.setBody({
+      gpan: data.Gpan,
+      pan: data.Pan,
+      name: data.Name,
+    });
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        ExcelDownloader.ExportToExcel(res.data.allfolio, data.Name);
+        Http.loader(false);
+      },
+      error: (error) => {
+        toast.error("Data not found.")
         Http.loader(false);
       },
     });

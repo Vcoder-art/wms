@@ -44,6 +44,8 @@ const Folio_Details = () => {
     FolioDetailsController.getSchemes(e, setFolioDetails);
   };
 
+
+
   return (
     <>
       <main id="main">
@@ -65,6 +67,7 @@ const Folio_Details = () => {
                 </div>
               </div>
             </div>
+
             <div className="view-folio">
               <h3 className="mt-5 text-center">View Folio</h3>
               <div className="row  mt-4 shadow-search">
@@ -91,8 +94,22 @@ const Folio_Details = () => {
                     isDisabled={foliosList.length == 0}
                   />
                 </div>
+                <div className="col-12 col-md-4 mt-lg-0 mt-3">
+                  <button
+                    className="btn btn-primary"
+                    disabled={!nameOrPanValue}
+                    onClick={() =>
+                      FolioDetailsController.downloadFolioDetails(
+                        nameOrPanValue.value
+                      )
+                    }
+                  >
+                    Export Excel
+                  </button>
+                </div>
               </div>
             </div>
+
             <div className="folio-details foliod mb-5">
               <h3 className="mt-5 text-center">Folio Details</h3>
               <div className="row  mt-4 shadow-search">

@@ -1,8 +1,43 @@
 import { Http, http } from "../http";
-import { Link} from "react-router-dom"
-
+import { Link } from "react-router-dom";
+import { ExcelDownloader } from "../uploader/excel-downloader";
 
 export class PortfolioController {
+  static DownloadFamilyPortfolio(data) {
+    const transformedData = data.map((el) => {
+      return {
+        gpan: el.Gpan,
+        pan: el.Pan,
+        name: el.Name,
+      };
+    });
+
+    const request = http.post(Http.apis.downloadFamilyPortfolio);
+    request.setBody(transformedData);
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        
+const flattenData = (data) => {
+  return data.flatMap((item) => {
+    return [
+      ...item.equity,
+      ...item.totalequity,
+      ...item.totaldebt,
+      ...item.clientTotal,
+    ];
+  });
+};
+        ExcelDownloader.ExportToExcel(
+          flattenData(res.data.portfolioValue),
+          "FamilyData"
+        );
+        Http.loader(false);
+      },
+      error: () => Http.loader(false),
+    });
+  }
+
   static getFamilySnapshot(body, setFamilySnapshot) {
     const request = http.post(Http.apis.getFamilySnapshot);
     request.setBody({ pan: body.Pan });
@@ -108,11 +143,10 @@ export class PortfolioController {
       el.gain_loss = +(el.currentvalue - el.purchase).toFixed(2);
       el.currentvalue = +el.currentvalue.toFixed(2);
       el.absolute = +el.absolute.toFixed(2);
-      
-      
+
       if (el.assettype === "EQUITY") {
         equity.data.push(el);
-        equity.total.gainLoss +=  el.gain_loss;
+        equity.total.gainLoss += el.gain_loss;
         equity.total.marketValue += el.currentvalue;
         equity.total.purchase += el.purchase;
       } else if (el.assettype === "DEBT") {
@@ -127,8 +161,6 @@ export class PortfolioController {
         other.total.purchase += el.purchase;
       }
     });
-   
-    
 
     return { equity, debt, other };
   }

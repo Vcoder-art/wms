@@ -126,7 +126,7 @@ const Portfolio = () => {
                 <option value="3">Three</option>
               </select>
             </div> */}
-            <div className="col-12 col-md-2 align-self-center mt-4">
+            <div className="col-6 col-md-2 align-self-center mt-4">
               <button
                 onClick={onShow}
                 className="bg-gradient-primary text-white p-2 custom-button padding-btn "
@@ -134,6 +134,15 @@ const Portfolio = () => {
               >
                 SHOW
               </button>
+              <div className="col-6 col-md-2 align-self-center mt-4">
+                <button
+                  onClick={() => PortfolioController.DownloadFamilyPortfolio(familyPortfolio)}
+                  className="btn btn-primary"
+                  disabled={familyPortfolio.length < 1}
+                >
+                  Export Excel
+                </button>
+              </div>
             </div>
           </div>
           {familySnapshot && (
