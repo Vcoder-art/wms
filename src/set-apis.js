@@ -62,6 +62,9 @@ function setApis() {
     unmappedRmList: "/users/unmapped-rm-list",
     downloadFolioDetails: "/reports/download-folio-detail",
     downloadFamilyPortfolio: "/portfolio/download-family-portfolio",
+    uploadSIPExpiryCAMS: "/upload/upload-sip-cams-expiry",
+    uploadSIPExpiryKARVY: "/upload/upload-sip-karvy-expiry",
+    getSipMiningData:"/upload/get-sip-expiry"
   });
 }
 

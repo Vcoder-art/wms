@@ -13,7 +13,7 @@ export class Upload {
 
   validate() {}
 
-  read() {
+  read(date = {pattern:""}) {
     const fileNameArray = this.#file.name.split(".");
     
     if (fileNameArray[fileNameArray.length - 1].includes("xls")) {
@@ -21,12 +21,13 @@ export class Upload {
         const reader = new FileReader();
         reader.onload = async (e) => {
           const data = e.target.result;
-          const workbook = xlsxRead(data, { type: "array" });
+          const workbook = xlsxRead(data, { type: "array" ,dateNF: date.pattern});
           const sheetName = workbook.SheetNames[0];
           const worksheet = workbook.Sheets[sheetName];
           let content = utils.sheet_to_csv(worksheet);
+          // console.log(content)
           const jsonArray = await csv().fromString(content);
-          console.log(jsonArray)
+          // console.log(jsonArray)
           this.#callback(jsonArray, this.#file.name);
         };
         reader.readAsArrayBuffer(this.#file);

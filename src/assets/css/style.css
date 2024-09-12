@@ -989,3 +989,7 @@ table.table th, table.table td {
     padding-top: 0.5rem !important;
     padding-bottom: 0.5rem !important;
 }
+.h-500px
+{
+  height: 500px;
+}

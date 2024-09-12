@@ -105,7 +105,7 @@ const Reconciliation_Listing = () => {
                             </div>
                           </div>
                         ) : (
-                          <NotFound />
+                          <h1 className="text-center">Data Not Found.</h1>
                         )}
                       </TabPanel>
                       <TabPanel>
@@ -120,20 +120,9 @@ const Reconciliation_Listing = () => {
                             </div>
                           </div>
                         ) : (
-                          <NotFound />
+                          <h1 className="text-center">Data Not Found.</h1>
                         )}
                       </TabPanel>
-                      {/* <TabPanel>
-                        <div className="row">
-                          <div className="col-md-12 bg-white p-lg-5 p-2 table-shadow mb-5">
-                            <MDBDataTable
-                              data={data}
-                              tableFoot={false}
-                              responsive
-                            />
-                          </div>
-                        </div>
-                      </TabPanel> */}
                     </div>
                   </div>
                 </Tabs>

@@ -89,6 +89,15 @@ const Sidebar = () => {
                   <span className="ps-2">Upload Transaction Files</span>
                 </NavLink>
               </li>
+
+              <li className="nav-item">
+                <NavLink to="/upload-sip-exp" className="d-flex nav-link-c">
+                  <span className="menu-icon">
+                    <TbReportAnalytics />
+                  </span>
+                  <span className="menu-title">Upload SIP Expiry</span>
+                </NavLink>
+              </li>
             </ul>
           </li>
 
@@ -237,7 +246,7 @@ const Sidebar = () => {
             </NavLink>
           </li>
 
-         <li className="nav-item">
+          <li className="nav-item">
             <NavLink to="/create-rm" className="d-flex nav-link-c">
               <span className="menu-icon">
                 <FaUser />
@@ -253,6 +262,25 @@ const Sidebar = () => {
               <span className="menu-title">RM Wise Report</span>
             </NavLink>
           </li>
+
+          <li className="nav-item">
+            <NavLink to="/notification" className="d-flex nav-link-c">
+              <span className="menu-icon">
+                <TbReportAnalytics />
+              </span>
+              <span className="menu-title">Notification</span>
+            </NavLink>
+          </li>
+
+          <li className="nav-item">
+            <NavLink to="/sip-mining" className="d-flex nav-link-c">
+              <span className="menu-icon">
+                <TbReportAnalytics />
+              </span>
+              <span className="menu-title">Sip Mining</span>
+            </NavLink>
+          </li>
+
         </ul>
       </aside>
     </>

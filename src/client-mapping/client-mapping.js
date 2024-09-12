@@ -47,7 +47,7 @@ export class ClientMapping extends Validators {
       //     onChange={(e) => checkItem(JSON.parse(e.target.value))}
       //   />
       // );
-      el.PAN = el.PAN ? el.PAN : "-";
+      // el.PAN = el.PAN ? el.PAN : "-";
       return el;
     });
   }

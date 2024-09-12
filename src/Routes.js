@@ -23,10 +23,16 @@ import User from "./pages/user";
 import RmMapping from "./pages/rm-mapping";
 import CreateRm from "./pages/rm-creator";
 import RMwisereport from "./pages/rm-wise-report";
+import Notification from "./pages/notification";
+import UploadSIPExp from "./pages/upload-sip-exp";
+import SipMining from "./pages/sip-mining";
 
 const ApplicationRoutes = () => {
   return (
     <Routes>
+      <Route element={<UploadSIPExp/>} path="/upload-sip-exp" />
+      <Route element={<SipMining/>} path="/sip-mining" />
+      <Route element={<Notification/>} path="/notification" />
       <Route element={<CreateRm />} path="/create-rm" />
       <Route element={<RMwisereport />} path="/rm-wise-report" />
       <Route element={<RmMapping />} path="/rm-mapping" />

@@ -9,7 +9,7 @@ import { columns } from "../client-mapping/table-columns";
 const Client_Mapping = () => {
   const [applicant, setApplicant] = useState("");
   const [pan, setPan] = useState("");
-  const [fromDate, setFromDate] = useState("2017-01-01");
+  const [fromDate, setFromDate] = useState("1900-01-01");
   const [toDate, setToDate] = useState(
     new Date().toISOString().substring(0, 10)
   );
@@ -37,8 +37,8 @@ const Client_Mapping = () => {
   };
 
   const checkItem = (el) => {
-    console.log(el)
-    console.log(compactIds)
+    // console.log(el)
+    // console.log(compactIds)
     setCheckedList(
       el.selectedRows.map((el) => {
         return {
@@ -50,10 +50,10 @@ const Client_Mapping = () => {
 
     const tempArray = [];
 
-    el.selectedRows.map((el) =>
+    el.selectedRows.map((el) =>{
       tempArray.push(...compactIds.get(`${el.NAME}/${el.PAN}/${el.ADDRESS1}`))
-    );
-    console.log(tempArray)
+    });
+ 
     setmergingIds(tempArray);
 
   };

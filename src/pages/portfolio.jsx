@@ -167,7 +167,7 @@ const Portfolio = () => {
                             <tr>
                               <th>Day's Change</th>
                               <th>:</th>
-                              <td>{familySnapshot.Finaldays}</td>
+                              <td>{familySnapshot.Totaldayschange} ({familySnapshot.Newdayschange})</td>
                             </tr>
                             <tr>
                               <th>Dividend</th>
