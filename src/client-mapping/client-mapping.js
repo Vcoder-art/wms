@@ -16,7 +16,7 @@ export class ClientMapping extends Validators {
     this.toDate = toDate;
   }
 
-  fetch(callBack) {
+  fetch(callBack,setList) {
     const request = http.post(Http.apis.clientMapping);
     request.setBody({
       name: this.name,
@@ -31,8 +31,9 @@ export class ClientMapping extends Validators {
         Http.loader(false);
       },
       error: (error) => {
-        console.log(error);
         Http.loader(false);
+        toast.error("data not found.")
+        setList([])
       },
     });
   }

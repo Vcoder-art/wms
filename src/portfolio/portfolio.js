@@ -1,37 +1,29 @@
 import { Http, http } from "../http";
 import { Link } from "react-router-dom";
 import { ExcelDownloader } from "../uploader/excel-downloader";
+import {excelForPortfolio} from "../uploader/new-excel-downloader"
+import toast from "react-hot-toast";
 
 export class PortfolioController {
-  static DownloadFamilyPortfolio(data) {
-    const transformedData = data.map((el) => {
+  static DownloadFamilyPortfolio(familyPortfolio,owner) {
+    const transformedData = familyPortfolio.map((el) => {
       return {
         gpan: el.Gpan,
         pan: el.Pan,
         name: el.Name,
       };
     });
-
+    
     const request = http.post(Http.apis.downloadFamilyPortfolio);
-    request.setBody(transformedData);
+    request.setBody({
+      data:transformedData,
+      pan:owner.value.Pan,
+      name:owner.value.Name
+    });
     Http.loader(true);
     request.call({
       next: (res) => {
-        
-const flattenData = (data) => {
-  return data.flatMap((item) => {
-    return [
-      ...item.equity,
-      ...item.totalequity,
-      ...item.totaldebt,
-      ...item.clientTotal,
-    ];
-  });
-};
-        ExcelDownloader.ExportToExcel(
-          flattenData(res.data.portfolioValue),
-          "FamilyData"
-        );
+        excelForPortfolio(res,owner.value.Name)
         Http.loader(false);
       },
       error: () => Http.loader(false),
@@ -40,20 +32,24 @@ const flattenData = (data) => {
 
   static getFamilySnapshot(body, setFamilySnapshot) {
     const request = http.post(Http.apis.getFamilySnapshot);
-    request.setBody({ pan: body.Pan });
+
+    request.setBody({ pan: body.Pan ? body.Pan : body.Gpan });
     Http.loader(true);
     request.call({
       next: (res) => {
         setFamilySnapshot(res.data.finalArray);
         Http.loader(false);
       },
-      error: () => Http.loader(false),
+      error: () => {
+        toast.error("Sorry data not found.")
+        Http.loader(false)
+      },
     });
   }
 
   static getFamilyPortfolio(body, setFamilyPortfolio) {
     const request = http.post(Http.apis.getFamilyPortfolio);
-    request.setBody({ pan: body.Pan });
+    request.setBody({ pan: body.Pan ? body.Pan : body.Gpan });
     Http.loader(true);
     request.call({
       next: (res) => {
@@ -165,18 +161,33 @@ const flattenData = (data) => {
     return { equity, debt, other };
   }
 
+  static nameCreater = (data) => {
+    if (!data.PAN) {
+      return `${data.INVNAME}/${data.GPAN}`
+    } else {
+      return `${data.INVNAME}/${data.PAN}`
+    }
+  }
+
+  static panChecker = (data) => {
+    if (!data.GPAN && !data.PAN)
+      return true;
+    else
+      return false;
+  }
+
   static dataTransformForSearch = (data) => {
     const alreadyVisited = new Set();
     const tempArray = [];
 
     data.forEach((el) => {
-      if (alreadyVisited.has(`${el.INVNAME}/${el.PAN}`)) {
+      if (alreadyVisited.has(PortfolioController.nameCreater(el))) {
         return false;
       }
-      alreadyVisited.add(`${el.INVNAME}/${el.PAN}`);
+      alreadyVisited.add(PortfolioController.nameCreater(el));
       tempArray.push({
-        value: { Name: el.INVNAME, Pan: el.PAN, Gpan: el.GPAN },
-        label: `${el.INVNAME}/${el.PAN}`,
+        value: { Name: el.INVNAME, Pan: el.PAN, Gpan: el.GPAN, disabled: PortfolioController.panChecker(el) },
+        label: PortfolioController.nameCreater(el),
       });
       return true;
     });

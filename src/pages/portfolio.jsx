@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { FaArrowDown, FaArrowUp, FaChartLine } from "react-icons/fa";
-import { MDBDataTable } from "mdbreact";
 import { columns, PortfolioController } from "../portfolio";
+import { excelForPortfolio } from "../uploader/new-excel-downloader"
 import Select from "react-select";
 
 const data = {
@@ -73,11 +73,13 @@ const Portfolio = () => {
     } else {
       setShowingName(`${el.Name}/${el.Gpan}`);
     }
+
     PortfolioController.getDetailedPortfolio(el, handleDetailedPortfolio, true);
   };
 
   return (
     <>
+
       <main id="main">
         <div className="content-wrapper">
           <div className="page-nav">
@@ -109,6 +111,7 @@ const Portfolio = () => {
                 options={nameOrPanList}
                 value={nameOrPanValue}
                 onChange={(e) => setNameOrPanValue(e)}
+                isOptionDisabled={(data) => data.value.disabled}
               />
             </div>
             {/* <div className="col-12 col-md-4 mt-lg-0 mt-3">
@@ -126,7 +129,7 @@ const Portfolio = () => {
                 <option value="3">Three</option>
               </select>
             </div> */}
-            <div className="col-6 col-md-2 align-self-center mt-4">
+            <div className="col-6 col-md-2 align-self-center mt-3">
               <button
                 onClick={onShow}
                 className="bg-gradient-primary text-white p-2 custom-button padding-btn "
@@ -134,16 +137,18 @@ const Portfolio = () => {
               >
                 SHOW
               </button>
-              <div className="col-6 col-md-2 align-self-center mt-4">
+              </div>
+              <div className="col-6 align-self-center mt-3 text-end">
                 <button
-                  onClick={() => PortfolioController.DownloadFamilyPortfolio(familyPortfolio)}
-                  className="btn btn-primary"
+                  onClick={() => PortfolioController.DownloadFamilyPortfolio(familyPortfolio,nameOrPanValue)}
+                  // onClick={excelForPortfolio}
+                  className="btn btn-primary px-2 px-lg-3 fw-bold"
                   disabled={familyPortfolio.length < 1}
                 >
                   Export Excel
                 </button>
               </div>
-            </div>
+            
           </div>
           {familySnapshot && (
             <section className="upload-recm my-5 portfolio">

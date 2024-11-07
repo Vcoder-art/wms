@@ -111,8 +111,6 @@ const User = () => {
                                       <th>Email</th>
                                       <th>Address</th>
                                       <th>PAN</th>
-                                      <th>City</th>
-                                      <th>Country</th>
                                       <th>Mobile No</th>
                                     </tr>
                                   </thead>
@@ -122,8 +120,6 @@ const User = () => {
                                       <td>{userDetails.userEmail}</td>
                                       <td>{userDetails.address}</td>
                                       <td>{userDetails.PAN}</td>
-                                      <td>{userDetails.city}</td>
-                                      <td>{userDetails.country}</td>
                                       <td>{userDetails.mobileNo}</td>
                                       <td></td>
                                     </tr>
@@ -159,9 +155,8 @@ const User = () => {
                               <th>Email</th>
                               <th>PAN</th>
                               <th>Mobile No</th>
-                              <th>City</th>
-                              <th>Country</th>
-                              <th>Address</th>
+                              <th>RM</th>
+                              <th>KYC</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -173,9 +168,8 @@ const User = () => {
                                   <td>{el.userEmail}</td>
                                   <td>{el.PAN}</td>
                                   <td>{el.mobileNo}</td>
-                                  <td>{el.city}</td>
-                                  <td>{el.country}</td>
-                                  <td>{el.address}</td>
+                                  <td>{el.rm?el.rm:"-"}</td>
+                                  <td>{el.KYC?<span style={{color:"green"}}>YES</span>:<span style={{color:"red"}}>NO</span>}</td>
                                 </tr>
                               );
                             })}

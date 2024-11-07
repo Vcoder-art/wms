@@ -11,6 +11,7 @@
     "bootstrap": "^5.2.0",
     "bootstrap-icons": "^1.10.2",
     "csvtojson": "^2.0.10",
+    "exceljs": "^4.4.0",
     "file-upload-with-preview": "^5.0.8",
     "fontawesome-4.7": "^4.7.0",
     "mdbreact": "^5.2.0",

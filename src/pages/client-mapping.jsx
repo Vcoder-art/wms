@@ -30,7 +30,7 @@ const Client_Mapping = () => {
       clientMapping.fetch(({ finalArray, compactIds }) => {
         setCompactIds(compactIds);
         setList(clientMapping.transform(finalArray));
-      });
+      },setList);
     } else {
       toast.error(clientMapping.errorMessage);
     }

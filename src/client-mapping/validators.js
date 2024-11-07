@@ -18,11 +18,12 @@ export class Validators {
           return;
         }
       }
-    } else {
-      this.errorMessage = "Enter Name Or Pan!";
-      this.valid = false;
-      return;
-    }
+    } 
+    // else {
+    //   this.errorMessage = "Enter Name Or Pan!";
+    //   this.valid = false;
+    //   return;
+    // }
 
     if (!this.body.fromDate) {
       this.errorMessage = "Enter From Date!";
