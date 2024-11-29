@@ -939,6 +939,14 @@ table.dataTable thead .sorting_desc_disabled:before {
   font-weight: 900;
   content: "\f0de";
 }
+.exp-btn
+{
+  
+    border-radius: 16px !important;
+   
+    box-shadow: rgb(0 0 0 / 35%) 0px 5px 15px !important;
+   
+}
 .table.dataTable thead .sorting:before,
 table.dataTable thead .sorting:after,
 table.dataTable thead .sorting_asc:before,

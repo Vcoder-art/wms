@@ -78,7 +78,7 @@ const portfolioFormatter = (data, worksheet) => {
                 worksheet.addRow(Object.values(el))
             })
             worksheet.addRow([""])
-            const rd2 = worksheet.addRow(["Debt Total", "", "", el.totaldebt.purchase, "", el.totaldebt.currentvalue, el.totaldebt.gain])
+            const rd2 = worksheet.addRow(["Debt Total", "", "", el.totaldebt.purchase, "", el.totaldebt.currentvalue, el.totaldebt.gain,el.totaldebt.days,el.totaldebt.absolute,el.totaldebt.cagr])
 
             rd2.eachCell((cell) => {
                 cell.font = { bold: true, color: { argb: "B85042" } };  // Bold text with red color
@@ -100,7 +100,7 @@ const portfolioFormatter = (data, worksheet) => {
             worksheet.addRow(Object.values(el))
         })
         worksheet.addRow([""])
-        const r3 = worksheet.addRow(["Equity Total", "", "", el.totalequity.purchase, "", el.totalequity.currentvalue, el.totalequity.gain])
+        const r3 = worksheet.addRow(["Equity Total", "", "", el.totalequity.purchase, "", el.totalequity.currentvalue, el.totalequity.gain,el.totalequity.days,el.totalequity.absolute,el.totalequity.cagr])
 
         r3.eachCell((cell) => {
             cell.font = { bold: true, color: { argb: "B85042" } };  // Bold text with red color
@@ -127,7 +127,7 @@ const portfolioFormatter = (data, worksheet) => {
     })
 
     //grand total
-    const r5 = worksheet.addRow(["Grand Total", "", "", data.grandTotal.Totalpurchase, "", data.grandTotal.Totalmarketvalue, data.grandTotal.Gainloss, data.grandTotal.Finaldays])
+    const r5 = worksheet.addRow(["Grand Total", "", "", data.grandTotal.Totalpurchase, "", data.grandTotal.Totalmarketvalue, data.grandTotal.Gainloss, data.grandTotal.Finaldays,data.grandTotal.Absolute,data.grandTotal.Finalcagr])
     r5.eachCell((cell) => {
         cell.font = { bold: true, color: { argb: "B85042" } };  // Bold text with red color
         cell.fill = {  // Light blue background fill

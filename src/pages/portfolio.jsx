@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { FaArrowDown, FaArrowUp, FaChartLine } from "react-icons/fa";
 import { columns, PortfolioController } from "../portfolio";
-import { excelForPortfolio } from "../uploader/new-excel-downloader"
+import PortfolioPDF from "./portfolio-pdf"
+import { downloadPdf } from "../uploader/pdf-downloader"
 import Select from "react-select";
 
 const data = {
@@ -28,6 +29,7 @@ const Portfolio = () => {
 
   //showing message top on table
   const [showingName, setShowingName] = useState("");
+  const [portfolioData, setPortfolioData] = useState([])
 
   useEffect(() => {
     if (applicant) {
@@ -47,13 +49,17 @@ const Portfolio = () => {
     );
     PortfolioController.getFamilyPortfolio(
       nameOrPanValue.value,
-      setFamilyPortfolio
+      setFamilyPortfolio,
+      setPortfolioData
     );
     PortfolioController.getDetailedPortfolio(
       nameOrPanValue.value,
       handleDetailedPortfolio,
       false
     );
+   
+    
+   
   };
 
   const handleDetailedPortfolio = (data, total) => {
@@ -114,41 +120,36 @@ const Portfolio = () => {
                 isOptionDisabled={(data) => data.value.disabled}
               />
             </div>
-            {/* <div className="col-12 col-md-4 mt-lg-0 mt-3">
-              <label htmlFor="applicant">
-                <b>Category</b>
-              </label>
-              <select
-                defaultValue={"1"}
-                className="form-select"
-                aria-label="Default select example"
-              >
-                <option>All</option>
-                <option value="1">One</option>
-                <option value="2">Two</option>
-                <option value="3">Three</option>
-              </select>
-            </div> */}
+
             <div className="col-6 col-md-2 align-self-center mt-3">
               <button
                 onClick={onShow}
-                className="bg-gradient-primary text-white p-2 custom-button padding-btn "
+                className="bg-gradient-primary text-white p-2 custom-button padding-btn exp-btn"
                 disabled={!nameOrPanValue}
               >
                 SHOW
               </button>
-              </div>
-              <div className="col-6 align-self-center mt-3 text-end">
-                <button
-                  onClick={() => PortfolioController.DownloadFamilyPortfolio(familyPortfolio,nameOrPanValue)}
-                  // onClick={excelForPortfolio}
-                  className="btn btn-primary px-2 px-lg-3 fw-bold"
-                  disabled={familyPortfolio.length < 1}
-                >
-                  Export Excel
-                </button>
-              </div>
-            
+            </div>
+            <div className="col-6 align-self-center mt-3 text-end">
+              <button
+                onClick={() => PortfolioController.DownloadFamilyPortfolio(familyPortfolio, nameOrPanValue)}
+                className="btn btn-primary px-2 px-lg-3 fw-bold exp-btn"
+                disabled={familyPortfolio.length < 1}
+              >
+                Export Excel
+              </button>
+
+              <button
+                onClick={() => downloadPdf("run", nameOrPanValue.value.Name)}
+                className="btn btn-primary px-2 px-lg-3 fw-bold exp-btn"
+                disabled={familyPortfolio.length < 1}
+              >
+                Export PDF
+              </button>
+            </div>
+
+
+
           </div>
           {familySnapshot && (
             <section className="upload-recm my-5 portfolio">
@@ -172,7 +173,7 @@ const Portfolio = () => {
                             <tr>
                               <th>Day's Change</th>
                               <th>:</th>
-                              <td>{familySnapshot.Totaldayschange} ({familySnapshot.Newdayschange})</td>
+                              <td>{familySnapshot.Totaldayschange} </td>
                             </tr>
                             <tr>
                               <th>Dividend</th>
@@ -221,7 +222,7 @@ const Portfolio = () => {
                                   <tr key={i}>
                                     <td>
                                       <a
-                                        href="#"
+                                        // href="#"
                                         className="ms-2 text-primary"
                                         onClick={() =>
                                           loadPortfolioDetailed(el)
@@ -276,9 +277,9 @@ const Portfolio = () => {
                                   <span className="text-b">Equity</span>
                                 </th>
                               </tr>
-                              {equityWisedData.rows.map((el) => {
+                              {equityWisedData.rows.map((el, i) => {
                                 return (
-                                  <tr>
+                                  <tr key={i}>
                                     <td>{el.scheme}</td>
                                     <td>{el.scheme_name}</td>
                                     <td>{el.folio}</td>
@@ -559,6 +560,7 @@ const Portfolio = () => {
             </section>
           )}
         </div>
+        {familySnapshot ? <PortfolioPDF familySnapshot={familySnapshot} portfolioData={portfolioData} familyPortfolio={familyPortfolio} /> : ""}
       </main>
     </>
   );

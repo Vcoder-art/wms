@@ -23,6 +23,32 @@ export const options = [
     label: "Prodigy Pro Users",
     value: "/user",
   },
+
+  {
+    label: "Rm Mapping",
+    value: "/rm-mapping"
+  },
+
+  {
+    label: "Create RM",
+    value: "/create-rm"
+
+  },
+
+  {
+    label: "RM wise report",
+    value: "/rm-wise-report"
+  },
+
+  {
+    label: "Notification",
+    value: "/notification"
+  },
+
+  {
+    label: "SIP Mining",
+    value: "/sip-mining"
+  },
+
   { label: "Dashboard", value: "/" },
 ];
-  

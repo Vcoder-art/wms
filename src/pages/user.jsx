@@ -156,7 +156,8 @@ const User = () => {
                               <th>PAN</th>
                               <th>Mobile No</th>
                               <th>RM</th>
-                              <th>KYC</th>
+                              <th>IIN</th>
+                              <th>IIN Details</th>
                             </tr>
                           </thead>
                           <tbody>
@@ -169,7 +170,8 @@ const User = () => {
                                   <td>{el.PAN}</td>
                                   <td>{el.mobileNo}</td>
                                   <td>{el.rm?el.rm:"-"}</td>
-                                  <td>{el.KYC?<span style={{color:"green"}}>YES</span>:<span style={{color:"red"}}>NO</span>}</td>
+                                  <td>{el.IIN?<span style={{color:"green"}}>YES</span>:<span style={{color:"red"}}>NO</span>}</td>
+                                  <td>{el.IINdetail?<span style={{color:"green"}}>YES</span>:<span style={{color:"red"}}>NO</span>}</td>
                                 </tr>
                               );
                             })}

@@ -1,22 +1,33 @@
 import React, { useEffect, useState } from "react";
-import { FaBars } from "react-icons/fa";
+import { FaBars, FaSearch } from "react-icons/fa";
 import { Link, useLocation } from "react-router-dom";
 import Dropdown from "react-bootstrap/Dropdown";
 import Profile_Dropdown from "../components/profile-dropdown";
 import Notifications from "../components/notifications";
 import logo from "../assets/img/logo/logo-bfc.png";
-import { options } from "./header/header";
-import {AuthSetter} from "../auth"
+// import { options } from "./header/header";
+import { AuthSetter } from "../auth"
 import { Auth } from "../auth";
+// import Select from "react-select"
+// import { Routing } from "../utils/routing"
+import {VoiceAssistent} from ".././voice-assistent/speech-recognition"
+
 
 const Header = () => {
   const location = useLocation();
   const [toggle, setToggle] = React.useState(false);
   const [routeSearch, setRouteSearch] = useState(location.pathname);
+  const [startSpeech,setStartSpeech] = useState(null)
 
-  useEffect(() => {
-    setRouteSearch(options.find((el) => el.value == location.pathname));
-  }, [location]);
+  useEffect(()=>{
+    const voiceAssistent = new VoiceAssistent()
+    voiceAssistent.startRec()
+    setStartSpeech(voiceAssistent)
+  },[])
+
+  // useEffect(() => {
+  //   setRouteSearch(options.find((el) => el.value == location.pathname));
+  // }, [location]);
 
   React.useEffect(() => {
     if (toggle) {
@@ -31,7 +42,8 @@ const Header = () => {
       <header
         id="header"
         className="header fixed-top d-flex align-items-center"
-      >
+      > 
+      
         <div className="d-flex align-items-center justify-content-between">
           <Link
             to="/"
@@ -46,6 +58,20 @@ const Header = () => {
             className="toggle-sidebar-btn fs-2"
             onClick={() => setToggle(!toggle)}
           />
+          
+          <div style={{marginLeft:"10%",width:"400px"}}>
+          {/* <Select
+          
+            options={options}
+            value={routeSearch}
+            onChange={(e) => {
+              setRouteSearch(e);
+              Routing.navigate(e.value);
+            }}
+          /> */}
+          <button onClick={startSpeech?.start}>BFC Assistant</button>
+          </div>
+
         </div>
 
         <div className="ms-auto">
@@ -54,16 +80,8 @@ const Header = () => {
             <button type="submit" title="Search"> <FaSearch /></button>
 
           </form> */}
-          {/* <Select
-            options={options}
-            value={routeSearch}
-            onChange={(e) => {
-              setRouteSearch(e);
-              Routing.navigate(e.value);
-            }}
-          /> */}
+
           <span>
-            {" "}
             <b>Name </b> : {Auth.user ? Auth.user.name : ""}
           </span>
           <span className="ms-4">

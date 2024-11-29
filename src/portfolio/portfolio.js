@@ -5,6 +5,35 @@ import {excelForPortfolio} from "../uploader/new-excel-downloader"
 import toast from "react-hot-toast";
 
 export class PortfolioController {
+
+  static downloadPdf(familyPortfolio, owner,setPortfolioData) {
+    const transformedData = familyPortfolio.map((el) => {
+      return {
+        gpan: el.Gpan,
+        pan: el.Pan,
+        name: el.Name,
+      };
+    });
+    
+    const request = http.post(Http.apis.downloadPDF);
+    request.setBody({
+      data:transformedData,
+      pan:owner.Pan,
+      name:owner.Name
+    });
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        setPortfolioData(res.data.portfolioValue)
+        Http.loader(false);
+      },
+      error: () => {
+        Http.loader(false)
+        setPortfolioData([])
+      }
+    });
+  }
+
   static DownloadFamilyPortfolio(familyPortfolio,owner) {
     const transformedData = familyPortfolio.map((el) => {
       return {
@@ -47,17 +76,18 @@ export class PortfolioController {
     });
   }
 
-  static getFamilyPortfolio(body, setFamilyPortfolio) {
+  static getFamilyPortfolio(body, setFamilyPortfolio,setPortfolioData) {
     const request = http.post(Http.apis.getFamilyPortfolio);
     request.setBody({ pan: body.Pan ? body.Pan : body.Gpan });
     Http.loader(true);
     request.call({
       next: (res) => {
+        PortfolioController.downloadPdf(res.data.finalArray,body,setPortfolioData)
         setFamilyPortfolio(res.data.finalArray);
         Http.loader(false);
       },
       error: () => Http.loader(false),
-    });
+    })
   }
 
   static getDetailedPortfolio(body, setDetailedPortfolio, isScroll) {
@@ -79,7 +109,7 @@ export class PortfolioController {
         );
 
         Http.loader(false);
-        isScroll && window.scrollTo(0, document.body.scrollHeight);
+        isScroll && window.scrollTo(0, 500);
       },
       error: () => Http.loader(false),
     });

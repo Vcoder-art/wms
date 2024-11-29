@@ -64,7 +64,8 @@ function setApis() {
     downloadFamilyPortfolio: "/portfolio/download-family-portfolio",
     uploadSIPExpiryCAMS: "/upload/upload-sip-cams-expiry",
     uploadSIPExpiryKARVY: "/upload/upload-sip-karvy-expiry",
-    getSipMiningData:"/upload/get-sip-expiry"
+    getSipMiningData:"/upload/get-sip-expiry",
+    downloadPDF:"/portfolio/download-family-portfolio-pdf"
   });
 }
 
