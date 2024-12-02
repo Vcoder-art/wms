@@ -3,8 +3,7 @@ import PortfolioChart from "./portfolio-chart"
 import { PortfolioController } from "../portfolio"
 import { useEffect, useState } from "react"
 
-function PortfolioPDF({ familySnapshot, familyPortfolio, portfolioData }) {
-
+function PortfolioPDF({ familySnapshot, familyPortfolio, portfolioData,headerDetails }) {
     return <>
 
         `<style>
@@ -260,8 +259,8 @@ background:#ff8042;
                         <div className="row">
                             <div className="col-md-5 text-start heading left-add">
 
-                                <h6 className="personalHeading"><b>SUNIL KUMAR GUPTA </b> </h6>
-                                <div>AHNPG8965C</div>
+                                <h6 className="personalHeading"><b>{headerDetails?.name}</b> </h6>
+                                <div>{headerDetails?.pan}</div>
                                 <div>
                                     A3-903 TOWER-2, PURVANCHAL KINGS COURT,<br />
                                     VINAMRA KHAND, GOMTI NAGAR,
@@ -276,7 +275,7 @@ background:#ff8042;
                             </div>
                             <div className="col-md-5">
                                 <h6><b>Portfolio Valuation</b></h6>
-                                <p>As on 03-11-2024</p>
+                                <p>{headerDetails.asondate}</p>
 
                             </div>
                             <div className="col-md-2 left-add">
@@ -564,18 +563,21 @@ background:#ff8042;
                                     </tr>
 
                                     {
-                                        portfolioData.map(data => {
+                                       portfolioData && portfolioData.map((data,i) => {
                                             return <>
-                                                <tr>
+                                                <tr key={i}>
                                                     <td colspan="11" className="text-start name text-blue">{data.name} (PAN : {data.pan})
                                                     </td>
                                                 </tr>
-                                                <tr>
+
+                                                {data.equity.length > 0 && <tr>
                                                     <th colspan="11" className="text-start name ">Equity</th>
-                                                </tr>
-                                                {data.equity.map(el => {
+                                                </tr>}
+
+
+                                                {data.equity.length > 0 && data.equity.map((el,i) => {
                                                     return <>
-                                                        <tr>
+                                                        <tr key={i}>
                                                             <td colspan="11" className="text-start name ">
                                                                 <p className="mb-0 text-success">{el.SCHEME} [{el.FOLIO}]</p>
                                                                 <span className="ml-2"> Current NAV:
@@ -584,7 +586,7 @@ background:#ff8042;
                                                         </tr>
 
                                                         {
-                                                            el.fifoResult10.map(el => <tr>
+                                                            el.fifoResult10.map((el,i) => <tr key={i}>
                                                                 <td>{el.purchasedate}</td>
                                                                 <td>{el.trxtype}</td>
                                                                 <td>{el.balanceunit}</td>
@@ -601,27 +603,31 @@ background:#ff8042;
                                                     </>
                                                 })}
 
-                                                <tr>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td>{data.totalequity.purchase}</td>
-                                                    <td>{data.totalequity.currentvalue}</td>
-                                                    <td>{data.totalequity.gain}</td>
-                                                    <td>{data.totalequity.absolute}</td>
-                                                    <td>{data.totalequity.days}</td>
-                                                    <td>{data.totalequity.cagr}</td>
+                                                {data.equity.length > 0 && <tr className="total">
+                                                    <th>Total</th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th>{data.totalequity.purchase}</th>
+                                                    <th>{data.totalequity.currentvalue}</th>
+                                                    <th>{data.totalequity.gain}</th>
+                                                    <th>{data.totalequity.absolute}</th>
+                                                    <th>{data.totalequity.days}</th>
+                                                    <th>{data.totalequity.cagr}</th>
                                                 </tr>
+                                                }
 
 
-                                                <tr>
-                                                    <th colspan="11" className="text-start name ">Dept</th>
-                                                </tr>
+                                                {
+                                                    data.debt.length > 0 && <tr>
+                                                        <th colspan="11" className="text-start name ">Dept</th>
+                                                    </tr>
+                                                }
 
-                                                {data.debt.map(el => {
+
+                                                {data.debt.length > 0 && data.debt.map((el,i) => {
                                                     return <>
-                                                        <tr>
+                                                        <tr key={i}>
                                                             <td colspan="11" className="text-start name ">
                                                                 <p className="mb-0 text-success">{el.SCHEME} [{el.FOLIO}]</p>
                                                                 <span className="ml-2"> Current NAV:
@@ -630,7 +636,7 @@ background:#ff8042;
                                                         </tr>
 
                                                         {
-                                                            el.fifoResult10.map(el => <tr>
+                                                            el.fifoResult10.map((el,i) => <tr key={i}>
                                                                 <td>{el.purchasedate}</td>
                                                                 <td>{el.trxtype}</td>
                                                                 <td>{el.balanceunit}</td>
@@ -647,18 +653,32 @@ background:#ff8042;
                                                     </>
                                                 })}
 
-                                                <tr>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td></td>
-                                                    <td>{data.totaldebt.purchase}</td>
-                                                    <td>{data.totaldebt.currentvalue}</td>
-                                                    <td>{data.totaldebt.gain}</td>
-                                                    <td>{data.totaldebt.absolute}</td>
-                                                    <td>{data.totaldebt.days}</td>
-                                                    <td>{data.totaldebt.cagr}</td>
+                                                {data.debt.length > 0 && <tr className="total">
+                                                    <th>Total</th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th>{data.totaldebt.purchase}</th>
+                                                    <th>{data.totaldebt.currentvalue}</th>
+                                                    <th>{data.totaldebt.gain}</th>
+                                                    <th>{data.totaldebt.absolute}</th>
+                                                    <th>{data.totaldebt.days}</th>
+                                                    <th>{data.totaldebt.cagr}</th>
                                                 </tr>
+                                                }
+
+                                                {/* <tr className="total">
+                                                    <th>Total</th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th>{data.clientTotal.Totalpurchase}</th>
+                                                    <th>{data.clientTotal.TotalMarketValue}</th>
+                                                    <th>{data.clientTotal.Gainloss}</th>
+                                                    <th>{data.clientTotal.Absolute}</th>
+                                                    <th>{data.clientTotal.days}</th>
+                                                    <th>{data.clientTotal.Cagr}</th>
+                                                </tr> */}
 
                                             </>
                                         })

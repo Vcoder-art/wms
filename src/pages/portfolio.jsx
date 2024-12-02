@@ -29,7 +29,7 @@ const Portfolio = () => {
 
   //showing message top on table
   const [showingName, setShowingName] = useState("");
-  const [portfolioData, setPortfolioData] = useState([])
+  const [portfolioData, setPortfolioData] = useState({})
 
   useEffect(() => {
     if (applicant) {
@@ -560,7 +560,7 @@ const Portfolio = () => {
             </section>
           )}
         </div>
-        {familySnapshot ? <PortfolioPDF familySnapshot={familySnapshot} portfolioData={portfolioData} familyPortfolio={familyPortfolio} /> : ""}
+        {familySnapshot ? <PortfolioPDF familySnapshot={familySnapshot} portfolioData={portfolioData.portfolioValue} headerDetails={portfolioData}  familyPortfolio={familyPortfolio} /> : ""}
       </main>
     </>
   );

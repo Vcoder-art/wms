@@ -24,12 +24,12 @@ export class PortfolioController {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setPortfolioData(res.data.portfolioValue)
+        setPortfolioData(res.data)
         Http.loader(false);
       },
       error: () => {
         Http.loader(false)
-        setPortfolioData([])
+        setPortfolioData({})
       }
     });
   }
