@@ -1,7 +1,7 @@
 import logo from "../assets/img/logo/logo.webp"
 import PortfolioChart from "./portfolio-chart"
-import { PortfolioController } from "../portfolio"
-import { useEffect, useState } from "react"
+// import { PortfolioController } from "../portfolio"
+// import { useEffect, useState } from "react"
 
 function PortfolioPDF({ familySnapshot, familyPortfolio, portfolioData,headerDetails }) {
     return <>
@@ -280,12 +280,12 @@ background:#ff8042;
                             </div>
                             <div className="col-md-2 left-add">
                                 <h6 className="personalHeading"><b>Relationship Manager </b> </h6>
-                                <div>SUNIL KUMAR GUPTA </div>
+                                <div>{headerDetails?.rm?.RM}</div>
                                 <div>
-                                    sunilguptabfc@gmail.com
+                                   {headerDetails?.rm?.EMAIL}
                                 </div>
                                 <div>
-                                    54894988484
+                                    {headerDetails?.rm?.MOBILE}
                                 </div>
                             </div>
                         </div>
@@ -338,7 +338,7 @@ background:#ff8042;
                                         <th>Total</th>
                                         <th>{familySnapshot.Totalpurchase}</th>
                                         <th>{familySnapshot.Totalmarketvalue}</th>
-                                        <th>0</th>
+                                        <th>{familySnapshot.absoluteReturn}</th>
                                         <th>{familySnapshot.Finalcagr}</th>
                                         <th>{familySnapshot.Gainloss}</th>
                                         <th>{familySnapshot.Finaldays}</th>
