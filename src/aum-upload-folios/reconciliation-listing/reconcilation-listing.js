@@ -28,20 +28,22 @@ export class ReconciliationListing {
         el.difference_in_unit = el.difference_in_unit.toFixed(3);
       }
 
-      const temp = <span
-        className="text-primary ps-2"
-        role="button"
-        onClick={() => {
-          sessionStorage.setItem("recon_data", JSON.stringify(el));
-          window.open("/transaction-detail-report", "_blank");
-        }}
-      >
-        {el.scheme}
-      </span>
+      el.path = "reconcilation";
+
+      const temp = (
+        <span
+          className="text-primary ps-2"
+          role="button"
+          onClick={() => {
+            sessionStorage.setItem("transaction", JSON.stringify(el));
+            window.open("/transaction-detail-report", "_blank");
+          }}
+        >
+          {el.scheme}
+        </span>
+      );
 
       el.scheme = temp;
-
-
 
       if (el.status === "unmatched") {
         unmatched.push(el);

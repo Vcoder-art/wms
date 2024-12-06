@@ -4,12 +4,23 @@ import { Http, http } from "../../http";
 export class TransactionDetailsReport {
   static getTransactionDetails(clientObject, setAllStatesValue) {
     const request = http.post(Http.apis.portfolioTransactionDetail);
-    request.setBody({
-      rta: clientObject.RTA,
-      folio: clientObject.FOLIO,
-      product: clientObject.PRODCODE,
-      schemecode: clientObject.SCHEMECODE,
-    });
+
+    if (clientObject.path === "data-management") {
+      request.setBody({
+        rta: clientObject.RTA,
+        folio: clientObject.FOLIO,
+        product: clientObject.PRODCODE,
+        schemecode: clientObject.SCHEMECODE,
+      });
+    } else if (clientObject.path === "reconcilation") {
+      request.setBody({
+        rta: clientObject.rta,
+        folio: clientObject.folio,
+        product: clientObject.product,
+        schemecode: clientObject.schemecode,
+      });
+    }
+
     Http.loader(true);
     request.call({
       next: (res) => {
@@ -33,7 +44,7 @@ export class TransactionDetailsReport {
     Http.loader(true);
     request.call({
       next: (res) => {
-        toast.success("deleted successfully!")
+        toast.success("deleted successfully!");
         init();
       },
       error: (error) => {

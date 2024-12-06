@@ -8,7 +8,6 @@ import {
   reconciliationColumns,
 } from "../aum-upload-folios";
 import { ExcelDownloader } from "../uploader/excel-downloader";
-import NotFound from "../components/not-found";
 
 const data = {
   columns: reconciliationColumns,

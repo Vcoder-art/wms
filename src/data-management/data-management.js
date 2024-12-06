@@ -1,4 +1,4 @@
-import {toast} from "react-hot-toast";
+import { toast } from "react-hot-toast";
 import { Http, http } from "../http";
 
 export class DataManagement {
@@ -29,6 +29,8 @@ export class DataManagement {
 
   static transform(data, getFullFolioDetails) {
     data.forEach((el) => {
+      el.path = "data-management";
+
       el.SCHEME_NAME = (
         <span
           className="text-primary ps-2"
@@ -93,7 +95,7 @@ export class DataManagement {
       },
       error: (error) => {
         setShortFolioDetails([]);
-        toast.error("Not Found!")
+        toast.error("Not Found!");
         Http.loader(false);
       },
     });

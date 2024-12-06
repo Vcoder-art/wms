@@ -47,7 +47,7 @@ const Transaction_Detail_Report = () => {
 
   const onDeleteAttempt = (result) => {
     if (result) {
-      setToggleClearRows(!toggledClearRows)
+      setToggleClearRows(!toggledClearRows);
       TransactionDetailsReport.deleteTransaction({
         ids: selectedRows,
         rta: RTA,
