@@ -1,0 +1,1 @@
+disable excel validation in upload.js file

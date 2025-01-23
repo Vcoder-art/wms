@@ -8,8 +8,8 @@ import {
 
 const tableData = {
   columns,
-  rows:[]
-}
+  rows: [],
+};
 
 const Portfolio_Detail_Report = () => {
   const [cNav, setCNav] = useState("");
@@ -33,7 +33,7 @@ const Portfolio_Detail_Report = () => {
   }) => {
     setCNav(cnav);
     setFolioData(foliodata);
-    setTransactionData({...transactionData ,rows:data});
+    setTransactionData({ ...transactionData, rows: data });
     setAmount(amount);
     setTotalUnits(totalUnits);
   };
@@ -88,7 +88,11 @@ const Portfolio_Detail_Report = () => {
             <div className="container-fluid">
               <div className="row table-shadow bg-white  px-3 py-3">
                 <div className="col-12">
-                  <MDBDataTable data={transactionData} pagesAmount={50} />
+                  <MDBDataTable
+                    data={transactionData}
+                    pagesAmount={50}
+                    entries={100}
+                  />
                 </div>
               </div>
             </div>

@@ -1,12 +1,14 @@
 import { Validators } from "./validator";
 import { Http, http } from "../http";
 import toast from "react-hot-toast";
+import { saveTransMasterFileNames } from "../utils/utils";
 
 export class TransKarvy extends Validators {
   jsonDataForUpload = [];
   static invalidMessage = "Invalid Trans Karvy File!";
+  filename = "";
 
-  constructor(json) {
+  constructor(json, filename) {
     super(json[0], {
       TD_ACNO: false,
       FMCODE: false,
@@ -15,14 +17,18 @@ export class TransKarvy extends Validators {
       TD_TRNO: false,
     });
     this.jsonDataForUpload = json;
+    this.filename = filename;
   }
 
-  uploadDumpAll(json = this.jsonDataForUpload) {
+  uploadDumpAll(filesSetter) {
+    const json = this.jsonDataForUpload;
     const request = http.post(Http.apis.uploadDump);
     request.setBody({ table: "transkarvy", uploaddata: json });
     Http.loader(true);
     request.call({
       next: (res) => {
+        saveTransMasterFileNames(this.filename, "TRANS_KARVY");
+        filesSetter();
         this.uploadTransKarvy();
       },
       error: (error) => {
@@ -54,7 +60,7 @@ export class TransKarvy extends Validators {
             "_blank"
           );
         } else {
-         toast.success("Successfully Uploaded.");
+          toast.success("Successfully Uploaded.");
         }
       },
       error: (error) => {

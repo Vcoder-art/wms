@@ -1,4 +1,4 @@
-import { Routes, Route,Navigate } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Sip_Stp_Swp from "./pages/sip_stp_swp";
 import Client_Mapping from "./pages/client-mapping";
 import Tax_Saving_Investment from "./pages/tax-saving-investment";
@@ -26,13 +26,14 @@ import RMwisereport from "./pages/rm-wise-report";
 import Notification from "./pages/notification";
 import UploadSIPExp from "./pages/upload-sip-exp";
 import SipMining from "./pages/sip-mining";
+import FolioLookup from "./pages/folio-lookup";
 
 const ApplicationRoutes = () => {
   return (
     <Routes>
-      <Route element={<UploadSIPExp/>} path="/upload-sip-exp" />
-      <Route element={<SipMining/>} path="/sip-mining" />
-      <Route element={<Notification/>} path="/notification" />
+      <Route element={<UploadSIPExp />} path="/upload-sip-exp" />
+      <Route element={<SipMining />} path="/sip-mining" />
+      <Route element={<Notification />} path="/notification" />
       <Route element={<CreateRm />} path="/create-rm" />
       <Route element={<RMwisereport />} path="/rm-wise-report" />
       <Route element={<RmMapping />} path="/rm-mapping" />
@@ -75,7 +76,7 @@ const ApplicationRoutes = () => {
       <Route element={<Transaction />} path="/transaction" />
       <Route element={<Portfolio />} path="/portfolio" />
       <Route element={<Folio_Details />} path="/folio-details" />
-
+      <Route element={<FolioLookup />} path="/folio-lookup" />
       <Route
         path="/upload-master-files-trans"
         element={<Upload_Master_Files_Trans />}

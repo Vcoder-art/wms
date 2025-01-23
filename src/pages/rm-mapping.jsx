@@ -1,13 +1,17 @@
 import React, { useEffect, useState } from "react";
 import { FaChartLine } from "react-icons/fa";
-import { RMappingCtrl } from "../rm-mapping";
+import { RMappingCtrl, clientColumns } from "../rm-mapping";
+import { MDBDataTable } from "mdbreact";
 import { ExcelDownloader } from "../uploader/excel-downloader";
 import Select from "react-select";
 
 const RmMapping = () => {
   const [rmList, setRmList] = useState([]);
   const [rm, setRm] = useState("");
-  const [rmClients, setRmClients] = useState([]);
+  const [rmClients, setRmClients] = useState({
+    columns: clientColumns,
+    rows: [],
+  });
   const [clientDetails, setClientDetails] = useState("");
   const [unmappedRMList, setUnmappedRMList] = useState([]);
 
@@ -21,11 +25,15 @@ const RmMapping = () => {
     RMappingCtrl.getUnmappedRmList(setUnmappedRMList);
   }, []);
 
+  function test(data) {
+    setNameOrPanList(data);
+  }
+
   useEffect(() => {
     if (applicant) {
       const time = setTimeout(() => {
         //api call and set setNameOrPanList
-        RMappingCtrl.searchNameOrPan(applicant, setNameOrPanList);
+        RMappingCtrl.searchNameOrPan(applicant, test);
       }, 500);
       return () => clearTimeout(time);
     }
@@ -38,8 +46,11 @@ const RmMapping = () => {
         rmid: rm.value,
         clientname: nameOrPanValue.value.Name,
         pan: nameOrPanValue.value.Pan,
+        gpan: nameOrPanValue.value.Gpan,
       },
-      setRmClients,
+      (clients) => {
+        setRmClients({ ...rmClients, rows: clients });
+      },
       setClientDetails
     );
   };
@@ -47,12 +58,14 @@ const RmMapping = () => {
   const rmChangeHandler = (e) => {
     clearClientDetails();
     setRm(e);
-    RMappingCtrl.rmClientList(e.label, setRmClients);
+    RMappingCtrl.rmClientList(e.label, (clients) => {
+      setRmClients({ ...rmClients, rows: clients });
+    });
   };
 
   const clientChangeHandler = (e) => {
     setNameOrPanValue(e);
-    RMappingCtrl.clientDetails(e.value.Pan, setClientDetails);
+    RMappingCtrl.clientDetails(e.value, setClientDetails);
   };
 
   const clearClientDetails = () => {
@@ -142,6 +155,7 @@ const RmMapping = () => {
                         <th>Name</th>
                         <th>Pan</th>
                         <th>RMID</th>
+                        <th>GPAN</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -149,8 +163,11 @@ const RmMapping = () => {
                         <td>{clientDetails.ENTRY_DATE}</td>
                         <td>{clientDetails.RM}</td>
                         <td>{clientDetails.CLIENTNAME}</td>
-                        <td>{clientDetails.PAN}</td>
+                        <td>{clientDetails.PAN ? clientDetails.PAN : "---"}</td>
                         <td>{clientDetails.RMID}</td>
+                        <td>
+                          {clientDetails.GPAN ? clientDetails.GPAN : "---"}
+                        </td>
                       </tr>
                     </tbody>
                   </table>
@@ -159,18 +176,21 @@ const RmMapping = () => {
             </>
           )}
 
-          {rmClients.length > 0 && (
+          {rmClients.rows.length > 0 && (
             <button
               className="btn btn-success mt-5"
               onClick={() =>
-                ExcelDownloader.ExportToExcel(rmClients, rm.label.toLowerCase())
+                ExcelDownloader.ExportToExcel(
+                  rmClients.rows,
+                  rm.label.toLowerCase()
+                )
               }
             >
-              Export{" "}
+              Export
             </button>
           )}
 
-          {rmClients.length > 0 && (
+          {/* {rmClients.length > 0 && (
             <div className="row table-shadow bg-white p-2">
               <section className="upload-recm ">
                 <table className="table" id="printedData">
@@ -195,7 +215,18 @@ const RmMapping = () => {
                 </table>
               </section>
             </div>
-          )}
+          )} */}
+          <div className="row mt-5 clientmap">
+            <div className="col-12 bg-white p-3 table-shadow mb-5">
+              <MDBDataTable
+                maxHeight={500}
+                entries={100}
+                data={rmClients}
+                tableFoot={false}
+                scrollY={true}
+              />
+            </div>
+          </div>
         </div>
       </main>
     </>

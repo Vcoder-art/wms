@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { FaClipboardCheck, FaUpload } from "react-icons/fa";
 import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
@@ -7,25 +7,36 @@ import { Upload } from "../uploader/upload";
 import { Cams } from "../upload-folios/cams";
 import { Karvy } from "../upload-folios/karvy";
 import { toast } from "react-hot-toast";
+import { getMasterSavedFiles } from "../utils/utils";
+import FileList from "../components/fileNames";
 
 const Upload_Master_Files = () => {
   const [inputMessage, setInputMessage] = useState("");
+  const [savedFiles, setSavedFiles] = useState([]);
 
-  const camsCallback = (json) => {
-    const cams = new Cams(json);
+  useEffect(() => {
+    filesSetter();
+  }, []);
+
+  const filesSetter = () => {
+    setSavedFiles(getMasterSavedFiles());
+  };
+
+  const camsCallback = (json, filename) => {
+    const cams = new Cams(json, filename);
     cams.isKeysExist();
     if (cams.valid) {
-      cams.uploadDumpAll();
+      cams.uploadDumpAll(filesSetter);
     } else {
       toast.error(Cams.invalidMessage);
     }
   };
 
-  const karvyCallback = (json) => {
-    const karvy = new Karvy(json);
+  const karvyCallback = (json, fileName) => {
+    const karvy = new Karvy(json, fileName);
     karvy.isKeysExist();
     if (karvy.valid) {
-      karvy.uploadDumpAll();
+      karvy.uploadDumpAll(filesSetter);
     } else {
       toast.error(Karvy.invalidMessage);
     }
@@ -74,7 +85,7 @@ const Upload_Master_Files = () => {
             </div>
 
             <div className="row justify-content-center mt-5">
-              <div className="col-12 col-md-4">
+              <div className="col-10 col-md-4">
                 <div style={{ textAlign: "center" }}>{inputMessage}</div>
 
                 <Tabs
@@ -110,6 +121,10 @@ const Upload_Master_Files = () => {
                     </div>
                   </Tab>
                 </Tabs>
+              </div>
+
+              <div className="col-2 col-md-4" style={{ marginLeft: "10%" }}>
+                <FileList files={savedFiles} />
               </div>
             </div>
           </div>

@@ -5,7 +5,10 @@ export class TransactionDetailsReport {
   static getTransactionDetails(clientObject, setAllStatesValue) {
     const request = http.post(Http.apis.portfolioTransactionDetail);
 
-    if (clientObject.path === "data-management") {
+    if (
+      clientObject.path === "data-management" ||
+      clientObject.path === "folio-lookup"
+    ) {
       request.setBody({
         rta: clientObject.RTA,
         folio: clientObject.FOLIO,

@@ -1,12 +1,14 @@
 import { Validators } from "./validator";
 import { Http, http } from "../http";
 import toast from "react-hot-toast";
+import { saveTransMasterFileNames } from "../utils/utils";
 
 export class TransCams extends Validators {
   jsonDataForUpload = [];
   static invalidMessage = "Invalid Trans Cams File!";
+  filename = "";
 
-  constructor(json) {
+  constructor(json, filename) {
     super(json[0], {
       FOLIO_NO: false,
       PRODCODE: false,
@@ -15,14 +17,18 @@ export class TransCams extends Validators {
       TRXNNO: false,
     });
     this.jsonDataForUpload = json;
+    this.filename = filename;
   }
 
-  uploadDumpAll(json = this.jsonDataForUpload) {
+  uploadDumpAll(filesSetter) {
+    const json = this.jsonDataForUpload;
     const request = http.post(Http.apis.uploadDump);
     request.setBody({ table: "transcams", uploaddata: json });
     Http.loader(true);
     request.call({
       next: (res) => {
+        saveTransMasterFileNames(this.filename, "TRANS_CAMS");
+        filesSetter();
         this.uploadTransCams();
       },
       error: (error) => {
@@ -54,7 +60,7 @@ export class TransCams extends Validators {
             "_blank"
           );
         } else {
-         toast.success("Successfully Uploaded.");
+          toast.success("Successfully Uploaded.");
         }
       },
       error: (error) => {

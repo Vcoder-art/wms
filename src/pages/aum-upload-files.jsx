@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { FaClipboardCheck, FaUpload } from "react-icons/fa";
 import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
@@ -10,22 +10,35 @@ import {
   UploadAUMKARVY,
 } from "../aum-upload-folios";
 import { toast } from "react-hot-toast";
-import { isAlreadyRegister } from "../utils/utils";
 import { Http } from "../http";
 import AreYouSure from "../components/are-you-sure";
+import { getAUMSavedFiles } from "../utils/utils";
+import FileList from "../components/fileNames";
 
 const AUM_Master_Files = () => {
   const [inputMessage, setInputMessage] = useState("");
   const [popup, setPopup] = useState(false);
+  const [camsDeletePopup, setCamsDeletePopup] = useState(false);
+  const [karvyDeletePopup, setKarvyDeletePopup] = useState(false);
+
+  const [savedFiles, setSavedFiles] = useState([]);
+
+  useEffect(() => {
+    filesSetter();
+  }, []);
+
+  const filesSetter = () => {
+    setSavedFiles(getAUMSavedFiles());
+  };
 
   const camsCallback = (json, fileName) => {
     const cams = new Cams(json, fileName);
-    cams.uploadDumpAll();
+    cams.uploadDumpAll(filesSetter);
   };
 
   const karvyCallback = (json, fileName) => {
     const karvy = new Karvy(json, fileName);
-    karvy.uploadDumpAll(fileName);
+    karvy.uploadDumpAll(filesSetter);
   };
 
   const camsUploader = (e) => {
@@ -36,13 +49,9 @@ const AUM_Master_Files = () => {
         return;
       }
 
-      if (!isAlreadyRegister(e.target.files[0].name)) {
-        Http.loader(true);
-        const upload = new UploadAUMCAMS(e.target.files[0], camsCallback);
-        upload.read();
-      } else {
-        toast.error("This File Already Uploaded!");
-      }
+      Http.loader(true);
+      const upload = new UploadAUMCAMS(e.target.files[0], camsCallback);
+      upload.read();
     }
   };
 
@@ -53,14 +62,9 @@ const AUM_Master_Files = () => {
         toast.error(Karvy.invalidMessage);
         return;
       }
-
-      if (!isAlreadyRegister(e.target.files[0].name)) {
-        Http.loader(true);
-        const upload = new UploadAUMKARVY(e.target.files[0], karvyCallback);
-        upload.read();
-      } else {
-        toast.error("This File Already Uploaded!");
-      }
+      Http.loader(true);
+      const upload = new UploadAUMKARVY(e.target.files[0], karvyCallback);
+      upload.read();
     }
   };
 
@@ -78,6 +82,18 @@ const AUM_Master_Files = () => {
     }
   };
 
+  const camsDeleteCallBack = (result) => {
+    if (result) {
+      Cams.deleteCamsAum();
+    }
+  };
+
+  const karvyDeleteCallBack = (result) => {
+    if (result) {
+      Karvy.deleteKarvyAum();
+    }
+  };
+
   return (
     <>
       <AreYouSure
@@ -85,6 +101,18 @@ const AUM_Master_Files = () => {
         show={popup}
         callBack={deleteCallBack}
         message={"Are you sure want to delete old AUM files ?"}
+      />
+      <AreYouSure
+        setShow={setCamsDeletePopup}
+        show={camsDeletePopup}
+        callBack={camsDeleteCallBack}
+        message={"Are you sure want to delete old Cams files ?"}
+      />
+      <AreYouSure
+        setShow={setKarvyDeletePopup}
+        show={karvyDeletePopup}
+        callBack={karvyDeleteCallBack}
+        message={"Are you sure want to delete old Karvy files ?"}
       />
       <main id="main">
         <div className="content-wrapper">
@@ -107,14 +135,31 @@ const AUM_Master_Files = () => {
             </div>
 
             <button
-              className="btn btn-success mt-2"
+              className="btn-warning mt-2"
               onClick={() => setPopup(true)}
+              style={{ marginLeft: "10px", borderRadius: "10px" }}
             >
               Delete AUM Files
             </button>
 
+            <button
+              className="btn-warning mt-2"
+              style={{ marginLeft: "10px", borderRadius: "10px" }}
+              onClick={() => setCamsDeletePopup(true)}
+            >
+              Delete Cams Files
+            </button>
+
+            <button
+              className="btn-warning mt-2 "
+              style={{ marginLeft: "10px", borderRadius: "10px" }}
+              onClick={() => setKarvyDeletePopup(true)}
+            >
+              Delete Karvy Files
+            </button>
+
             <div className="row justify-content-center mt-5">
-              <div className="col-12 col-md-4">
+              <div className="col-10 col-md-4">
                 <div style={{ textAlign: "center" }}>{inputMessage}</div>
 
                 <Tabs
@@ -151,6 +196,10 @@ const AUM_Master_Files = () => {
                     </div>
                   </Tab>
                 </Tabs>
+              </div>
+
+              <div className="col-2 col-md-4" style={{ marginLeft: "10%" }}>
+                <FileList files={savedFiles} />
               </div>
             </div>
           </div>

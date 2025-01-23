@@ -1,11 +1,10 @@
 import { Http, http } from "../http";
 import toast from "react-hot-toast";
-import { saveFileName } from "../utils/utils";
 
 export class Karvy {
   jsonDataForUpload = [];
   static invalidMessage = "Invalid Karvy File!";
-  static match = "W0"
+  static match = "W0";
   fileName = "";
 
   constructor(json, fileName) {
@@ -24,7 +23,7 @@ export class Karvy {
   uploadDumpAll() {
     const json = this.jsonDataForUpload;
     const request = http.post(Http.apis.uploadSIPExpiryKARVY);
-    request.setBody({uploaddata:json});
+    request.setBody({ uploaddata: json });
 
     request.call({
       next: (res) => {

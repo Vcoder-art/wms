@@ -18,12 +18,12 @@ export class RMappingCtrl {
   }
 
   static RmMapping(
-    { rm, clientname, pan, rmid },
+    { rm, clientname, pan, rmid, gpan },
     setRmClients,
     setClientDetails
   ) {
     const request = http.post(Http.apis.rmMapping);
-    request.setBody({ rm, clientname, pan, rmid });
+    request.setBody({ rm, clientname, pan, rmid, gpan });
 
     Http.loader(true);
     request.call({
@@ -47,7 +47,7 @@ export class RMappingCtrl {
   }
 
   static searchNameOrPan(data, setNameOrPanList) {
-    const request = http.post(Http.apis.searchNameOrPan);
+    const request = http.post(Http.apis.searchNameOrPanForRMmapping);
     request.setBody({ name: data });
 
     Http.loader(true);
@@ -68,17 +68,17 @@ export class RMappingCtrl {
     const tempArray = [];
 
     data.forEach((el) => {
-      if (!el.PAN) {
-        return;
-      }
+      // if (!el.PAN) {
+      //   return;
+      // }
 
-      if (alreadyVisited.has(`${el.INVNAME}/${el.PAN}`)) {
+      if (alreadyVisited.has(`${el.INVNAME}/${el.PAN}/${el.GPAN}`)) {
         return false;
       }
-      alreadyVisited.add(`${el.INVNAME}/${el.PAN}`);
+      alreadyVisited.add(`${el.INVNAME}/${el.PAN}/${el.GPAN}`);
       tempArray.push({
         value: { Name: el.INVNAME, Pan: el.PAN, Gpan: el.GPAN },
-        label: `${el.INVNAME}/${el.PAN}`,
+        label: `${el.INVNAME}/${el.PAN ? el.PAN : "G-" + el.GPAN}`,
       });
       return true;
     });
@@ -104,9 +104,9 @@ export class RMappingCtrl {
     });
   }
 
-  static clientDetails(pan, setClientDetails) {
+  static clientDetails(data, setClientDetails) {
     const request = http.post(Http.apis.clientSearch);
-    request.setBody({ pan });
+    request.setBody({ pan: data.Pan, gpan: data.Gpan, name: data.Name });
     Http.loader(true);
     request.call({
       next: (res) => {

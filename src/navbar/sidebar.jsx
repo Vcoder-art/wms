@@ -281,6 +281,14 @@ const Sidebar = () => {
             </NavLink>
           </li>
 
+          <li className="nav-item">
+            <NavLink to="/folio-lookup" className="d-flex nav-link-c">
+              <span className="menu-icon">
+                <TbReportAnalytics />
+              </span>
+              <span className="menu-title">Folio Lookup</span>
+            </NavLink>
+          </li>
         </ul>
       </aside>
     </>

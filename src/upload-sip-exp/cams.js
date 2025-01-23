@@ -1,6 +1,5 @@
 import { Http, http } from "../http";
 import toast from "react-hot-toast";
-import { saveFileName } from "../utils/utils";
 
 export class Cams {
   jsonDataForUpload = [];
@@ -24,7 +23,7 @@ export class Cams {
   uploadDumpAll() {
     const json = this.jsonDataForUpload;
     const request = http.post(Http.apis.uploadSIPExpiryCAMS);
-    request.setBody({uploaddata:json});
+    request.setBody({ uploaddata: json });
     // Http.loader(true);
     request.call({
       next: (res) => {
@@ -37,6 +36,4 @@ export class Cams {
       },
     });
   }
-
- 
 }

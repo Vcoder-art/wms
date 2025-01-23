@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from "react";
 import { FaArrowDown, FaArrowUp, FaChartLine } from "react-icons/fa";
 import { columns, PortfolioController } from "../portfolio";
-import PortfolioPDF from "./portfolio-pdf"
-import { downloadPdf } from "../uploader/pdf-downloader"
+import PortfolioPDF from "./portfolio-pdf";
+import { downloadPdf } from "../uploader/pdf-downloader";
 import Select from "react-select";
 
 const data = {
@@ -29,7 +29,7 @@ const Portfolio = () => {
 
   //showing message top on table
   const [showingName, setShowingName] = useState("");
-  const [portfolioData, setPortfolioData] = useState({})
+  const [portfolioData, setPortfolioData] = useState({});
 
   useEffect(() => {
     if (applicant) {
@@ -57,9 +57,6 @@ const Portfolio = () => {
       handleDetailedPortfolio,
       false
     );
-   
-    
-   
   };
 
   const handleDetailedPortfolio = (data, total) => {
@@ -85,7 +82,6 @@ const Portfolio = () => {
 
   return (
     <>
-
       <main id="main">
         <div className="content-wrapper">
           <div className="page-nav">
@@ -132,7 +128,12 @@ const Portfolio = () => {
             </div>
             <div className="col-6 align-self-center mt-3 text-end">
               <button
-                onClick={() => PortfolioController.DownloadFamilyPortfolio(familyPortfolio, nameOrPanValue)}
+                onClick={() =>
+                  PortfolioController.DownloadFamilyPortfolio(
+                    familyPortfolio,
+                    nameOrPanValue
+                  )
+                }
                 className="btn btn-primary px-2 px-lg-3 fw-bold exp-btn"
                 disabled={familyPortfolio.length < 1}
               >
@@ -147,9 +148,6 @@ const Portfolio = () => {
                 Export PDF
               </button>
             </div>
-
-
-
           </div>
           {familySnapshot && (
             <section className="upload-recm my-5 portfolio">
@@ -560,7 +558,16 @@ const Portfolio = () => {
             </section>
           )}
         </div>
-        {familySnapshot ? <PortfolioPDF familySnapshot={familySnapshot} portfolioData={portfolioData.portfolioValue} headerDetails={portfolioData}  familyPortfolio={familyPortfolio} /> : ""}
+        {familySnapshot ? (
+          <PortfolioPDF
+            familySnapshot={familySnapshot}
+            portfolioData={portfolioData.portfolioValue}
+            headerDetails={portfolioData}
+            familyPortfolio={familyPortfolio}
+          />
+        ) : (
+          ""
+        )}
       </main>
     </>
   );

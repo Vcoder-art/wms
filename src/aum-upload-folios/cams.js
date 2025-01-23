@@ -1,6 +1,6 @@
 import { Http, http } from "../http";
 import toast from "react-hot-toast";
-import { saveFileName } from "../utils/utils";
+import { saveAumFileNames } from "../utils/utils";
 
 export class Cams {
   jsonDataForUpload = [];
@@ -21,14 +21,15 @@ export class Cams {
     return true;
   }
 
-  uploadDumpAll() {
+  uploadDumpAll(filesSetter) {
     const json = this.jsonDataForUpload;
     const request = http.post(Http.apis.uploadAUMCams);
     request.setBody(json);
     // Http.loader(true);
     request.call({
       next: (res) => {
-        saveFileName(this.fileName);
+        saveAumFileNames(this.fileName, "CAMS");
+        filesSetter();
         Http.loader(false);
         toast.success("Successfully Uploaded.");
       },
@@ -46,6 +47,21 @@ export class Cams {
       next: (res) => {
         Http.loader(false);
         toast.success("Old file deleted.");
+      },
+      error: (error) => {
+        Http.loader(false);
+        toast.error("Failed To delete.");
+      },
+    });
+  }
+
+  static deleteCamsAum() {
+    const request = http.get(Http.apis.deleteCamsAum);
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        Http.loader(false);
+        toast.success("Cams file deleted.");
       },
       error: (error) => {
         Http.loader(false);

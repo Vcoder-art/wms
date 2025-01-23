@@ -64,9 +64,14 @@ function setApis() {
     downloadFamilyPortfolio: "/portfolio/download-family-portfolio",
     uploadSIPExpiryCAMS: "/upload/upload-sip-cams-expiry",
     uploadSIPExpiryKARVY: "/upload/upload-sip-karvy-expiry",
-    getSipMiningData:"/upload/get-sip-expiry",
-    downloadPDF:"/portfolio/download-family-portfolio-pdf"
+    getSipMiningData: "/upload/get-sip-expiry",
+    downloadPDF: "/portfolio/download-family-portfolio-pdf",
+    deleteCamsAum: "/aum/delete-cams-aum",
+    deleteKarvyAum: "/aum/delete-karvy-aum",
+    searchNameOrPanForRMmapping: "/reports/get-search-name-pan-rm",
+    folioLookup: "/datamanage/folio-lookup",
+    getAmcs: "/datamanage/get-amc",
+    getSchemes: "/datamanage/get-scheme",
   });
 }
-
 setApis();

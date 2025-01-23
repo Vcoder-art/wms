@@ -1001,3 +1001,20 @@ table.table th, table.table td {
 {
   height: 500px;
 }
+
+
+.rounded_setwms_tbn{
+  background-color: #8591a5;
+  border-radius: 25px 0px 0px 25px;
+  padding: 5px 20px;
+  width: 250px;
+  text-align: center;
+}
+.xx_btn_wmsradio{
+  background-color: #8591a5;
+  border-radius: 0px 25px 25px 0px;
+  padding: 5px;
+  border-left: 1px solid #fff;
+  width:30px;
+  text-align: center;
+}

@@ -1,4 +1,4 @@
-import React,{useState} from "react";
+import React, { useEffect, useState } from "react";
 import { FaClipboardCheck, FaUpload } from "react-icons/fa";
 import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
@@ -6,26 +6,37 @@ import { Fade } from "react-bootstrap";
 import { Upload } from "../uploader/upload";
 import { TransCams } from "../upload-folios/trans-cams";
 import { TransKarvy } from "../upload-folios/trans-karvy";
+import FileList from "../components/fileNames";
 import toast from "react-hot-toast";
+import { getTransMasterSavedFiles } from "../utils/utils";
 
 const Upload_Master_Files_Trans = () => {
   const [inputMessage, setInputMessage] = useState("");
+  const [savedFiles, setSavedFiles] = useState([]);
 
-  const transCamsCallback = (json) => {
-    const cams = new TransCams(json);
+  useEffect(() => {
+    filesSetter();
+  }, []);
+
+  const filesSetter = () => {
+    setSavedFiles(getTransMasterSavedFiles());
+  };
+
+  const transCamsCallback = (json, filename) => {
+    const cams = new TransCams(json, filename);
     cams.isKeysExist();
     if (cams.valid) {
-      cams.uploadDumpAll();
+      cams.uploadDumpAll(filesSetter);
     } else {
       toast.error(TransCams.invalidMessage);
     }
   };
 
-  const transkarvyCallback = (json) => {
-    const karvy = new TransKarvy(json);
+  const transkarvyCallback = (json, filename) => {
+    const karvy = new TransKarvy(json, filename);
     karvy.isKeysExist();
     if (karvy.valid) {
-      karvy.uploadDumpAll();
+      karvy.uploadDumpAll(filesSetter);
     } else {
       toast.error(TransKarvy.invalidMessage);
     }
@@ -74,7 +85,7 @@ const Upload_Master_Files_Trans = () => {
             </div>
             <div style={{ textAlign: "center" }}>{inputMessage}</div>
             <div className="row justify-content-center mt-5">
-              <div className="col-12 col-md-4">
+              <div className="col-10 col-md-4">
                 <Tabs
                   defaultActiveKey="transcams"
                   id="uncontrolled-tab-example"
@@ -107,6 +118,9 @@ const Upload_Master_Files_Trans = () => {
                     </div>
                   </Tab>
                 </Tabs>
+              </div>
+              <div className="col-2 col-md-4" style={{ marginLeft: "10%" }}>
+                <FileList files={savedFiles} />
               </div>
             </div>
           </div>

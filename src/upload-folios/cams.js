@@ -1,12 +1,14 @@
 import { Validators } from "./validator";
 import { Http, http } from "../http";
+import { saveMasterFileNames } from "../utils/utils";
 import toast from "react-hot-toast";
 
 export class Cams extends Validators {
   jsonDataForUpload = [];
+  filename = "";
   static invalidMessage = "Invalid Cams File!";
 
-  constructor(json) {
+  constructor(json, filename) {
     super(json[0], {
       FOLIOCHK: false,
       PRODUCT: false,
@@ -14,15 +16,19 @@ export class Cams extends Validators {
       PAN_NO: false,
     });
 
+    this.filename = filename;
     this.jsonDataForUpload = json;
   }
 
-  uploadDumpAll(json = this.jsonDataForUpload) {
+  uploadDumpAll(filesSetter) {
+    const json = this.jsonDataForUpload;
     const request = http.post(Http.apis.uploadDump);
     request.setBody({ table: "foliocams", uploaddata: json });
     Http.loader(true);
     request.call({
       next: (res) => {
+        saveMasterFileNames(this.filename, "CAMS");
+        filesSetter();
         this.uploadFolioCams();
       },
       error: (error) => {

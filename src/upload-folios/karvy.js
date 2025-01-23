@@ -1,12 +1,14 @@
 import { Validators } from "./validator";
 import { Http, http } from "../http";
+import { saveMasterFileNames } from "../utils/utils";
 import toast from "react-hot-toast";
 
 export class Karvy extends Validators {
   jsonDataForUpload = [];
   static invalidMessage = "Invalid Karvy File!";
+  filename = "";
 
-  constructor(json) {
+  constructor(json, filename) {
     super(json[0], {
       PRCODE: false,
       ACNO: false,
@@ -14,14 +16,18 @@ export class Karvy extends Validators {
       GUARDPANNO: false,
     });
     this.jsonDataForUpload = json;
+    this.filename = filename;
   }
 
-  uploadDumpAll(json = this.jsonDataForUpload) {
+  uploadDumpAll(filesSetter) {
+    const json = this.jsonDataForUpload;
     const request = http.post(Http.apis.uploadDump);
     request.setBody({ table: "foliokarvy", uploaddata: json });
     Http.loader(true);
     request.call({
       next: (res) => {
+        saveMasterFileNames(this.filename, "KARVY");
+        filesSetter();
         this.uploadFolioKarvy();
       },
       error: (error) => {

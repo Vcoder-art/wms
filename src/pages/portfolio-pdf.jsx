@@ -1,13 +1,19 @@
-import logo from "../assets/img/logo/logo.webp"
-import PortfolioChart from "./portfolio-chart"
+import logo from "../assets/img/logo/logo.webp";
+import PortfolioChart from "./portfolio-chart";
 // import { PortfolioController } from "../portfolio"
 // import { useEffect, useState } from "react"
 
-function PortfolioPDF({ familySnapshot, familyPortfolio, portfolioData,headerDetails }) {
-    return <>
-
-        `<style>
-            {`    body {
+function PortfolioPDF({
+  familySnapshot,
+  familyPortfolio,
+  portfolioData,
+  headerDetails,
+}) {
+  return (
+    <>
+      `
+      <style>
+        {`    body {
     font-family: 'Poppins', sans-serif;
     }
     .custom-shodow {
@@ -243,110 +249,113 @@ background:#ff8042;
    }
     
     `}
-        </style>
-        <section className=" py-5" id="run" >
-            <div className="container">
+      </style>
+      <section className=" py-5" id="run">
+        <div className="container">
+          <div className="row justify-content-center center">
+            <div className="col-md-12 custom-shodow bg-img ">
+              <div className="row mb-3">
+                <div className="col-md-12 text-center">
+                  <img src={logo} className="img-fluid mx-20" />
+                </div>
+              </div>
+              {/* pageHeight */}
+              <hr />
+              <div className="row">
+                <div className="col-md-5 text-start heading left-add">
+                  <h6 className="personalHeading">
+                    <b>{headerDetails?.name}</b>{" "}
+                  </h6>
+                  <div>{headerDetails?.pan}</div>
+                  <div>{headerDetails?.address?.ADDRESS}</div>
+                  <div>{headerDetails?.address?.EMAIL}</div>
+                  <div>{headerDetails?.address?.MOBILE}</div>
+                </div>
+                <div className="col-md-5">
+                  <h6>
+                    <b>Portfolio Valuation</b>
+                  </h6>
+                  <p>{headerDetails.asondate}</p>
+                </div>
+                <div className="col-md-2 left-add">
+                  <h6 className="personalHeading">
+                    <b>Relationship Manager </b>{" "}
+                  </h6>
+                  <div>{headerDetails?.rm?.RM}</div>
+                  <div>{headerDetails?.rm?.EMAIL}</div>
+                  <div>{headerDetails?.rm?.MOBILE}</div>
+                </div>
+              </div>
+              <hr />
+              <div className="row justify-content-center">
+                <div className="col-4 ">
+                  <PortfolioChart familySnapshot={familySnapshot} />
+                </div>
+                <div className="col-4 align-self-center">
+                  <div className="box1-main">
+                    <span className="box-1"></span>
+                    <span className="ms-5">
+                      <b>Debt : </b> ({Number(familySnapshot.debtPercentFinal)}
+                      %)
+                    </span>
+                  </div>
+                  <div className="box2-main mt-2">
+                    <span className="box-2"></span>
+                    <span className="ms-5">
+                      <b>Equity : </b>(
+                      {Number(familySnapshot.equityPercentFinal)}%){" "}
+                    </span>
+                  </div>
+                  <div className="box3-main mt-2">
+                    <span className="box-3"></span>
+                    <span className="ms-5">
+                      <b>gold : </b>({Number(familySnapshot.goldPercentFinal)}%)
+                    </span>
+                  </div>
+                </div>
+              </div>
+              <div className="pg-response   mb-5">
+                <table className="table table-bordered table-striped  ">
+                  <tbody>
+                    <tr>
+                      <th colspan="7" className="text-center text-black">
+                        Mutual Fund Allocation by Applicant
+                      </th>
+                    </tr>
+                    <tr>
+                      <th>Applicant</th>
+                      <th>Purchase Value</th>
+                      <th>Current Value</th>
+                      <th>Absolute Return (%)</th>
+                      <th>CAGR (%)</th>
+                      <th>Gain Loss</th>
+                      <th>days</th>
+                    </tr>
 
-                <div className="row justify-content-center center">
-                    <div className="col-md-12 custom-shodow bg-img ">
-                        <div className="row mb-3">
-                            <div className="col-md-12 text-center">
-
-                                <img src={logo} className="img-fluid mx-20" />
-                            </div>
-                        </div>
-                        <hr />
-                        <div className="row">
-                            <div className="col-md-5 text-start heading left-add">
-
-                                <h6 className="personalHeading"><b>{headerDetails?.name}</b> </h6>
-                                <div>{headerDetails?.pan}</div>
-                                <div>
-                                    A3-903 TOWER-2, PURVANCHAL KINGS COURT,<br />
-                                    VINAMRA KHAND, GOMTI NAGAR,
-                                    LUCKNOW, 226010
-                                </div>
-                                <div>
-                                    sunilguptabfc@gmail.com
-                                </div>
-                                <div>
-                                    54894988484
-                                </div>
-                            </div>
-                            <div className="col-md-5">
-                                <h6><b>Portfolio Valuation</b></h6>
-                                <p>{headerDetails.asondate}</p>
-
-                            </div>
-                            <div className="col-md-2 left-add">
-                                <h6 className="personalHeading"><b>Relationship Manager </b> </h6>
-                                <div>{headerDetails?.rm?.RM}</div>
-                                <div>
-                                   {headerDetails?.rm?.EMAIL}
-                                </div>
-                                <div>
-                                    {headerDetails?.rm?.MOBILE}
-                                </div>
-                            </div>
-                        </div>
-                        <hr />
-
-                        <div className="row justify-content-center">
-                            <div className="col-4 ">
-                                <PortfolioChart familySnapshot={familySnapshot} />
-                            </div>
-                            <div className="col-4 align-self-center">
-                                <div className="box1-main">
-                                    <span className="box-1"></span><span className="ms-5"><b>Debt : </b> ({Number(familySnapshot.debtPercentFinal)}%)</span>
-                                </div>
-                                <div className="box2-main mt-2">
-                                    <span className="box-2"></span><span className="ms-5"><b>Equity : </b>({Number(familySnapshot.equityPercentFinal)}%) </span>
-                                </div>
-                                <div className="box3-main mt-2">
-                                    <span className="box-3"></span><span className="ms-5"><b>gold  : </b>({Number(familySnapshot.goldPercentFinal)}%)</span>
-                                </div>
-                            </div>
-                        </div>
-                        <div className="pg-response   mb-5">
-                            <table className="table table-bordered table-striped  ">
-                                <tbody>
-                                    <tr>
-                                        <th colspan="7" className="text-center text-black">Mutual Fund Allocation by Applicant
-                                        </th>
-                                    </tr>
-                                    <tr>
-                                        <th>Applicant</th>
-                                        <th>Purchase Value</th>
-                                        <th>Current Value</th>
-                                        <th>Absolute Return (%)</th>
-                                        <th>CAGR (%)</th>
-                                        <th>Gain Loss</th>
-                                        <th>days</th>
-                                    </tr>
-
-                                    {familyPortfolio.map((el, i) => <tr key={i}>
-                                        <td>{el.Name}</td>
-                                        <td>{el.Totalpurchase}</td>
-                                        <td>{el.TotalMarketValue}</td>
-                                        <td>{el.absoluteReturn ? el.absoluteReturn : 0}</td>
-                                        <td>{el.Cagr}</td>
-                                        <td>{el.Gainloss}</td>
-                                        <td>{el.days}</td>
-                                    </tr>
-                                    )}
-                                    <tr className="total">
-                                        <th>Total</th>
-                                        <th>{familySnapshot.Totalpurchase}</th>
-                                        <th>{familySnapshot.Totalmarketvalue}</th>
-                                        <th>{familySnapshot.absoluteReturn}</th>
-                                        <th>{familySnapshot.Finalcagr}</th>
-                                        <th>{familySnapshot.Gainloss}</th>
-                                        <th>{familySnapshot.Finaldays}</th>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                        {/* <div className="pg-response   mb-5">
+                    {familyPortfolio.map((el, i) => (
+                      <tr key={i}>
+                        <td>{el.Name}</td>
+                        <td>{el.Totalpurchase}</td>
+                        <td>{el.TotalMarketValue}</td>
+                        <td>{el.absoluteReturn ? el.absoluteReturn : 0}</td>
+                        <td>{el.Cagr}</td>
+                        <td>{el.Gainloss}</td>
+                        <td>{el.days}</td>
+                      </tr>
+                    ))}
+                    <tr className="total">
+                      <th>Total</th>
+                      <th>{familySnapshot.Totalpurchase}</th>
+                      <th>{familySnapshot.Totalmarketvalue}</th>
+                      <th>{familySnapshot.absoluteReturn}</th>
+                      <th>{familySnapshot.Finalcagr}</th>
+                      <th>{familySnapshot.Gainloss}</th>
+                      <th>{familySnapshot.Finaldays}</th>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              {/* <div className="pg-response   mb-5">
                             <table className="table table-bordered table-striped  ">
                                 <tbody>
                                     <tr>
@@ -543,156 +552,233 @@ background:#ff8042;
                                 </tbody>
                             </table>
                         </div> */}
-                        <div className="pg-response   mb-5">
-                            <table className="table table-bordered table-striped  mutual">
-                                <tbody>
-                                    <tr>
-                                        <th colspan="11" className="text-center text-black">Mutual Fund</th>
+              <div className="pg-response   mb-5">
+                <table className="table table-bordered table-striped  mutual">
+                  <tbody>
+                    <tr>
+                      <th colspan="11" className="text-center text-black">
+                        Mutual Fund
+                      </th>
+                    </tr>
+                    <tr>
+                      <th style={{ minWidth: "120px" }}>Purchase Date</th>
+                      <th>Transaction Type</th>
+                      <th>Balance Units</th>
+                      <th>Purchase NAV</th>
+                      <th>Purchase Value</th>
+                      <th>Current Value</th>
+                      <th>Gain </th>
+                      <th style={{ minWidth: "80px" }}>Abs Ret (%)</th>
+                      <th>Holding Days</th>
+                      <th>CAGR (%)</th>
+                    </tr>
+
+                    {portfolioData &&
+                      portfolioData.map((data, i) => {
+                        return (
+                          <>
+                            <tr key={i}>
+                              <td
+                                colspan="11"
+                                className="text-start name text-blue"
+                              >
+                                {data.name} (PAN : {data.pan})
+                              </td>
+                            </tr>
+
+                            {data.equity.length > 0 && (
+                              <tr>
+                                <th colspan="11" className="text-start name ">
+                                  Equity
+                                </th>
+                              </tr>
+                            )}
+
+                            {data.equity.length > 0 &&
+                              data.equity.map((el, i) => {
+                                return (
+                                  <>
+                                    <tr key={i}>
+                                      <td
+                                        colspan="11"
+                                        className="text-start name "
+                                      >
+                                        <p
+                                          className="mb-0"
+                                          style={{ color: "blue" }}
+                                        >
+                                          {el.SCHEME} [{el.FOLIO}]
+                                        </p>
+                                        <span className="ml-2">
+                                          Current NAV:
+                                          {el.NAV}{" "}
+                                        </span>
+                                        <span className="ml-2">
+                                          Balance Units: {el.UNITS}
+                                        </span>
+                                      </td>
                                     </tr>
-                                    <tr>
-                                        <th style={{ minWidth: '120px' }}>Purchase Date</th>
-                                        <th>Transaction Type</th>
-                                        <th>Balance Units</th>
-                                        <th>Purchase NAV</th>
-                                        <th>Purchase Value</th>
-                                        <th>Current Value</th>
-                                        <th>Gain </th>
-                                        <th style={{ minWidth: '80px' }}>Abs Ret (%)</th>
-                                        <th>Holding Days</th>
-                                        <th>CAGR (%)</th>
+
+                                    {el.fifoResult10.map((el, i) => (
+                                      <tr key={i}>
+                                        <td>{el.purchasedate}</td>
+                                        <td>{el.trxtype}</td>
+                                        <td>{el.balanceunit}</td>
+                                        <td>{el.nav}</td>
+                                        <td>{el.purchase}</td>
+                                        <td>{el.marketvalue}</td>
+                                        <td>{el.gain}</td>
+                                        <td>{el.balabsreturn}</td>
+                                        <td>{el.dayscalculated}</td>
+                                        <td>{el.balcagr}</td>
+                                      </tr>
+                                    ))}
+
+                                    <tr className="total">
+                                      <th>Scheme Total</th>
+                                      <th></th>
+                                      <th></th>
+                                      <th></th>
+                                      <th>{el.purchase}</th>
+                                      <th>{el.currentvalue}</th>
+                                      <th>{el.gain}</th>
+                                      <th>{el.absolute}</th>
+                                      <th>{el.days}</th>
+                                      <th>{el.finalcagr}</th>
+                                    </tr>
+                                  </>
+                                );
+                              })}
+
+                            {data.equity.length > 0 && (
+                              <tr className="total">
+                                <th>Equity Total</th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th>{data.totalequity.purchase}</th>
+                                <th>{data.totalequity.currentvalue}</th>
+                                <th>{data.totalequity.gain}</th>
+                                <th>{data.totalequity.absolute}</th>
+                                <th>{data.totalequity.days}</th>
+                                <th>{data.totalequity.cagr}</th>
+                              </tr>
+                            )}
+
+                            {data.debt.length > 0 && (
+                              <tr>
+                                <th colspan="11" className="text-start name ">
+                                  Debt
+                                </th>
+                              </tr>
+                            )}
+
+                            {data.debt.length > 0 &&
+                              data.debt.map((el, i) => {
+                                return (
+                                  <>
+                                    <tr key={i}>
+                                      <td
+                                        colspan="11"
+                                        className="text-start name "
+                                      >
+                                        <p
+                                          className="mb-0"
+                                          style={{ color: "blue" }}
+                                        >
+                                          {el.SCHEME} [{el.FOLIO}]
+                                        </p>
+                                        <span className="ml-2">
+                                          {" "}
+                                          Current NAV:
+                                          {el.NAV}{" "}
+                                        </span>
+                                        <span className="ml-2">
+                                          {" "}
+                                          Balance Units: {el.UNITS}
+                                        </span>
+                                      </td>
                                     </tr>
 
-                                    {
-                                       portfolioData && portfolioData.map((data,i) => {
-                                            return <>
-                                                <tr key={i}>
-                                                    <td colspan="11" className="text-start name text-blue">{data.name} (PAN : {data.pan})
-                                                    </td>
-                                                </tr>
+                                    {el.fifoResult10.map((el, i) => (
+                                      <tr key={i}>
+                                        <td>{el.purchasedate}</td>
+                                        <td>{el.trxtype}</td>
+                                        <td>{el.balanceunit}</td>
+                                        <td>{el.nav}</td>
+                                        <td>{el.purchase}</td>
+                                        <td>{el.marketvalue}</td>
+                                        <td>{el.gain}</td>
+                                        <td>{el.balabsreturn}</td>
+                                        <td>{el.dayscalculated}</td>
+                                        <td>{el.balcagr}</td>
+                                      </tr>
+                                    ))}
 
-                                                {data.equity.length > 0 && <tr>
-                                                    <th colspan="11" className="text-start name ">Equity</th>
-                                                </tr>}
+                                    <tr className="total">
+                                      <th>Scheme Total</th>
+                                      <th></th>
+                                      <th></th>
+                                      <th></th>
+                                      <th>{el.purchase}</th>
+                                      <th>{el.currentvalue}</th>
+                                      <th>{el.gain}</th>
+                                      <th>{el.absolute}</th>
+                                      <th>{el.days}</th>
+                                      <th>{el.finalcagr}</th>
+                                    </tr>
+                                  </>
+                                );
+                              })}
 
+                            {data.debt.length > 0 && (
+                              <tr className="total">
+                                <th>Debt Total</th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th>{data.totaldebt.purchase}</th>
+                                <th>{data.totaldebt.currentvalue}</th>
+                                <th>{data.totaldebt.gain}</th>
+                                <th>{data.totaldebt.absolute}</th>
+                                <th>{data.totaldebt.days}</th>
+                                <th>{data.totaldebt.cagr}</th>
+                              </tr>
+                            )}
 
-                                                {data.equity.length > 0 && data.equity.map((el,i) => {
-                                                    return <>
-                                                        <tr key={i}>
-                                                            <td colspan="11" className="text-start name ">
-                                                                <p className="mb-0 text-success">{el.SCHEME} [{el.FOLIO}]</p>
-                                                                <span className="ml-2"> Current NAV:
-                                                                    {el.NAV} </span><span className="ml-2"> Balance Units: {el.UNITS}</span>
-                                                            </td>
-                                                        </tr>
+                            {data.clientTotal && (
+                              <tr className="total">
+                                <th>({data.name}) Total</th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th>{data.clientTotal.Totalpurchase}</th>
+                                <th>{data.clientTotal.TotalMarketValue}</th>
+                                <th>{data.clientTotal.Gainloss}</th>
+                                <th>{data.clientTotal.Absolute}</th>
+                                <th>{data.clientTotal.days}</th>
+                                <th>{data.clientTotal.Cagr}</th>
+                              </tr>
+                            )}
+                          </>
+                        );
+                      })}
+                    {headerDetails?.grandTotal && (
+                      <tr className="total">
+                        <th>Grand Total</th>
+                        <th></th>
+                        <th></th>
+                        <th></th>
+                        <th>{headerDetails.grandTotal.Totalpurchase}</th>
+                        <th>{headerDetails.grandTotal.Totalmarketvalue}</th>
+                        <th>{headerDetails.grandTotal.Gainloss}</th>
+                        <th>{headerDetails.grandTotal.Absolute}</th>
+                        <th>{headerDetails.grandTotal.Finaldays}</th>
+                        <th>{headerDetails.grandTotal.Finalcagr}</th>
+                      </tr>
+                    )}
 
-                                                        {
-                                                            el.fifoResult10.map((el,i) => <tr key={i}>
-                                                                <td>{el.purchasedate}</td>
-                                                                <td>{el.trxtype}</td>
-                                                                <td>{el.balanceunit}</td>
-                                                                <td>{el.nav}</td>
-                                                                <td>{el.purchase}</td>
-                                                                <td>{el.marketvalue}</td>
-                                                                <td>{el.gain}</td>
-                                                                <td>{el.balabsreturn}</td>
-                                                                <td>{el.dayscalculated}</td>
-                                                                <td>{el.balcagr}</td>
-                                                            </tr>
-                                                            )
-                                                        }
-                                                    </>
-                                                })}
-
-                                                {data.equity.length > 0 && <tr className="total">
-                                                    <th>Total</th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th>{data.totalequity.purchase}</th>
-                                                    <th>{data.totalequity.currentvalue}</th>
-                                                    <th>{data.totalequity.gain}</th>
-                                                    <th>{data.totalequity.absolute}</th>
-                                                    <th>{data.totalequity.days}</th>
-                                                    <th>{data.totalequity.cagr}</th>
-                                                </tr>
-                                                }
-
-
-                                                {
-                                                    data.debt.length > 0 && <tr>
-                                                        <th colspan="11" className="text-start name ">Dept</th>
-                                                    </tr>
-                                                }
-
-
-                                                {data.debt.length > 0 && data.debt.map((el,i) => {
-                                                    return <>
-                                                        <tr key={i}>
-                                                            <td colspan="11" className="text-start name ">
-                                                                <p className="mb-0 text-success">{el.SCHEME} [{el.FOLIO}]</p>
-                                                                <span className="ml-2"> Current NAV:
-                                                                    {el.NAV} </span><span className="ml-2"> Balance Units: {el.UNITS}</span>
-                                                            </td>
-                                                        </tr>
-
-                                                        {
-                                                            el.fifoResult10.map((el,i) => <tr key={i}>
-                                                                <td>{el.purchasedate}</td>
-                                                                <td>{el.trxtype}</td>
-                                                                <td>{el.balanceunit}</td>
-                                                                <td>{el.nav}</td>
-                                                                <td>{el.purchase}</td>
-                                                                <td>{el.marketvalue}</td>
-                                                                <td>{el.gain}</td>
-                                                                <td>{el.balabsreturn}</td>
-                                                                <td>{el.dayscalculated}</td>
-                                                                <td>{el.balcagr}</td>
-                                                            </tr>
-                                                            )
-                                                        }
-                                                    </>
-                                                })}
-
-                                                {data.debt.length > 0 && <tr className="total">
-                                                    <th>Total</th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th>{data.totaldebt.purchase}</th>
-                                                    <th>{data.totaldebt.currentvalue}</th>
-                                                    <th>{data.totaldebt.gain}</th>
-                                                    <th>{data.totaldebt.absolute}</th>
-                                                    <th>{data.totaldebt.days}</th>
-                                                    <th>{data.totaldebt.cagr}</th>
-                                                </tr>
-                                                }
-
-                                                {/* <tr className="total">
-                                                    <th>Total</th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th></th>
-                                                    <th>{data.clientTotal.Totalpurchase}</th>
-                                                    <th>{data.clientTotal.TotalMarketValue}</th>
-                                                    <th>{data.clientTotal.Gainloss}</th>
-                                                    <th>{data.clientTotal.Absolute}</th>
-                                                    <th>{data.clientTotal.days}</th>
-                                                    <th>{data.clientTotal.Cagr}</th>
-                                                </tr> */}
-
-                                            </>
-                                        })
-
-
-
-
-                                    }
-
-
-
-
-
-                                    {/* 
+                    {/* 
                                     <tr>
                                         <td>07-04-2021</td>
                                         <td>Switch In</td>
@@ -757,29 +843,37 @@ background:#ff8042;
                                         <th>771</th>
                                         <th>20.00</th>
                                     </tr> */}
-                                </tbody>
-                            </table>
-                            <div className="footer-h" style={{ marginTop: '2.5rem' }}>
-                                <p><b>Disclaimer :</b></p>
-                                <p>This statement is based on the information available with us, and is only for your
-                                    reference. The statement from the respective fund reflects the exact information for the
-                                    respective folio. Any discrepancy may please be reported to us.
-                                    All investments in Mutual Funds carry risk of loss of principal. No returns are
-                                    guaranteed. Any projections are indicative and subject to market fluctuations. The
-                                    interest shown on debt investments & fixed deposits is indicative. For
-                                    Income Tax purpose, please ensure you use only interest certificates from the respective
-                                    companies. Tax is payable on your capital gain as per Income Tax Act. Please contact
-                                    your Accountant/CA for the same. You can contact us for
-                                    any further assistance. Maturity Date, where displayed, is based on available
-                                    information. Please confirm with respective AMC also.
-                                </p>
-                            </div>
-                        </div>
-                    </div>
+                  </tbody>
+                </table>
+                <div className="footer-h" style={{ marginTop: "2.5rem" }}>
+                  <p>
+                    <b>Disclaimer :</b>
+                  </p>
+                  <p>
+                    This statement is based on the information available with
+                    us, and is only for your reference. The statement from the
+                    respective fund reflects the exact information for the
+                    respective folio. Any discrepancy may please be reported to
+                    us. All investments in Mutual Funds carry risk of loss of
+                    principal. No returns are guaranteed. Any projections are
+                    indicative and subject to market fluctuations. The interest
+                    shown on debt investments & fixed deposits is indicative.
+                    For Income Tax purpose, please ensure you use only interest
+                    certificates from the respective companies. Tax is payable
+                    on your capital gain as per Income Tax Act. Please contact
+                    your Accountant/CA for the same. You can contact us for any
+                    further assistance. Maturity Date, where displayed, is based
+                    on available information. Please confirm with respective AMC
+                    also.
+                  </p>
                 </div>
+              </div>
             </div>
-        </section>
+          </div>
+        </div>
+      </section>
     </>
+  );
 }
 
 export default PortfolioPDF;

@@ -5,6 +5,7 @@ import Select from "react-select";
 import { ClientMapping } from "../client-mapping/client-mapping";
 import toast from "react-hot-toast";
 import { columns } from "../client-mapping/table-columns";
+import { ExcelDownloader } from "../uploader/excel-downloader";
 
 const Client_Mapping = () => {
   const [applicant, setApplicant] = useState("");
@@ -20,9 +21,10 @@ const Client_Mapping = () => {
   const [client, setClient] = useState("");
   const [compactIds, setCompactIds] = useState(new Map());
   const [clearTableCheck, setClearTableCheck] = useState(false);
-  const [MID,setMID] = useState("");
+  const [MID, setMID] = useState("");
 
-  const getRecords = () => {
+  const getRecords = (e) => {
+    e.preventDefault();
     const clientMapping = new ClientMapping(applicant, pan, fromDate, toDate);
     clientMapping.validate();
     setClient(clientMapping);
@@ -30,7 +32,7 @@ const Client_Mapping = () => {
       clientMapping.fetch(({ finalArray, compactIds }) => {
         setCompactIds(compactIds);
         setList(clientMapping.transform(finalArray));
-      },setList);
+      }, setList);
     } else {
       toast.error(clientMapping.errorMessage);
     }
@@ -50,12 +52,11 @@ const Client_Mapping = () => {
 
     const tempArray = [];
 
-    el.selectedRows.map((el) =>{
-      tempArray.push(...compactIds.get(`${el.NAME}/${el.PAN}/${el.ADDRESS1}`))
+    el.selectedRows.map((el) => {
+      tempArray.push(...compactIds.get(`${el.NAME}/${el.PAN}/${el.ADDRESS1}`));
     });
- 
-    setmergingIds(tempArray);
 
+    setmergingIds(tempArray);
   };
 
   const handleSelect = (e) => {
@@ -81,10 +82,10 @@ const Client_Mapping = () => {
         setClearTableCheck(!clearTableCheck);
         setCompactIds(compactIds);
         setList(client.transform(finalArray));
-        setCheckedList([])
+        setCheckedList([]);
         setmergingIds([]);
         setMID("");
-        setBody(null)
+        setBody(null);
       });
     });
   };
@@ -111,7 +112,15 @@ const Client_Mapping = () => {
               </div>
             </div>
 
-            <div className="row  mt-5 shadow-search">
+            <button
+              className="btn btn-primary"
+              onClick={() => ExcelDownloader.ExportToExcel(list, "client_data")}
+              disabled={!list.length > 0}
+            >
+              Export Excel
+            </button>
+
+            <form className="row  mt-5 shadow-search" onSubmit={getRecords}>
               <div className="col-12 col-md-3">
                 <label htmlFor="applicant">
                   <b>Applicant</b>
@@ -157,18 +166,16 @@ const Client_Mapping = () => {
                 />
               </div>
               <div className="col-12 col-md-2 align-self-center mt-4">
-                <button
-                  onClick={getRecords}
-                  className="bg-gradient-primary text-white p-2 custom-button padding-btn "
-                >
+                <button className="bg-gradient-primary text-white p-2 custom-button padding-btn ">
                   SHOW
                 </button>
               </div>
-            </div>
+            </form>
 
             <div className="row mt-5 clientmap">
               <div className="col-12 bg-white p-3 table-shadow mb-5">
                 <MDBDataTable
+                  fixedHeader={true}
                   data={list}
                   columns={columns}
                   tableFoot={false}
@@ -181,7 +188,11 @@ const Client_Mapping = () => {
 
             <div className="row bg-white p-3 shadow-search mb-5">
               <div className="col-12 col-md-6">
-                <Select options={checkedList}  onChange={handleSelect} value={MID} />
+                <Select
+                  options={checkedList}
+                  onChange={handleSelect}
+                  value={MID}
+                />
               </div>
               <div className="col-12 col-md-6">
                 <button
