@@ -6,10 +6,15 @@ import Select from "react-select";
 import DataNotFound from "../components/data-not-found";
 import { ExcelDownloader } from "../uploader/excel-downloader";
 import DetailsPopup from "../components/details";
+import { PortfolioController } from "../portfolio";
 
 const FolioLookup = () => {
   const [folio, setFolio] = useState("");
+
+  const [nameOrPanList, setNameOrPanList] = useState([]);
   const [applicant, setApplicant] = useState("");
+  const [nameOrPanValue, setNameOrPanValue] = useState("");
+
   const [category, setCategory] = useState("");
   const [folioList, setFolioList] = useState({ columns, rows: [] });
   const [amcs, setAmcs] = useState([]);
@@ -22,10 +27,13 @@ const FolioLookup = () => {
   const [folioState, setFolioState] = useState("no");
 
   const onSubmit = () => {
+    console.log(nameOrPanValue);
     FolioLookupCtrl.folioLookup(
       {
         folio,
-        name: applicant,
+        name: nameOrPanValue.value.Name,
+        pan: nameOrPanValue.value.Pan,
+        gpan: nameOrPanValue.value.Gpan,
         category,
         schemecode: schemeValue?.value,
         rta,
@@ -35,6 +43,16 @@ const FolioLookup = () => {
       getFullFolioDetails
     );
   };
+
+  useEffect(() => {
+    if (applicant) {
+      const time = setTimeout(() => {
+        //api call and set setNameOrPanList
+        PortfolioController.searchNameOrPan(applicant, setNameOrPanList);
+      }, 500);
+      return () => clearTimeout(time);
+    }
+  }, [applicant]);
 
   useEffect(() => {
     FolioLookupCtrl.getAmcs(setAmcs);
@@ -96,11 +114,12 @@ const FolioLookup = () => {
               <label htmlFor="applicant">
                 <b>Applicant</b>
               </label>
-              <input
-                type="text"
-                className="form-control"
-                value={applicant}
-                onChange={(e) => setApplicant(e.target.value)}
+              <Select
+                onInputChange={(e) => setApplicant(e)}
+                inputValue={applicant}
+                options={nameOrPanList}
+                value={nameOrPanValue}
+                onChange={(e) => setNameOrPanValue(e)}
               />
             </div>
 

@@ -5,6 +5,7 @@ import {
   FaHome,
   FaUpload,
   FaUser,
+  FaFileUpload,
 } from "react-icons/fa";
 import { NavLink, Link } from "react-router-dom";
 import {
@@ -98,6 +99,15 @@ const Sidebar = () => {
                   <span className="menu-title">Upload SIP Expiry</span>
                 </NavLink>
               </li>
+
+              <li className="nav-item">
+                <NavLink to="/upload-nav" className="d-flex nav-link-c">
+                  <span className="menu-icon">
+                    <FaFileUpload />
+                  </span>
+                  <span className="menu-title">Upload NAV</span>
+                </NavLink>
+              </li>
             </ul>
           </li>
 
@@ -133,6 +143,7 @@ const Sidebar = () => {
               <span className="menu-title">Dividend</span>
             </NavLink>
           </li>
+
           <li className="nav-item">
             <NavLink to="/folio-details" className="d-flex nav-link-c">
               <span className="menu-icon">

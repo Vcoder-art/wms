@@ -27,6 +27,7 @@ import Notification from "./pages/notification";
 import UploadSIPExp from "./pages/upload-sip-exp";
 import SipMining from "./pages/sip-mining";
 import FolioLookup from "./pages/folio-lookup";
+import UploadNav from "./pages/upload-nav";
 
 const ApplicationRoutes = () => {
   return (
@@ -81,6 +82,7 @@ const ApplicationRoutes = () => {
         path="/upload-master-files-trans"
         element={<Upload_Master_Files_Trans />}
       />
+      <Route element={<UploadNav />} path="/upload-nav" />
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );

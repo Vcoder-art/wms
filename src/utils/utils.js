@@ -74,3 +74,24 @@ export const dateWithTime = (timestamp) => {
     minutes < 10 ? "0" + minutes : minutes
   } ${period}`;
 };
+
+//for nav upload
+
+export const saveUploadNavFileNames = (name, type) => {
+  let fileNames = JSON.parse(localStorage.getItem("uploaded_nav_files"));
+  if (!fileNames) {
+    fileNames = [];
+    fileNames.push({ name, date: new Date(), type });
+    localStorage.setItem("uploaded_nav_files", JSON.stringify(fileNames));
+    return;
+  }
+  fileNames.push({ name, date: new Date(), type });
+  localStorage.setItem("uploaded_nav_files", JSON.stringify(fileNames));
+};
+
+export const getUploadedNavSavedFiles = () => {
+  const fileNames =
+    JSON.parse(localStorage.getItem("uploaded_nav_files")) || [];
+  const todayDate = new Date().toISOString().split("T")[0];
+  return fileNames.filter((el) => el.date.startsWith(todayDate));
+};

@@ -37,11 +37,12 @@ export class TransactionDetailsReport {
     });
   }
 
-  static deleteTransaction({ ids, rta, init }) {
+  static deleteTransaction({ ids, status, rta, init }) {
     const request = http.post(Http.apis.deleteTransaction);
     request.setBody({
       rta,
       ids: ids,
+      status,
     });
 
     Http.loader(true);

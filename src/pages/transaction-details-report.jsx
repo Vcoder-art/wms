@@ -50,6 +50,7 @@ const Transaction_Detail_Report = () => {
       setToggleClearRows(!toggledClearRows);
       TransactionDetailsReport.deleteTransaction({
         ids: selectedRows,
+        status: folioData.ACCORD_STATUS,
         rta: RTA,
         clientObject: state,
         init: () => {

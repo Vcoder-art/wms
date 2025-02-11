@@ -72,6 +72,7 @@ function setApis() {
     folioLookup: "/datamanage/folio-lookup",
     getAmcs: "/datamanage/get-amc",
     getSchemes: "/datamanage/get-scheme",
+    uploadNav: "/upload/upload-karvy-nav",
   });
 }
 setApis();

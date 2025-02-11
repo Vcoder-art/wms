@@ -39,11 +39,11 @@ export class ReconciliationListing {
             window.open("/transaction-detail-report", "_blank");
           }}
         >
-          {el.scheme}
+          show details
         </span>
       );
 
-      el.scheme = temp;
+      el.hyper_scheme = temp;
 
       if (el.status === "unmatched") {
         unmatched.push(el);
