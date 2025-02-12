@@ -42,4 +42,11 @@ export const columns = [
     sort: "asc",
     width: "500",
   },
+
+  {
+    label: "Sync",
+    field: "sync",
+    sort: "asc",
+    width: "500",
+  },
 ];

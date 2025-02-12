@@ -1,12 +1,11 @@
 import { Http, http } from "../http";
 import { Link } from "react-router-dom";
 import { ExcelDownloader } from "../uploader/excel-downloader";
-import {excelForPortfolio} from "../uploader/new-excel-downloader"
+import { excelForPortfolio } from "../uploader/new-excel-downloader";
 import toast from "react-hot-toast";
 
 export class PortfolioController {
-
-  static downloadPdf(familyPortfolio, owner,setPortfolioData) {
+  static downloadPdf(familyPortfolio, owner, setPortfolioData) {
     const transformedData = familyPortfolio.map((el) => {
       return {
         gpan: el.Gpan,
@@ -14,27 +13,27 @@ export class PortfolioController {
         name: el.Name,
       };
     });
-    
+
     const request = http.post(Http.apis.downloadPDF);
     request.setBody({
-      data:transformedData,
-      pan:owner.Pan,
-      name:owner.Name
+      data: transformedData,
+      pan: owner.Pan,
+      name: owner.Name,
     });
     Http.loader(true);
     request.call({
       next: (res) => {
-        setPortfolioData(res.data)
+        setPortfolioData(res.data);
         Http.loader(false);
       },
       error: () => {
-        Http.loader(false)
-        setPortfolioData({})
-      }
+        Http.loader(false);
+        setPortfolioData({});
+      },
     });
   }
 
-  static DownloadFamilyPortfolio(familyPortfolio,owner) {
+  static DownloadFamilyPortfolio(familyPortfolio, owner) {
     const transformedData = familyPortfolio.map((el) => {
       return {
         gpan: el.Gpan,
@@ -42,17 +41,17 @@ export class PortfolioController {
         name: el.Name,
       };
     });
-    
+
     const request = http.post(Http.apis.downloadFamilyPortfolio);
     request.setBody({
-      data:transformedData,
-      pan:owner.value.Pan,
-      name:owner.value.Name
+      data: transformedData,
+      pan: owner.value.Pan,
+      name: owner.value.Name,
     });
     Http.loader(true);
     request.call({
       next: (res) => {
-        excelForPortfolio(res,owner.value.Name)
+        excelForPortfolio(res, owner.value.Name);
         Http.loader(false);
       },
       error: () => Http.loader(false),
@@ -70,27 +69,36 @@ export class PortfolioController {
         Http.loader(false);
       },
       error: () => {
-        toast.error("Sorry data not found.")
-        Http.loader(false)
+        toast.error("Sorry data not found.");
+        Http.loader(false);
       },
     });
   }
 
-  static getFamilyPortfolio(body, setFamilyPortfolio,setPortfolioData) {
+  static getFamilyPortfolio(body, setFamilyPortfolio, setPortfolioData) {
     const request = http.post(Http.apis.getFamilyPortfolio);
     request.setBody({ pan: body.Pan ? body.Pan : body.Gpan });
     Http.loader(true);
     request.call({
       next: (res) => {
-        PortfolioController.downloadPdf(res.data.finalArray,body,setPortfolioData)
+        PortfolioController.downloadPdf(
+          res.data.finalArray,
+          body,
+          setPortfolioData
+        );
         setFamilyPortfolio(res.data.finalArray);
         Http.loader(false);
       },
       error: () => Http.loader(false),
-    })
+    });
   }
 
-  static getDetailedPortfolio(body, setDetailedPortfolio, isScroll) {
+  static getDetailedPortfolio(
+    body,
+    setDetailedPortfolio,
+    isScroll,
+    clearDetailedPortfolio
+  ) {
     const request = http.post(Http.apis.getDetailedPortfolio);
     request.setBody({ pan: body.Pan, gpan: body.Gpan, name: body.Name });
     Http.loader(true);
@@ -111,7 +119,10 @@ export class PortfolioController {
         Http.loader(false);
         isScroll && window.scrollTo(0, 500);
       },
-      error: () => Http.loader(false),
+      error: () => {
+        clearDetailedPortfolio();
+        Http.loader(false);
+      },
     });
   }
 
@@ -193,18 +204,16 @@ export class PortfolioController {
 
   static nameCreater = (data) => {
     if (!data.PAN) {
-      return `${data.INVNAME}/${data.GPAN}`
+      return `${data.INVNAME}/${data.GPAN}`;
     } else {
-      return `${data.INVNAME}/${data.PAN}`
+      return `${data.INVNAME}/${data.PAN}`;
     }
-  }
+  };
 
   static panChecker = (data) => {
-    if (!data.GPAN && !data.PAN)
-      return true;
-    else
-      return false;
-  }
+    if (!data.GPAN && !data.PAN) return true;
+    else return false;
+  };
 
   static dataTransformForSearch = (data) => {
     const alreadyVisited = new Set();
@@ -216,7 +225,12 @@ export class PortfolioController {
       }
       alreadyVisited.add(PortfolioController.nameCreater(el));
       tempArray.push({
-        value: { Name: el.INVNAME, Pan: el.PAN, Gpan: el.GPAN, disabled: PortfolioController.panChecker(el) },
+        value: {
+          Name: el.INVNAME,
+          Pan: el.PAN,
+          Gpan: el.GPAN,
+          disabled: PortfolioController.panChecker(el),
+        },
         label: PortfolioController.nameCreater(el),
       });
       return true;

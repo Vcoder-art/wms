@@ -5,17 +5,17 @@ import PortfolioPDF from "./portfolio-pdf";
 import { downloadPdf } from "../uploader/pdf-downloader";
 import Select from "react-select";
 
-const data = {
-  columns,
-  rows: [],
-};
+// const data = {
+//   columns,
+//   rows: [],
+// };
 
 const Portfolio = () => {
   const [familySnapshot, setFamilySnapshot] = useState("");
   const [familyPortfolio, setFamilyPortfolio] = useState([]);
-  const [equityWisedData, setEquityWisedData] = useState(data);
-  const [debtWisedData, setDebtWisedData] = useState(data);
-  const [otherWisedData, setOtherWisedData] = useState(data);
+  const [equityWisedData, setEquityWisedData] = useState([]);
+  const [debtWisedData, setDebtWisedData] = useState([]);
+  const [otherWisedData, setOtherWisedData] = useState([]);
   const [equityTotal, setEquityTotal] = useState("");
   const [debtTotal, setDebtTotal] = useState("");
   const [otherTotal, setOtherTotal] = useState("");
@@ -55,14 +55,25 @@ const Portfolio = () => {
     PortfolioController.getDetailedPortfolio(
       nameOrPanValue.value,
       handleDetailedPortfolio,
-      false
+      false,
+      clearDetailedPortfolio
     );
   };
 
+  const clearDetailedPortfolio = () => {
+    setEquityWisedData([]);
+    setDebtWisedData([]);
+    setOtherWisedData([]);
+    setEquityTotal(0);
+    setDebtTotal(0);
+    setOtherTotal(0);
+    setPortfolioTotal(0);
+  };
+
   const handleDetailedPortfolio = (data, total) => {
-    setEquityWisedData({ ...equityWisedData, rows: data.equity.data });
-    setDebtWisedData({ ...debtWisedData, rows: data.debt.data });
-    setOtherWisedData({ ...otherWisedData, rows: data.other.data });
+    setEquityWisedData(data.equity.data);
+    setDebtWisedData(data.debt.data);
+    setOtherWisedData(data.other.data);
     setEquityTotal(data.equity.total);
     setDebtTotal(data.debt.total);
     setOtherTotal(data.other.total);
@@ -268,14 +279,14 @@ const Portfolio = () => {
                             <th>Abs Return%</th>
                             <th>CAGR %</th>
                           </tr>
-                          {equityWisedData.rows.length > 0 && (
+                          {equityWisedData.length > 0 && (
                             <>
                               <tr>
                                 <th colSpan={10} className="text-start">
                                   <span className="text-b">Equity</span>
                                 </th>
                               </tr>
-                              {equityWisedData.rows.map((el, i) => {
+                              {equityWisedData.map((el, i) => {
                                 return (
                                   <tr key={i}>
                                     <td>{el.scheme}</td>
@@ -341,7 +352,7 @@ const Portfolio = () => {
                             </>
                           )}
 
-                          {debtWisedData.rows.length > 0 && (
+                          {debtWisedData.length > 0 && (
                             <>
                               <tr>
                                 <th colSpan={10} className="text-start">
@@ -349,7 +360,7 @@ const Portfolio = () => {
                                 </th>
                               </tr>
 
-                              {debtWisedData.rows.map((el) => {
+                              {debtWisedData.map((el) => {
                                 return (
                                   <tr>
                                     <td>{el.scheme}</td>
@@ -416,14 +427,14 @@ const Portfolio = () => {
                             </>
                           )}
 
-                          {otherWisedData.rows.length > 0 && (
+                          {otherWisedData.length > 0 && (
                             <>
                               <tr>
                                 <th colSpan={10} className="text-start">
                                   <span className="text-b ">Other</span>
                                 </th>
                               </tr>
-                              {otherWisedData.rows.map((el) => {
+                              {otherWisedData.map((el) => {
                                 return (
                                   <tr>
                                     <td>{el.scheme}</td>

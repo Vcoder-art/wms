@@ -27,7 +27,7 @@ export class DataManagement {
     });
   }
 
-  static transform(data, getFullFolioDetails) {
+  static transform(data, getFullFolioDetails, setShortFolioDetails) {
     data.forEach((el) => {
       el.path = "data-management";
 
@@ -53,6 +53,30 @@ export class DataManagement {
           {el.FOLIO}
         </span>
       );
+
+      if (el.UNIT == undefined) {
+        el.sync = (
+          <span
+            className="text-primary ps-2"
+            role="button"
+            onClick={() =>
+              DataManagement.SyncSingleScheme(
+                el,
+                setShortFolioDetails,
+                getFullFolioDetails
+              )
+            }
+          >
+            Sync
+          </span>
+        );
+      } else {
+        el.sync = (
+          <span className="text-dark ps-2" role="button">
+            Sync
+          </span>
+        );
+      }
     });
     return data;
   }
@@ -89,7 +113,11 @@ export class DataManagement {
     request.call({
       next: (res) => {
         setShortFolioDetails(
-          DataManagement.transform(res.data.alldata, getFullFolioDetails)
+          DataManagement.transform(
+            res.data.alldata,
+            getFullFolioDetails,
+            setShortFolioDetails
+          )
         );
         Http.loader(false);
       },
@@ -97,6 +125,38 @@ export class DataManagement {
         setShortFolioDetails([]);
         toast.error("Not Found!");
         Http.loader(false);
+      },
+    });
+  }
+
+  static SyncSingleScheme(user, setShortFolioDetails, getFullFolioDetails) {
+    const request = http.post(Http.apis.syncSingleScheme);
+    request.setBody({
+      folio: user.FOLIO,
+      productcode: user.PRODCODE,
+      RTA: user.RTA,
+      name: user.NAME,
+      gpan: user.GPAN,
+      pan: user.PAN,
+      ACCORD_STATUS: user.STATUS,
+      ACCORD_SCHEMECODE: user.SCHEMECODE,
+    });
+
+    Http.loader(true);
+
+    request.call({
+      next: (res) => {
+        DataManagement.getShortFolioDetail(
+          user.FOLIO,
+          setShortFolioDetails,
+          getFullFolioDetails
+        );
+        Http.loader(false);
+        toast.success(res.data.message);
+      },
+      error: (error) => {
+        Http.loader(false);
+        toast.error(error.response.data.message);
       },
     });
   }
