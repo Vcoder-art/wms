@@ -4,10 +4,17 @@ import csv from "csvtojson";
 export class UploadNAV {
   #file;
   #callback;
+  #type;
 
-  constructor(file, callback) {
+  static TYPES = {
+    KARVY: "KARVY",
+    CAMS: "CAMS",
+  };
+
+  constructor(file, callback, type) {
     this.#file = file;
     this.#callback = callback;
+    this.#type = type;
   }
 
   read() {
@@ -22,9 +29,10 @@ export class UploadNAV {
         });
         const sheetName = workbook.SheetNames[0];
         const worksheet = workbook.Sheets[sheetName];
+        let headerValues = null;
 
-        utils.sheet_add_aoa(worksheet, [
-          [
+        if (this.#type === UploadNAV.TYPES.KARVY) {
+          headerValues = [
             "fund",
             "scheme_small",
             "scheme",
@@ -36,8 +44,23 @@ export class UploadNAV {
             "reportdate",
             "reporttime",
             "isin",
-          ],
-        ]);
+          ];
+        } else if (this.#type === UploadNAV.TYPES.CAMS) {
+          headerValues = [
+            "productcode",
+            "scheme",
+            "navdate",
+            "navrs",
+            "repurprice",
+            "saleprice",
+            "scheme_type",
+            "isin",
+          ];
+        } else {
+          return this.#callback(null, this.#file.name);
+        }
+
+        utils.sheet_add_aoa(worksheet, [headerValues]);
 
         let content = utils.sheet_to_csv(worksheet);
 

@@ -3,7 +3,6 @@ import { FaClipboardCheck, FaUpload } from "react-icons/fa";
 import Tab from "react-bootstrap/Tab";
 import Tabs from "react-bootstrap/Tabs";
 import { Fade } from "react-bootstrap";
-import { Upload } from "../uploader/upload";
 import { NAV, UploadNAV } from "../upload-nav";
 import { getUploadedNavSavedFiles } from "../utils/utils";
 import FileList from "../components/fileNames";
@@ -21,28 +20,30 @@ const UploadNav = () => {
   };
 
   const camsCallback = (json, filename) => {
-    // const cams = new Cams(json, filename);
-    // cams.isKeysExist();
-    // if (cams.valid) {
-    //   cams.uploadDumpAll(filesSetter);
-    // } else {
-    //   toast.error(Cams.invalidMessage);
-    // }
+    NAV.dumpCams(json, filename, filesSetter);
   };
 
   const karvyCallback = (json, fileName) => {
-    NAV.dumpAll(json, fileName, filesSetter);
+    NAV.dumpKarvy(json, fileName, filesSetter);
   };
 
   const camsUploader = (e) => {
     clearFileInput(e);
-    const upload = new Upload(e.target.files[0], camsCallback);
+    const upload = new UploadNAV(
+      e.target.files[0],
+      camsCallback,
+      UploadNAV.TYPES.CAMS
+    );
     upload.read();
   };
 
   const karvyUploader = (e) => {
     clearFileInput(e);
-    const upload = new UploadNAV(e.target.files[0], karvyCallback);
+    const upload = new UploadNAV(
+      e.target.files[0],
+      karvyCallback,
+      UploadNAV.TYPES.KARVY
+    );
     upload.read();
   };
 
@@ -87,11 +88,10 @@ const UploadNav = () => {
                   fill
                   transition={Fade}
                 >
-                  <Tab eventKey="cams" title="CAMS" style={{ opacity: 0.4 }}>
+                  <Tab eventKey="cams" title="CAMS">
                     <div className="upload-section  py-3 d-flex">
                       <FaUpload className="fs-2 me-3 align-self-center" />
                       <input
-                        disabled={true}
                         type="file"
                         name="file"
                         accept=".xlsx,.xls"

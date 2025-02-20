@@ -31,9 +31,9 @@ const FolioLookup = () => {
     FolioLookupCtrl.folioLookup(
       {
         folio,
-        name: nameOrPanValue.value.Name,
-        pan: nameOrPanValue.value.Pan,
-        gpan: nameOrPanValue.value.Gpan,
+        name: nameOrPanValue?.value?.Name,
+        pan: nameOrPanValue?.value?.Pan,
+        gpan: nameOrPanValue?.value?.Gpan,
         category,
         schemecode: schemeValue?.value,
         rta,

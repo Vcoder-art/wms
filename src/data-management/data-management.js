@@ -16,7 +16,12 @@ export class DataManagement {
     request.call({
       next: (res) => {
         setClientDetails(
-          DataManagement.transform(res.data.alldata, getFullFolioDetails)
+          DataManagement.transform(
+            res.data.alldata,
+            getFullFolioDetails,
+            null,
+            setClientDetails
+          )
         );
         Http.loader(false);
       },
@@ -27,7 +32,12 @@ export class DataManagement {
     });
   }
 
-  static transform(data, getFullFolioDetails, setShortFolioDetails) {
+  static transform(
+    data,
+    getFullFolioDetails,
+    setShortFolioDetails = null,
+    setClientDetails
+  ) {
     data.forEach((el) => {
       el.path = "data-management";
 
@@ -63,7 +73,8 @@ export class DataManagement {
               DataManagement.SyncSingleScheme(
                 el,
                 setShortFolioDetails,
-                getFullFolioDetails
+                getFullFolioDetails,
+                setClientDetails
               )
             }
           >
@@ -129,7 +140,12 @@ export class DataManagement {
     });
   }
 
-  static SyncSingleScheme(user, setShortFolioDetails, getFullFolioDetails) {
+  static SyncSingleScheme(
+    user,
+    setShortFolioDetails,
+    getFullFolioDetails,
+    setClientDetails
+  ) {
     const request = http.post(Http.apis.syncSingleScheme);
     request.setBody({
       folio: user.FOLIO,
@@ -146,11 +162,20 @@ export class DataManagement {
 
     request.call({
       next: (res) => {
-        DataManagement.getShortFolioDetail(
-          user.FOLIO,
-          setShortFolioDetails,
-          getFullFolioDetails
-        );
+        if (setShortFolioDetails === null) {
+          DataManagement.getClientDetails(
+            { Pan: user.PAN, Name: user.NAME },
+            setClientDetails,
+            getFullFolioDetails
+          );
+        } else {
+          DataManagement.getShortFolioDetail(
+            user.FOLIO,
+            setShortFolioDetails,
+            getFullFolioDetails
+          );
+        }
+
         Http.loader(false);
         toast.success(res.data.message);
       },

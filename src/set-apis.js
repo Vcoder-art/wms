@@ -72,7 +72,8 @@ function setApis() {
     folioLookup: "/datamanage/folio-lookup",
     getAmcs: "/datamanage/get-amc",
     getSchemes: "/datamanage/get-scheme",
-    uploadNav: "/upload/upload-karvy-nav",
+    uploadNavKarvy: "/upload/upload-karvy-nav",
+    uploadNavCams: "/upload/upload-cams-nav",
     syncSingleScheme: "/datamanage/sync-single-scheme",
   });
 }
