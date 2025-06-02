@@ -7,14 +7,16 @@ export class Karvy extends Validators {
   jsonDataForUpload = [];
   static invalidMessage = "Invalid Karvy File!";
   filename = "";
+  static fieldsForValidation = {
+    PRCODE: false,
+    ACNO: false,
+    PANGNO: false,
+    GUARDPANNO: false,
+  };
+  fieldsList = Object.keys(Karvy.fieldsForValidation);
 
   constructor(json, filename) {
-    super(json[0], {
-      PRCODE: false,
-      ACNO: false,
-      PANGNO: false,
-      GUARDPANNO: false,
-    });
+    super(json[0], Karvy.fieldsForValidation);
     this.jsonDataForUpload = json;
     this.filename = filename;
   }
@@ -32,6 +34,7 @@ export class Karvy extends Validators {
       },
       error: (error) => {
         Http.loader(false);
+        if (error.code === "ERR_NETWORK") return toast.error(error.message);
         toast.error("Failed To Upload.");
       },
     });

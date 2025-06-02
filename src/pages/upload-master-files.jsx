@@ -28,6 +28,8 @@ const Upload_Master_Files = () => {
     if (cams.valid) {
       cams.uploadDumpAll(filesSetter);
     } else {
+      if (cams.missingFields.length < cams.fieldsList.length)
+        return toast.error(`Missing fields ${cams.missingFields.join("-")}`);
       toast.error(Cams.invalidMessage);
     }
   };
@@ -38,6 +40,8 @@ const Upload_Master_Files = () => {
     if (karvy.valid) {
       karvy.uploadDumpAll(filesSetter);
     } else {
+      if (karvy.missingFields.length < karvy.fieldsList.length)
+        return toast.error(`Missing fields ${karvy.missingFields.join("-")}`);
       toast.error(Karvy.invalidMessage);
     }
   };

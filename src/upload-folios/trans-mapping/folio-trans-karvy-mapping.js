@@ -73,6 +73,8 @@ export class FolioTransKarvyMapping extends Validators {
     const request = http.post(Http.apis.folioTransMergeClient);
     request.setBody(body);
     Http.loader(true);
+
+    console.log("body", body);
     request.call({
       next: (response) => {
         toast.success("Merged Successfully!");
@@ -91,11 +93,7 @@ export class FolioTransKarvyMapping extends Validators {
     const alreadyVisited = new Map();
 
     const finalArray = data.filter((el) => {
-      if (
-        alreadyVisited.has(
-          `${el.INV_NAME}/${el.PAN_NO}`
-        )
-      ) {
+      if (alreadyVisited.has(`${el.INV_NAME}/${el.PAN_NO}`)) {
         let value = alreadyVisited.get(`${el.INV_NAME}/${el.PAN_NO}`);
         value.push(el._id);
 
@@ -104,9 +102,9 @@ export class FolioTransKarvyMapping extends Validators {
       alreadyVisited.set(`${el.INV_NAME}/${el.PAN_NO}`, [el._id]);
       return true;
     });
-   
+
     // console.log(alreadyVisited.entries())
     // console.log(finalArray)
-    return { finalArray, compactIds:alreadyVisited };
+    return { finalArray, compactIds: alreadyVisited };
   }
 }

@@ -5,11 +5,6 @@ import PortfolioPDF from "./portfolio-pdf";
 import { downloadPdf } from "../uploader/pdf-downloader";
 import Select from "react-select";
 
-// const data = {
-//   columns,
-//   rows: [],
-// };
-
 const Portfolio = () => {
   const [familySnapshot, setFamilySnapshot] = useState("");
   const [familyPortfolio, setFamilyPortfolio] = useState([]);
@@ -49,8 +44,7 @@ const Portfolio = () => {
     );
     PortfolioController.getFamilyPortfolio(
       nameOrPanValue.value,
-      setFamilyPortfolio,
-      setPortfolioData
+      setFamilyPortfolio
     );
     PortfolioController.getDetailedPortfolio(
       nameOrPanValue.value,
@@ -152,11 +146,29 @@ const Portfolio = () => {
               </button>
 
               <button
-                onClick={() => downloadPdf("run", nameOrPanValue.value.Name)}
+                onClick={() =>
+                  PortfolioController.downloadPDF(
+                    familyPortfolio,
+                    nameOrPanValue.value
+                  )
+                }
                 className="btn btn-primary px-2 px-lg-3 fw-bold exp-btn"
                 disabled={familyPortfolio.length < 1}
               >
-                Export PDF
+                Export Portfolio Valuation
+              </button>
+
+              <button
+                onClick={() =>
+                  PortfolioController.downloadPDFSummary(
+                    familyPortfolio,
+                    nameOrPanValue.value
+                  )
+                }
+                className="btn btn-primary px-2 px-lg-3 fw-bold exp-btn"
+                disabled={familyPortfolio.length < 1}
+              >
+                Export Portfolio Summary
               </button>
             </div>
           </div>
@@ -569,16 +581,6 @@ const Portfolio = () => {
             </section>
           )}
         </div>
-        {familySnapshot ? (
-          <PortfolioPDF
-            familySnapshot={familySnapshot}
-            portfolioData={portfolioData.portfolioValue}
-            headerDetails={portfolioData}
-            familyPortfolio={familyPortfolio}
-          />
-        ) : (
-          ""
-        )}
       </main>
     </>
   );

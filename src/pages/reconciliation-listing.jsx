@@ -18,14 +18,16 @@ const Reconciliation_Listing = () => {
   const [missingList, setMissingList] = useState(data);
   const [unmatchedList, setUnmatchedList] = useState(data);
   const [tabName, setTabName] = useState("unmatched");
+  const [liquidSchemes, setLiquidSchemes] = useState([]);
 
   useEffect(() => {
     ReconciliationListing.getReconciliationListing(setListing);
   }, []);
 
-  const setListing = ({ missing, unmatched }) => {
+  const setListing = ({ missing, unmatched, liquidSchemes }) => {
     setMissingList({ ...missingList, rows: missing });
     setUnmatchedList({ ...unmatchedList, rows: unmatched });
+    setLiquidSchemes(liquidSchemes);
   };
 
   return (
@@ -94,15 +96,32 @@ const Reconciliation_Listing = () => {
                     <div className="my-5">
                       <TabPanel className="">
                         {unmatchedList.rows.length > 0 ? (
-                          <div className="row">
-                            <div className="col-md-12 bg-white p-lg-5 p-2 table-shadow mb-5">
-                              <MDBDataTable
-                                data={unmatchedList}
-                                tableFoot={false}
-                                responsive
-                              />
+                          <>
+                            <button
+                              className="btn btn-primary"
+                              disabled={liquidSchemes.length < 1}
+                              onClick={() =>
+                                ReconciliationListing.reconcilationSync(
+                                  liquidSchemes,
+                                  () =>
+                                    ReconciliationListing.getReconciliationListing(
+                                      setListing
+                                    )
+                                )
+                              }
+                            >
+                              Liquid Schemes
+                            </button>
+                            <div className="row">
+                              <div className="col-md-12 bg-white p-lg-5 p-2 table-shadow mb-5">
+                                <MDBDataTable
+                                  data={unmatchedList}
+                                  tableFoot={false}
+                                  responsive
+                                />
+                              </div>
                             </div>
-                          </div>
+                          </>
                         ) : (
                           <h1 className="text-center">Data Not Found.</h1>
                         )}

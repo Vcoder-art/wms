@@ -75,6 +75,13 @@ function setApis() {
     uploadNavKarvy: "/upload/upload-karvy-nav",
     uploadNavCams: "/upload/upload-cams-nav",
     syncSingleScheme: "/datamanage/sync-single-scheme",
+    testingPDF: "/pdf/getpdf",
+    downloadPDF: "/pdf/download-pdf",
+    AUMReconcilationSync: "/aum/reconcilation-sync",
+    summaryPDF: "/pdf/getsummary",
+    clientList: "/users/client-list",
+    exportList: "/users/export-all",
+    mergeViaUserid: "/mapping/merge-via-userid",
   });
 }
 setApis();

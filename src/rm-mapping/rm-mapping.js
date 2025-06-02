@@ -18,12 +18,12 @@ export class RMappingCtrl {
   }
 
   static RmMapping(
-    { rm, clientname, pan, rmid, gpan },
+    { rm, clientname, pan, rmid, gpan, userid },
     setRmClients,
     setClientDetails
   ) {
     const request = http.post(Http.apis.rmMapping);
-    request.setBody({ rm, clientname, pan, rmid, gpan });
+    request.setBody({ rm, clientname, pan, rmid, gpan, userid });
 
     Http.loader(true);
     request.call({
@@ -77,7 +77,12 @@ export class RMappingCtrl {
       }
       alreadyVisited.add(`${el.INVNAME}/${el.PAN}/${el.GPAN}`);
       tempArray.push({
-        value: { Name: el.INVNAME, Pan: el.PAN, Gpan: el.GPAN },
+        value: {
+          Name: el.INVNAME,
+          Pan: el.PAN,
+          Gpan: el.GPAN,
+          userid: el.USER_ID,
+        },
         label: `${el.INVNAME}/${el.PAN ? el.PAN : "G-" + el.GPAN}`,
       });
       return true;

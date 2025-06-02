@@ -3,36 +3,9 @@ import { Link } from "react-router-dom";
 import { ExcelDownloader } from "../uploader/excel-downloader";
 import { excelForPortfolio } from "../uploader/new-excel-downloader";
 import toast from "react-hot-toast";
+import { DownloadGzipPdf } from "../utils/pdf-decompresser";
 
 export class PortfolioController {
-  static downloadPdf(familyPortfolio, owner, setPortfolioData) {
-    const transformedData = familyPortfolio.map((el) => {
-      return {
-        gpan: el.Gpan,
-        pan: el.Pan,
-        name: el.Name,
-      };
-    });
-
-    const request = http.post(Http.apis.downloadPDF);
-    request.setBody({
-      data: transformedData,
-      pan: owner.Pan,
-      name: owner.Name,
-    });
-    Http.loader(true);
-    request.call({
-      next: (res) => {
-        setPortfolioData(res.data);
-        Http.loader(false);
-      },
-      error: () => {
-        Http.loader(false);
-        setPortfolioData({});
-      },
-    });
-  }
-
   static DownloadFamilyPortfolio(familyPortfolio, owner) {
     const transformedData = familyPortfolio.map((el) => {
       return {
@@ -69,27 +42,26 @@ export class PortfolioController {
         Http.loader(false);
       },
       error: () => {
+        setFamilySnapshot("");
         toast.error("Sorry data not found.");
         Http.loader(false);
       },
     });
   }
 
-  static getFamilyPortfolio(body, setFamilyPortfolio, setPortfolioData) {
+  static getFamilyPortfolio(body, setFamilyPortfolio) {
     const request = http.post(Http.apis.getFamilyPortfolio);
     request.setBody({ pan: body.Pan ? body.Pan : body.Gpan });
     Http.loader(true);
     request.call({
       next: (res) => {
-        PortfolioController.downloadPdf(
-          res.data.finalArray,
-          body,
-          setPortfolioData
-        );
         setFamilyPortfolio(res.data.finalArray);
         Http.loader(false);
       },
-      error: () => Http.loader(false),
+      error: () => {
+        setFamilyPortfolio([]);
+        Http.loader(false);
+      },
     });
   }
 
@@ -238,4 +210,36 @@ export class PortfolioController {
 
     return tempArray;
   };
+
+  static downloadPDF(familyPortfolio, owner) {
+    const transformedData = familyPortfolio.map((el) => {
+      return {
+        gpan: el.Gpan,
+        pan: el.Pan,
+        name: el.Name,
+      };
+    });
+    Http.loader(true);
+    DownloadGzipPdf(Http.apis.testingPDF, {
+      data: transformedData,
+      pan: owner.Pan,
+      name: owner.Name,
+    });
+  }
+
+  static downloadPDFSummary(familyPortfolio, owner) {
+    const transformedData = familyPortfolio.map((el) => {
+      return {
+        gpan: el.Gpan,
+        pan: el.Pan,
+        name: el.Name,
+      };
+    });
+    Http.loader(true);
+    DownloadGzipPdf(Http.apis.summaryPDF, {
+      data: transformedData,
+      pan: owner.Pan,
+      name: owner.Name,
+    });
+  }
 }

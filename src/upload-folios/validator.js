@@ -2,6 +2,7 @@ export class Validators {
   #singleObject;
   #maplist;
   valid = true;
+  missingFields = [];
 
   constructor(singleObject, mapList) {
     this.#singleObject = singleObject;
@@ -26,6 +27,7 @@ export class Validators {
     });
     this.#maplist.forEach((value, key) => {
       if (!value) {
+        this.missingFields.push(key);
         this.valid = false;
       }
     });

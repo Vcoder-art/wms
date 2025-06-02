@@ -169,9 +169,25 @@ const User = () => {
                                   <td>{el.userEmail}</td>
                                   <td>{el.PAN}</td>
                                   <td>{el.mobileNo}</td>
-                                  <td>{el.rm?el.rm:"-"}</td>
-                                  <td>{el.IIN?<span style={{color:"green"}}>YES</span>:<span style={{color:"red"}}>NO</span>}</td>
-                                  <td>{el.IINdetail?<span style={{color:"green"}}>YES</span>:<span style={{color:"red"}}>NO</span>}</td>
+                                  <td>{el.rm ? el.rm : "-"}</td>
+                                  <td>
+                                    {el.IIN ? (
+                                      <span style={{ color: "green" }}>
+                                        YES
+                                      </span>
+                                    ) : (
+                                      <span style={{ color: "red" }}>NO</span>
+                                    )}
+                                  </td>
+                                  <td>
+                                    {el.IINdetail ? (
+                                      <span style={{ color: "green" }}>
+                                        YES
+                                      </span>
+                                    ) : (
+                                      <span style={{ color: "red" }}>NO</span>
+                                    )}
+                                  </td>
                                 </tr>
                               );
                             })}

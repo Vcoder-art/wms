@@ -8,14 +8,18 @@ export class TransCams extends Validators {
   static invalidMessage = "Invalid Trans Cams File!";
   filename = "";
 
+  static fieldsForValidation = {
+    FOLIO_NO: false,
+    PRODCODE: false,
+    SCHEME: false,
+    PAN: false,
+    TRXNNO: false,
+  };
+
+  fieldsList = Object.keys(TransCams.fieldsForValidation);
+
   constructor(json, filename) {
-    super(json[0], {
-      FOLIO_NO: false,
-      PRODCODE: false,
-      SCHEME: false,
-      PAN: false,
-      TRXNNO: false,
-    });
+    super(json[0], TransCams.fieldsForValidation);
     this.jsonDataForUpload = json;
     this.filename = filename;
   }
@@ -33,6 +37,7 @@ export class TransCams extends Validators {
       },
       error: (error) => {
         Http.loader(false);
+        if (error.code === "ERR_NETWORK") return toast.error(error.message);
         toast.error("Failed To Upload.");
       },
     });
@@ -54,7 +59,9 @@ export class TransCams extends Validators {
     request.call({
       next: (res) => {
         Http.loader(false);
+        console.log(res.data.newfolios.length);
         if (res.data.newfolios.length > 0) {
+          // window.open("http://localhost:3000/foliotranscamsmapping");
           window.open(
             "http://wmsfrontendnew.s3-website-ap-southeast-1.amazonaws.com/foliotranscamsmapping",
             "_blank"

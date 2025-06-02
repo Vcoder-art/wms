@@ -47,6 +47,7 @@ const RmMapping = () => {
         clientname: nameOrPanValue.value.Name,
         pan: nameOrPanValue.value.Pan,
         gpan: nameOrPanValue.value.Gpan,
+        userid: nameOrPanValue.value.userid,
       },
       (clients) => {
         setRmClients({ ...rmClients, rows: clients });

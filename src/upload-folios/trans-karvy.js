@@ -8,14 +8,18 @@ export class TransKarvy extends Validators {
   static invalidMessage = "Invalid Trans Karvy File!";
   filename = "";
 
+  static fieldsForValidation = {
+    TD_ACNO: false,
+    FMCODE: false,
+    FUNDDESC: false,
+    PAN1: false,
+    TD_TRNO: false,
+  };
+
+  fieldsList = Object.keys(TransKarvy.fieldsForValidation);
+
   constructor(json, filename) {
-    super(json[0], {
-      TD_ACNO: false,
-      FMCODE: false,
-      FUNDDESC: false,
-      PAN1: false,
-      TD_TRNO: false,
-    });
+    super(json[0], TransKarvy.fieldsForValidation);
     this.jsonDataForUpload = json;
     this.filename = filename;
   }
@@ -33,6 +37,7 @@ export class TransKarvy extends Validators {
       },
       error: (error) => {
         Http.loader(false);
+        if (error.code === "ERR_NETWORK") return toast.error(error.message);
         toast.error("Failed To Upload.");
       },
     });
@@ -55,6 +60,7 @@ export class TransKarvy extends Validators {
       next: (res) => {
         Http.loader(false);
         if (res.data.newfolios.length > 0) {
+          // window.open("http://localhost:3000/foliotranskarvymapping", "_blank");
           window.open(
             "http://wmsfrontendnew.s3-website-ap-southeast-1.amazonaws.com/foliotranskarvymapping",
             "_blank"

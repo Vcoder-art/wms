@@ -7,14 +7,16 @@ export class Cams extends Validators {
   jsonDataForUpload = [];
   filename = "";
   static invalidMessage = "Invalid Cams File!";
+  static fieldsForValidation = {
+    FOLIOCHK: false,
+    PRODUCT: false,
+    GUARD_PAN: false,
+    PAN_NO: false,
+  };
+  fieldsList = Object.keys(Cams.fieldsForValidation);
 
   constructor(json, filename) {
-    super(json[0], {
-      FOLIOCHK: false,
-      PRODUCT: false,
-      GUARD_PAN: false,
-      PAN_NO: false,
-    });
+    super(json[0], Cams.fieldsForValidation);
 
     this.filename = filename;
     this.jsonDataForUpload = json;
@@ -32,8 +34,10 @@ export class Cams extends Validators {
         this.uploadFolioCams();
       },
       error: (error) => {
+        console.log(error);
         Http.loader(false);
-        toast.error("Failed To Upload.");
+        if (error.code === "ERR_NETWORK") return toast.error(error.message);
+        toast.error("Failed to upload.");
       },
     });
   }

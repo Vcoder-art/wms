@@ -57,6 +57,7 @@ const FolioTransKarvyMapping = () => {
       add2: mergingClient.ADDRESS2,
       add3: mergingClient.ADDRESS3,
       rta: "KARVY",
+      userid: mergingClient.USER_ID,
     };
     Karvy.merge(body, clearForm);
   };

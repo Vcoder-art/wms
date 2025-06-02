@@ -50,9 +50,7 @@ const FolioTransCamsMapping = () => {
   const onMergingClient = () => {
     const body = {
       // mergingIds: [mergingId.id],
-      mergingIds: compactIds.get(
-        `${mergingId.INV_NAME}/${mergingId.pan}`
-      ),
+      mergingIds: compactIds.get(`${mergingId.INV_NAME}/${mergingId.pan}`),
       seletedId: mergingClient._id,
       pan: mergingClient.PAN,
       name: mergingClient.NAME,
@@ -60,6 +58,7 @@ const FolioTransCamsMapping = () => {
       add2: mergingClient.ADDRESS2,
       add3: mergingClient.ADDRESS3,
       rta: "CAMS",
+      userid: mergingClient.USER_ID,
     };
     FolioCamsMapping.merge(body, clearForm);
   };
@@ -86,7 +85,7 @@ const FolioTransCamsMapping = () => {
                           <RiUserSearchFill size="20" />
                         </span>
                       </span>
-                     TRANS CAMS CLIENT MAPPING
+                      TRANS CAMS CLIENT MAPPING
                     </h3>
                   </div>
                 </div>
