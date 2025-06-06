@@ -82,6 +82,7 @@ function setApis() {
     clientList: "/users/client-list",
     exportList: "/users/export-all",
     mergeViaUserid: "/mapping/merge-via-userid",
+    enableORDisableUser :"/users/enable-disable-client"
   });
 }
 setApis();

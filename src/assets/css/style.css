@@ -1071,6 +1071,7 @@ table.table td {
 .link {
   color: #717ff5 !important;
   cursor: pointer;
+  font-weight: 700;
 }
 
 .set-cl-sticky {
@@ -1082,4 +1083,8 @@ table.table td {
 
 .set-padding-font {
   padding: 5px 8px !important;
+}
+
+.client-list-select {
+  z-index: 1000;
 }
