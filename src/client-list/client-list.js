@@ -20,7 +20,8 @@ export class ClientListCtrl {
     mergeDuplicate: "merge-duplicate",
     disable: "disable",
     enable: "enable",
-    setRelationshipManager: "set-relationship-manager"
+    setRelationshipManager: "set-relationship-manager",
+    setFamilyHead: "set-family-head"
   }
 
 
@@ -65,12 +66,12 @@ export class ClientListCtrl {
     request.call({
       next: (res) => {
         Http.loader(false);
-        toast.success("Merge successfully");
+        toast.success(res.data.msg);
         resetUsers();
       },
       error: (err) => {
         Http.loader(false);
-        toast.error("Failed to merge.");
+        toast.error(err.response.data.msg);
       },
     });
   }
@@ -92,7 +93,7 @@ export class ClientListCtrl {
     })
   }
 
-  static performActions(result, action, mergingUser, selectedRows, resetUsers,rm) {
+  static performActions(result, action, mergingUser, selectedRows, resetUsers, rm) {
     if (result) {
       //perform action fro merge duplicate
 
@@ -100,7 +101,7 @@ export class ClientListCtrl {
         ClientListCtrl.merginClient(
           {
             seletedId: mergingUser.userid,
-            mergingIds: selectedRows.filter((el) => el.userid != mergingUser.userid),
+            mergingIds: selectedRows.filter((el) => el.userid != mergingUser.userid).map(user => user.userid),
           },
           resetUsers
         );
@@ -110,26 +111,34 @@ export class ClientListCtrl {
 
       if (action === "enable") {
         ClientListCtrl.enableOrDisableUser({
-          active: true, userid: selectedRows.map(el=>el.userid)
+          active: true, userid: selectedRows.map(el => el.userid)
         }, resetUsers)
 
       }
 
       if (action === "disable") {
         ClientListCtrl.enableOrDisableUser({
-          active: false, userid: selectedRows.map(el=>el.userid)
+          active: false, userid: selectedRows.map(el => el.userid)
         }, resetUsers)
       }
 
       if (action === "set-relationship-manager") {
-        if(!rm) {
-          return toast.error("Rm is required.")
-        } 
+        ClientListCtrl.mergeRm({
+          clientIds: selectedRows.map(el => el.userid),
+          rmId: rm.value,
+          rm: rm.label
+        }, resetUsers);
+      }
 
-        console.log({
-          selectedRows:selectedRows.map(el=>el.userid),
-          rm
-        })
+      if (action === ClientListCtrl.actions.setFamilyHead) {
+        const body = {
+          familyHead: {
+            pan: mergingUser.pan,
+            userid: mergingUser.userid
+          },
+          userids:selectedRows.map(el=>el.userid)
+        };
+        ClientListCtrl.setFamilyHead(body,resetUsers)
       }
 
     }
@@ -170,9 +179,77 @@ export class ClientListCtrl {
     });
   }
 
+
+  static Validations(mergingUser, action, rm, selectedRows) {
+
+    if (ClientListCtrl.actions.mergeDuplicate === action) {
+      if (!mergingUser) {
+        return { status: false, message: "Please select merging user." }
+      }
+    }
+
+    if (ClientListCtrl.actions.setFamilyHead === action) {
+      if (!mergingUser) {
+        return { status: false, message: "Please select the family head." }
+      }
+    }
+
+    if (ClientListCtrl.actions.setRelationshipManager === action) {
+      if (!rm) {
+        return { status: false, message: "Please select rm." }
+      }
+
+      if (selectedRows.length < 1) {
+        return { status: false, message: "Please select at least one user." }
+      }
+    }
+
+    return { status: true }
+
+  }
+
+  static mergeRm(body, resetUsers) {
+    const request = http.post(Http.apis.clientListRmMapping)
+    request.setBody(body)
+    Http.loader(true)
+
+    request.call({
+      next: (res) => {
+        toast.success(res.data.msg)
+        Http.loader(false)
+        resetUsers()
+      },
+      error: (err) => {
+        toast.error(err.response.data.msg)
+        Http.loader(false)
+      }
+    })
+  }
+
+  static setFamilyHead(body,resetUsers) {
+    const request = http.post(Http.apis.setFamilyHead)
+    request.setBody(body)
+    Http.loader(true)
+
+    request.call({
+      next: (res) => {
+        toast.success(res.data.msg);
+        resetUsers();
+        Http.loader(false);
+      },
+      error: (error) => {
+        toast.error(error.response.data.msg);
+        Http.loader(false);
+      }
+    })
+
+  }
+
   static transformToLabelAndValue(data) {
     return data.map((el) => {
       return { label: el.NAME, value: el.RMID };
     });
   }
+
+
 }

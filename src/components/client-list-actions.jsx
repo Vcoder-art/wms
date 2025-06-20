@@ -1,11 +1,17 @@
 
 
-function ClientListActions({actions,setAction,mergingUser,action,selectedRows,setConfirm}) {
+function ClientListActions({actions,setAction,selectedRows,setMergingUser,action}) {
     return <div>
         <div className="d-flex gap-2">
             <select
                 className="form-control"
-                onChange={(e) => setAction(e.target.value)}
+                onChange={(e) => {
+                    if(e.target.value === actions.mergeDuplicate){
+                        setMergingUser("")
+                    }
+                    setAction(e.target.value)
+                }}
+                disabled={action}
             >
                 <option value={""}>Actions</option>
                 <option
@@ -16,8 +22,8 @@ function ClientListActions({actions,setAction,mergingUser,action,selectedRows,se
                 </option>
                 <option value={actions.disable}>Disable</option>
                 <option value={actions.enable} >Enable</option>
-                <option value={actions.setRelationshipManager}>Set relationship manager</option>
-
+                <option value={actions.setRelationshipManager}>Set Relationship Manager</option>
+                <option value={actions.setFamilyHead}>Set Family Head</option> 
             </select>
             
         </div>

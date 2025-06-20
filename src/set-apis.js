@@ -82,7 +82,10 @@ function setApis() {
     clientList: "/users/client-list",
     exportList: "/users/export-all",
     mergeViaUserid: "/mapping/merge-via-userid",
-    enableORDisableUser :"/users/enable-disable-client"
+    enableORDisableUser :"/users/enable-disable-client",
+    clientFolios: "/users/client-list-folios",
+    clientListRmMapping:"/users/client-list-rm-mapping",
+    setFamilyHead:"/users/client-list-set-family-head"
   });
 }
 setApis();

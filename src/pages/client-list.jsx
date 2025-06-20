@@ -1,4 +1,4 @@
-import { React, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { FaDatabase } from "react-icons/fa";
 import "react-tabs/style/react-tabs.css";
 import { ClientListCtrl } from "../client-list/client-list";
@@ -13,7 +13,7 @@ import ClientListTableHeader from "../components/client-list-table-header";
 import ClientListPagination from "../components/client-list-pagination";
 import Select from "react-select";
 
-const { actions, showList, getRmUsers } = ClientListCtrl
+const { actions, showList, getRmUsers, Validations } = ClientListCtrl
 
 const ClientList = () => {
   const [users, setUsers] = useState([]);
@@ -83,12 +83,15 @@ const ClientList = () => {
       familyHead: "",
     });
     setAction("");
-    // setSelectedRows([]);
-    // setSelectAll(false);
+    setSelectedRows([]);
+    setSelectAll(false);
+    setTrackActive("");
+    setRm("")
+    setMergingUser("")
   };
 
   const handleRowSelect = (user, isChecked) => {
-    const {active} = user
+    const { active } = user
     if (trackActive === "") {
       setTrackActive(active);
     } else if (trackActive !== active) {
@@ -110,9 +113,28 @@ const ClientList = () => {
   const handleSelectAll = (e) => {
     ClientListCtrl.selectAll(e, users, setSelectAll, setSelectedRows)
   };
+
   const performAction = (result) => {
     ClientListCtrl.performActions(result, action, mergingUser, selectedRows, resetUsers, rm)
   }
+
+  const applyAction = () => {
+    const result = Validations(mergingUser, action, rm, selectedRows);
+    if (!result.status) {
+      toast.error(result.message);
+      return;
+    }
+    setConfirm(true)
+  }
+
+  const exportExcel = ()=> {
+    if(Object.values(filters).every(value=> value === "")) {
+         ClientListCtrl.exportClientList()
+    }else {
+      ExcelDownloader.ExportToExcel(users, "search")
+    }
+  }
+
 
 
   return (
@@ -154,36 +176,44 @@ const ClientList = () => {
               <div className="row justify-content-center">
                 <div className="row justify-content-center ">
                   <div className="my-5">
+                    <span>Selected count - <span className="fw-bold">{selectedRows.length}</span></span><br/>
+                  
+                    {action && <><span>Action - <span className="fw-bold">{action.toUpperCase()}</span></span><br/></>} 
+                    {mergingUser && <span> Selected user - <span className="fw-bold">{mergingUser.folioname}</span></span>}
+                  
                     <div className="col-12 table-shadow bg-white p-2">
+
+                      
                       <section className="upload-recm ">
                         <div className="row justify-content-between">
 
                           <div className="col-md-3">
 
                             {selectedRows.length > 0 && action !== actions.setRelationshipManager && (
-                              <ClientListActions actions={actions} action={action} mergingUser={mergingUser} setAction={setAction} selectedRows={selectedRows} setConfirm={setConfirm} />
+                              <ClientListActions actions={actions} action={action} setMergingUser={setMergingUser} setAction={setAction} selectedRows={selectedRows} setConfirm={setConfirm} />
                             )}
 
 
                             {action === actions.setRelationshipManager && (<>
-                           
+
                               <Select placeholder="RMs" className="client-list-select" options={rmList} value={rm} onChange={(e) => {
                                 setAction(actions.setRelationshipManager);
                                 setRm(e)
                               }} />
                             </>)}
-                            
+
 
 
 
                           </div>
 
                           <div className="col-md-3 align-self-center">
-                            {mergingUser || action ? (
+                            {action ? (
                               // <div>
                               <button
                                 className="btn btn-success set-padding-font"
-                                onClick={() => setConfirm(true)}
+                                onClick={applyAction}
+                              
                               >
                                 Apply
                               </button>
@@ -197,20 +227,10 @@ const ClientList = () => {
                             <div className="d-flex gap-2 justify-content-end">
                               <button
                                 className="btn btn-primary mb-2 set-padding-font"
-                                disabled={users.length < 1}
-                                onClick={() =>
-                                  ExcelDownloader.ExportToExcel(users, "search")
-                                }
+                                disabled={(users.length < 1) || action }
+                                onClick={exportExcel}
                               >
-                                Export search
-                              </button>
-                              <button
-                                className="btn btn-primary mb-2 set-padding-font"
-                                onClick={() =>
-                                  ClientListCtrl.exportClientList()
-                                }
-                              >
-                                Export all
+                                Export
                               </button>
 
                               {users.length > 0 && (
@@ -223,138 +243,148 @@ const ClientList = () => {
                             </div>
                           </div>
                         </div>
-                        <table className="custom-table" id="printedData">
-                          <ClientListTableHeader
-                            action={action}
-                            enterHandler={enterHandler}
-                            filters={filters}
-                            handleSearchChange={handleSearchChange}
-                            handleSelectAll={handleSelectAll}
-                            resetUsers={resetUsers}
-                            selectAll={selectAll}
-                            selected={selected} />
-                          <tbody>
-                            {action === "merge-duplicate"
-                              && selectedRows
-                                .map((el, i) => {
-                                  return (
-                                    <tr key={i}>
-                                      <td>
-                                        <input
-                                          type="radio"
-                                          className="form-check-input"
-                                          name="merge"
-                                          onChange={(e) => setMergingUser(el)}
-                                        />
-                                      </td>
-                                      <td className="red-client fw-bold">
-                                        {i + 1}.
-                                      </td>
-                                      {selected.includes("folioname") ? (
-                                        <td className={el.active ? "link" : ""} onClick={() => {
+                        <div className="wms-scrollset">
+                          <table className="custom-table scroll_set_wms_bfc" id="printedData">
+                            <ClientListTableHeader
+                              action={action}
+                              enterHandler={enterHandler}
+                              filters={filters}
+                              handleSearchChange={handleSearchChange}
+                              handleSelectAll={handleSelectAll}
+                              resetUsers={resetUsers}
+                              selectAll={selectAll}
+                              selected={selected} />
+                            <tbody>
+                           
+                              {(action === actions.mergeDuplicate || action === actions.setFamilyHead)
+                                && selectedRows
+                                  .map((el, i) => {
+                                    return (
+                                      <tr key={i}>
+                                        <td>
+                                          <input
+                                            type="radio"
+                                            className="form-check-input"
+                                            name="merge"
+                                            onChange={(e) => setMergingUser(el)}
+                                          />
+                                        </td>
+                                        <td className="red-client fw-bold">
+                                          {i + 1}.
+                                        </td>
+                                        {selected.includes("folioname") ? (
+                                          <td className={el.active ? "link" : ""} onClick={() => {
+                                            if (el.active) {
+                                              setProfileData(el);
+                                              setProfileModal(true);
+                                            }
+                                          }} >
+                                            {el.folioname}
+                                          </td>
+                                        ) : null}
+
+                                        {selected.includes("pan") ? (
+                                          <td>{el.pan}</td>
+                                        ) : null}
+                                        
+                                        {selected.includes("rm") ? (
+                                          <td>{el.rm}</td>
+                                        ) : null}
+
+                                        {selected.includes("familyHead") ? (
+                                          <td>{el.familyHead}</td>
+                                        ) : null}
+
+                                        {selected.includes("userid") ? (
+                                          <td>{el.userid}</td>
+                                        ) : null}
+
+
+                                        {selected.includes("add1") ? (
+                                          <td>{el.add1}</td>
+                                        ) : null}
+
+                                        {selected.includes("gpan") ? (
+                                          <td>{el.gpan}</td>
+                                        ) : null}
+                                    
+                                      </tr>
+                                    );
+                                  })}
+
+                              {action === "" && users.map((el, i) => {
+                                return (
+                                  <tr key={i}>
+                                    <td>
+                                      <input
+                                        type="checkbox"
+                                        className="form-check-input"
+                                        checked={selectedRows.some((user => user.userid === el.userid))}
+                                        onChange={(e) =>
+                                          handleRowSelect(
+                                            el,
+                                            e.target.checked,
+                                          )
+                                        }
+                                      />
+                                    </td>
+                                    <td className="red-client fw-bold">
+                                      {i + 1}.
+                                    </td>
+                                    {selected.includes("folioname") ? (
+                                      <td
+                                        className={el.active ? "link" : ""}
+
+                                        onClick={() => {
                                           if (el.active) {
                                             setProfileData(el);
                                             setProfileModal(true);
                                           }
-                                        }} >
-                                          {el.folioname}
-                                        </td>
-                                      ) : null}
 
-                                      {selected.includes("pan") ? (
-                                        <td>{el.pan}</td>
-                                      ) : null}
+                                        }}
+                                      >
+                                        {el.folioname}
+                                      </td>
+                                    ) : null}
 
-                                      {selected.includes("add1") ? (
-                                        <td>{el.add1}</td>
-                                      ) : null}
+                                    {selected.includes("pan") ? (
+                                      <td>{el.pan}</td>
+                                    ) : null}
 
-                                      {selected.includes("gpan") ? (
-                                        <td>{el.gpan}</td>
-                                      ) : null}
+                                     {selected.includes("rm") ? (
+                                      <td>{el.rm}</td>
+                                    ) : null}
 
-                                      {selected.includes("userid") ? (
-                                        <td>{el.userid}</td>
-                                      ) : null}
+                                       {selected.includes("familyHead") ? (
+                                      <td>{el.familyHead}</td>
+                                    ) : null}
 
-                                      {selected.includes("rm") ? (
-                                        <td>{el.rm}</td>
-                                      ) : null}
+                                       {selected.includes("userid") ? (
+                                      <td>{el.userid}</td>
+                                    ) : null}
 
-                                      {selected.includes("familyHead") ? (
-                                        <td>{el.familyHead}</td>
-                                      ) : null}
-                                    </tr>
-                                  );
-                                })}
+                                    {selected.includes("add1") ? (
+                                      <td>{el.add1}</td>
+                                    ) : null}
 
-                            {action === "" && users.map((el, i) => {
-                              return (
-                                <tr key={i}>
-                                  <td>
-                                    <input
-                                      type="checkbox"
-                                      className="form-check-input"
-                                      checked={selectedRows.some((user=> user.userid === el.userid))}
-                                      onChange={(e) =>
-                                        handleRowSelect(
-                                          el,
-                                          e.target.checked,
-                                        )
-                                      }
-                                    />
-                                  </td>
-                                  <td className="red-client fw-bold">
-                                    {i + 1}.
-                                  </td>
-                                  {selected.includes("folioname") ? (
-                                    <td
-                                      className={el.active ? "link" : ""}
+                                    {selected.includes("gpan") ? (
+                                      <td>{el.gpan}</td>
+                                    ) : null}
 
-                                      onClick={() => {
-                                        if (el.active) {
-                                          setProfileData(el);
-                                          setProfileModal(true);
-                                        }
+                                 
 
-                                      }}
-                                    >
-                                      {el.folioname}
-                                    </td>
-                                  ) : null}
+                                   
 
-                                  {selected.includes("pan") ? (
-                                    <td>{el.pan}</td>
-                                  ) : null}
+                                 
+                                  </tr>
+                                );
+                              })}
 
-                                  {selected.includes("add1") ? (
-                                    <td>{el.add1}</td>
-                                  ) : null}
-
-                                  {selected.includes("gpan") ? (
-                                    <td>{el.gpan}</td>
-                                  ) : null}
-
-                                  {selected.includes("userid") ? (
-                                    <td>{el.userid}</td>
-                                  ) : null}
-
-                                  {selected.includes("rm") ? (
-                                    <td>{el.rm}</td>
-                                  ) : null}
-
-                                  {selected.includes("familyHead") ? (
-                                    <td>{el.familyHead}</td>
-                                  ) : null}
-                                </tr>
-                              );
-                            })}
-
-                            {action === actions.setRelationshipManager && selectedRows.map((el, i) => {
-                              return (
-                                <tr key={i}>
-                                  <td>
-                                    {/* <input
+                              {(action === actions.setRelationshipManager || actions.disable === action || actions.enable === action) && selectedRows.map((el, i) => {
+                                return (
+                                  <tr key={i}>
+                                    <td>
+                                      {/* <input
                                       type="checkbox"
                                       className="form-check-input"
                                       checked={selectedRows.includes(
@@ -368,58 +398,64 @@ const ClientList = () => {
                                         )
                                       }
                                     /> */}
-                                  </td>
-                                  <td className="red-client fw-bold">
-                                    {i + 1}.
-                                  </td>
-                                  {selected.includes("folioname") ? (
-                                    <td
-                                      className={el.active ? "link" : ""}
-
-                                      onClick={() => {
-                                        if (el.active) {
-                                          setProfileData(el);
-                                          setProfileModal(true);
-                                        }
-
-                                      }}
-                                    >
-                                      {el.folioname}
                                     </td>
-                                  ) : null}
+                                    <td className="red-client fw-bold">
+                                      {i + 1}.
+                                    </td>
+                                    {selected.includes("folioname") ? (
+                                      <td
+                                        className={el.active ? "link" : ""}
 
-                                  {selected.includes("pan") ? (
-                                    <td>{el.pan}</td>
-                                  ) : null}
+                                        onClick={() => {
+                                          if (el.active) {
+                                            setProfileData(el);
+                                            setProfileModal(true);
+                                          }
 
-                                  {selected.includes("add1") ? (
-                                    <td>{el.add1}</td>
-                                  ) : null}
+                                        }}
+                                      >
+                                        {el.folioname}
+                                      </td>
+                                    ) : null}
 
-                                  {selected.includes("gpan") ? (
-                                    <td>{el.gpan}</td>
-                                  ) : null}
+                                    {selected.includes("pan") ? (
+                                      <td>{el.pan}</td>
+                                    ) : null}
 
-                                  {selected.includes("userid") ? (
-                                    <td>{el.userid}</td>
-                                  ) : null}
+                                    {selected.includes("rm") ? (
+                                      <td>{el.rm}</td>
+                                    ) : null}
 
-                                  {selected.includes("rm") ? (
-                                    <td>{el.rm}</td>
-                                  ) : null}
+                                    {selected.includes("familyHead") ? (
+                                      <td>{el.familyHead}</td>
+                                    ) : null}
 
-                                  {selected.includes("familyHead") ? (
-                                    <td>{el.familyHead}</td>
-                                  ) : null}
-                                </tr>
-                              );
-                            })}
+                                    {selected.includes("userid") ? (
+                                      <td>{el.userid}</td>
+                                    ) : null}
 
-                          </tbody>
-                        </table>
+
+                                    {selected.includes("add1") ? (
+                                      <td>{el.add1}</td>
+                                    ) : null}
+
+                                    {selected.includes("gpan") ? (
+                                      <td>{el.gpan}</td>
+                                    ) : null}
+
+                                    
+                                  </tr>
+                                );
+                              })}
+
+
+                            </tbody>
+                          </table>
+                        </div>
+
 
                         {users.length === 0 ? <DataNotFound /> : null}
-                        <ClientListPagination page={page} setPage={setPage} total={total} />
+                        {!action && <ClientListPagination page={page} setPage={setPage} total={total} />} 
                       </section>
                     </div>
                   </div>

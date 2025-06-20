@@ -1,7 +1,7 @@
 
 function ClientListTableHeader({ action, selectAll, handleSelectAll, selected, filters, handleSearchChange, enterHandler, resetUsers }) {
     return <thead className="set-cl-sticky">
-        <tr>
+        <tr className="tr_head_sticky">
             <th>
                 <input
                     disabled={action != ""}
@@ -30,6 +30,8 @@ function ClientListTableHeader({ action, selectAll, handleSelectAll, selected, f
                         onKeyDown={(e) =>
                             enterHandler(e, "folioname")
                         }
+
+                        disabled={action}
                     />
                     <div
                         className="icon_absoluteset"
@@ -52,79 +54,7 @@ function ClientListTableHeader({ action, selectAll, handleSelectAll, selected, f
                             handleSearchChange("pan", e.target.value)
                         }
                         onKeyDown={(e) => enterHandler(e, "pan")}
-                    />
-                    <div
-                        className="icon_absoluteset"
-                        onClick={resetUsers}
-                    >
-                        <b>X</b>
-                    </div>
-                </th>
-            ) : null}
-            {selected.includes("add1") ? (
-                <th className="position-relative">
-                    ADD1
-                    <input
-                        type="text"
-                        className="form-control form-control-sm"
-                        placeholder="Search Address"
-                        value={filters.address}
-                        onChange={(e) =>
-                            handleSearchChange(
-                                "address",
-                                e.target.value
-                            )
-                        }
-                        onKeyDown={(e) =>
-                            enterHandler(e, "address")
-                        }
-                    />
-                    <div
-                        className="icon_absoluteset"
-                        onClick={resetUsers}
-                    >
-                        <b>X</b>
-                    </div>
-                </th>
-            ) : null}
-
-            {selected.includes("gpan") ? (
-                <th className="position-relative">
-                    GPAN
-                    <input
-                        type="text"
-                        className="form-control form-control-sm"
-                        placeholder="Search GPAN"
-                        value={filters.gpan}
-                        onChange={(e) =>
-                            handleSearchChange("gpan", e.target.value)
-                        }
-                        onKeyDown={(e) => enterHandler(e, "gpan")}
-                    />
-                    <div
-                        className="icon_absoluteset"
-                        onClick={resetUsers}
-                    >
-                        <b>X</b>
-                    </div>
-                </th>
-            ) : null}
-
-            {selected.includes("userid") ? (
-                <th className="position-relative">
-                    USERID
-                    <input
-                        type="text"
-                        className="form-control form-control-sm"
-                        placeholder="Search UserId"
-                        value={filters.userid}
-                        onChange={(e) =>
-                            handleSearchChange(
-                                "userid",
-                                e.target.value
-                            )
-                        }
-                        onKeyDown={(e) => enterHandler(e, "userid")}
+                        disabled={action}
                     />
                     <div
                         className="icon_absoluteset"
@@ -147,6 +77,7 @@ function ClientListTableHeader({ action, selectAll, handleSelectAll, selected, f
                             handleSearchChange("rm", e.target.value)
                         }
                         onKeyDown={(e) => enterHandler(e, "rm")}
+                        disabled={action}
                     />
                     <div
                         className="icon_absoluteset"
@@ -174,6 +105,84 @@ function ClientListTableHeader({ action, selectAll, handleSelectAll, selected, f
                         onKeyDown={(e) =>
                             enterHandler(e, "familyHead")
                         }
+                        disabled={action}
+                    />
+                    <div
+                        className="icon_absoluteset"
+                        onClick={resetUsers}
+                    >
+                        <b>X</b>
+                    </div>
+                </th>
+            ) : null}
+
+            {selected.includes("userid") ? (
+                <th className="position-relative">
+                    USERID
+                    <input
+                        type="text"
+                        className="form-control form-control-sm"
+                        placeholder="Search UserId"
+                        value={filters.userid}
+                        onChange={(e) =>
+                            handleSearchChange(
+                                "userid",
+                                e.target.value
+                            )
+                        }
+                        onKeyDown={(e) => enterHandler(e, "userid")}
+                        disabled={action}
+                    />
+                    <div
+                        className="icon_absoluteset"
+                        onClick={resetUsers}
+                    >
+                        <b>X</b>
+                    </div>
+                </th>
+            ) : null}
+
+            {selected.includes("add1") ? (
+                <th className="position-relative">
+                    ADD1
+                    <input
+                        type="text"
+                        className="form-control form-control-sm"
+                        placeholder="Search Address"
+                        value={filters.address}
+                        onChange={(e) =>
+                            handleSearchChange(
+                                "address",
+                                e.target.value
+                            )
+                        }
+                        onKeyDown={(e) =>
+                            enterHandler(e, "address")
+                        }
+                        disabled={action}
+                    />
+                    <div
+                        className="icon_absoluteset"
+                        onClick={resetUsers}
+                    >
+                        <b>X</b>
+                    </div>
+                </th>
+            ) : null}
+
+            {selected.includes("gpan") ? (
+                <th className="position-relative">
+                    GPAN
+                    <input
+                        type="text"
+                        className="form-control form-control-sm"
+                        placeholder="Search GPAN"
+                        value={filters.gpan}
+                        onChange={(e) =>
+                            handleSearchChange("gpan", e.target.value)
+                        }
+                        onKeyDown={(e) => enterHandler(e, "gpan")}
+                        disabled={action}
                     />
                     <div
                         className="icon_absoluteset"

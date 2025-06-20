@@ -29,10 +29,13 @@ import SipMining from "./pages/sip-mining";
 import FolioLookup from "./pages/folio-lookup";
 import UploadNav from "./pages/upload-nav";
 import ClientList from "./pages/client-list";
+import FolioList from "./pages/folio-list";
+
 
 const ApplicationRoutes = () => {
   return (
     <Routes>
+      <Route element={<FolioList/>} path="/folio-list" />
       <Route element={<UploadSIPExp />} path="/upload-sip-exp" />
       <Route element={<SipMining />} path="/sip-mining" />
       <Route element={<Notification />} path="/notification" />
