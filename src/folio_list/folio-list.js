@@ -10,10 +10,10 @@ export class FoliolistCtrl {
         request.call({
             next: (res) => {
                 Http.loader(false)
-                res.data.foliodetail.map((el,i)=>{
+                res.data.folioDetail.map((el,i)=>{
                      el.serialNumber = i+1;
                 })
-                setNewData(res.data.foliodetail)
+                setNewData(res.data.folioDetail)
             },
             error: (error) => {
                 setNewData([])

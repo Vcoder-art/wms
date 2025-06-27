@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect,useRef } from "react";
 import { FaDatabase } from "react-icons/fa";
 import "react-tabs/style/react-tabs.css";
 import { ClientListCtrl } from "../client-list/client-list";
@@ -30,6 +30,22 @@ const ClientList = () => {
   const [trackActive, setTrackActive] = useState("")
   const [rmList, setRmList] = useState([]);
   const [rm, setRm] = useState("");
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [searchKey, setSearchKey] = useState("");
+  const [searchValue, setSearchValue] = useState("");
+  const [familyHeadUserid, setFamilyHeadUserid] = useState("")
+  const [trigger, setTrigger] = useState(0);
+
+  const headerRef = useRef() 
+
+  useEffect(() => {
+    getRmUsers(setRmList);
+  }, [])
+
+  useEffect(() => {
+    ClientListCtrl.getClientList(page, setUsers, setTotal, searchValue ? searchValue : "", searchKey, isAdmin, familyHeadUserid);
+  }, [page, trigger]);
+
 
   const [filters, setFilters] = useState({
     folioname: "",
@@ -41,13 +57,8 @@ const ClientList = () => {
     familyHead: "",
   });
 
-  useEffect(() => {
-    initialLoad();
-    getRmUsers(setRmList);
-  }, [page]);
-
   const initialLoad = () => {
-    ClientListCtrl.getClientList(page, setUsers, setTotal, "", "");
+    ClientListCtrl.getClientList(page, setUsers, setTotal, "", "", isAdmin,"");
   };
 
   const handleSearchChange = (field, value) => {
@@ -67,13 +78,31 @@ const ClientList = () => {
       setAction("");
       // setSelectedRows([]);
       // setSelectAll(false);
-      ClientListCtrl.getClientList(page, setUsers, setTotal, filters[key], key);
+      if (page !== 1)
+        setPage(1)
+      setSearchValue(filters[key])
+      setSearchKey(key)
+      setFamilyHeadUserid("")
+      setTrigger(prev=>prev+1)
+
     }
   };
 
   const resetUsers = () => {
+    resetFilters()
     initialLoad();
-    setFilters({
+    setAction("");
+    setSelectedRows([]);
+    setSelectAll(false);
+    setTrackActive("");
+    setRm("")
+    setMergingUser("")
+    setFamilyHeadUserid("")
+    headerRef.current.clearDropdown()
+  };
+
+  const resetFilters =()=>{
+      setFilters({
       folioname: "",
       pan: "",
       address: "",
@@ -82,13 +111,9 @@ const ClientList = () => {
       rm: "",
       familyHead: "",
     });
-    setAction("");
-    setSelectedRows([]);
-    setSelectAll(false);
-    setTrackActive("");
-    setRm("")
-    setMergingUser("")
-  };
+    setSearchKey("")
+    setSearchValue("");
+  } 
 
   const handleRowSelect = (user, isChecked) => {
     const { active } = user
@@ -127,15 +152,26 @@ const ClientList = () => {
     setConfirm(true)
   }
 
-  const exportExcel = ()=> {
-    if(Object.values(filters).every(value=> value === "")) {
-         ClientListCtrl.exportClientList()
-    }else {
+  const exportExcel = () => {
+    if (Object.values(filters).every(value => value === "")) {
+      ClientListCtrl.exportClientList()
+    } else {
       ExcelDownloader.ExportToExcel(users, "search")
     }
   }
 
+  const isAdminHandler = (e) => {
+    setIsAdmin(e.target.checked)
+    if (page === 1)
+      return setTrigger(p=>p+1);
+    setPage(1)
+  }
 
+  const familyHeadSearchHandler = (userid)=> {
+    setFamilyHeadUserid(userid)
+    setPage(1)
+    setTrigger(p=>p+1)
+  }
 
   return (
     <>
@@ -176,14 +212,21 @@ const ClientList = () => {
               <div className="row justify-content-center">
                 <div className="row justify-content-center ">
                   <div className="my-5">
-                    <span>Selected count - <span className="fw-bold">{selectedRows.length}</span></span><br/>
-                  
-                    {action && <><span>Action - <span className="fw-bold">{action.toUpperCase()}</span></span><br/></>} 
+
+
+                    <div class="form-check form-switch">
+                      <input onChange={isAdminHandler} class="form-check-input" type="checkbox" role="switch" id="flexSwitchCheckChecked" />
+                      <label class="form-check-label" for="flexSwitchCheckChecked">Show Family Heads only</label>
+                    </div>
+
+                    <span>Selected count - <span className="fw-bold">{selectedRows.length}</span></span><br />
+
+                    {action && <><span>Action - <span className="fw-bold">{action.toUpperCase()}</span></span><br /></>}
                     {mergingUser && <span> Selected user - <span className="fw-bold">{mergingUser.folioname}</span></span>}
-                  
+
                     <div className="col-12 table-shadow bg-white p-2">
 
-                      
+
                       <section className="upload-recm ">
                         <div className="row justify-content-between">
 
@@ -213,7 +256,7 @@ const ClientList = () => {
                               <button
                                 className="btn btn-success set-padding-font"
                                 onClick={applyAction}
-                              
+
                               >
                                 Apply
                               </button>
@@ -227,7 +270,7 @@ const ClientList = () => {
                             <div className="d-flex gap-2 justify-content-end">
                               <button
                                 className="btn btn-primary mb-2 set-padding-font"
-                                disabled={(users.length < 1) || action }
+                                disabled={(users.length < 1) || action}
                                 onClick={exportExcel}
                               >
                                 Export
@@ -246,6 +289,7 @@ const ClientList = () => {
                         <div className="wms-scrollset">
                           <table className="custom-table scroll_set_wms_bfc" id="printedData">
                             <ClientListTableHeader
+                              ref={headerRef}
                               action={action}
                               enterHandler={enterHandler}
                               filters={filters}
@@ -253,9 +297,13 @@ const ClientList = () => {
                               handleSelectAll={handleSelectAll}
                               resetUsers={resetUsers}
                               selectAll={selectAll}
-                              selected={selected} />
+                              selected={selected}
+                              setFamilyHeadUserid={setFamilyHeadUserid} 
+                              resetFilters={resetFilters}
+                              familyHeadSearchHandler={familyHeadSearchHandler}
+                              />
                             <tbody>
-                           
+
                               {(action === actions.mergeDuplicate || action === actions.setFamilyHead)
                                 && selectedRows
                                   .map((el, i) => {
@@ -286,13 +334,13 @@ const ClientList = () => {
                                         {selected.includes("pan") ? (
                                           <td>{el.pan}</td>
                                         ) : null}
-                                        
+
                                         {selected.includes("rm") ? (
                                           <td>{el.rm}</td>
                                         ) : null}
 
                                         {selected.includes("familyHead") ? (
-                                          <td>{el.familyHead}</td>
+                                          <td>{el.familyhead}</td>
                                         ) : null}
 
                                         {selected.includes("userid") ? (
@@ -307,7 +355,7 @@ const ClientList = () => {
                                         {selected.includes("gpan") ? (
                                           <td>{el.gpan}</td>
                                         ) : null}
-                                    
+
                                       </tr>
                                     );
                                   })}
@@ -351,15 +399,15 @@ const ClientList = () => {
                                       <td>{el.pan}</td>
                                     ) : null}
 
-                                     {selected.includes("rm") ? (
+                                    {selected.includes("rm") ? (
                                       <td>{el.rm}</td>
                                     ) : null}
 
-                                       {selected.includes("familyHead") ? (
-                                      <td>{el.familyHead}</td>
+                                    {selected.includes("familyHead") ? (
+                                      <td>{el.familyhead}</td>
                                     ) : null}
 
-                                       {selected.includes("userid") ? (
+                                    {selected.includes("userid") ? (
                                       <td>{el.userid}</td>
                                     ) : null}
 
@@ -370,12 +418,6 @@ const ClientList = () => {
                                     {selected.includes("gpan") ? (
                                       <td>{el.gpan}</td>
                                     ) : null}
-
-                                 
-
-                                   
-
-                                 
                                   </tr>
                                 );
                               })}
@@ -427,7 +469,7 @@ const ClientList = () => {
                                     ) : null}
 
                                     {selected.includes("familyHead") ? (
-                                      <td>{el.familyHead}</td>
+                                      <td>{el.familyhead}</td>
                                     ) : null}
 
                                     {selected.includes("userid") ? (
@@ -443,7 +485,7 @@ const ClientList = () => {
                                       <td>{el.gpan}</td>
                                     ) : null}
 
-                                    
+
                                   </tr>
                                 );
                               })}
@@ -451,11 +493,12 @@ const ClientList = () => {
 
                             </tbody>
                           </table>
+                          {users.length === 0 ? <DataNotFound /> : null}
                         </div>
 
 
-                        {users.length === 0 ? <DataNotFound /> : null}
-                        {!action && <ClientListPagination page={page} setPage={setPage} total={total} />} 
+
+                        {!action && <ClientListPagination page={page} setPage={setPage} total={total} />}
                       </section>
                     </div>
                   </div>

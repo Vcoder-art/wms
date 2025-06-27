@@ -85,7 +85,8 @@ function setApis() {
     enableORDisableUser :"/users/enable-disable-client",
     clientFolios: "/users/client-list-folios",
     clientListRmMapping:"/users/client-list-rm-mapping",
-    setFamilyHead:"/users/client-list-set-family-head"
+    setFamilyHead:"/users/client-list-set-family-head",
+    searchFamilyHead:"/users/search-family-head"
   });
 }
 setApis();

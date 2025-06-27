@@ -1334,3 +1334,18 @@ table.table td {
   top: 0px;
   z-index: 5;
 }
+
+.css-1jqq78o-placeholder {
+  font-size: 15.5px;
+  font-weight: 400;
+  margin-bottom: 2px;
+}
+
+.css-1xc3v61-indicatorContainer {
+  padding: 0px !important;
+}
+
+.css-13cymwt-control {
+  min-height: 32px !important;
+  max-height: 32px !important;
+}

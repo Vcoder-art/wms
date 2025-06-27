@@ -22,7 +22,7 @@ function ProfileDetails({ show, setShow, data }) {
     <>
       <Modal show={show} onHide={handleClose} size="lg" centered>
         <Modal.Header closeButton>
-          <Modal.Title>Profile Details</Modal.Title>
+          <Modal.Title>{data && data.folioname.toUpperCase()}</Modal.Title>
         </Modal.Header>
         <Modal.Body>
 

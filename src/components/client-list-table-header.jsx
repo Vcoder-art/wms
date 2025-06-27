@@ -1,5 +1,41 @@
+import { useEffect, useState, forwardRef, useImperativeHandle } from "react";
+import Select from "react-select";
+import { ClientListCtrl } from "../client-list/client-list"
 
-function ClientListTableHeader({ action, selectAll, handleSelectAll, selected, filters, handleSearchChange, enterHandler, resetUsers }) {
+const { getFamilyHeads } = ClientListCtrl;
+
+const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, selected, filters, handleSearchChange, enterHandler, resetUsers, resetFilters, familyHeadSearchHandler }, ref) => {
+
+    //dropdown related state
+    const [familyHeads, setFamilyHeads] = useState([]);
+    const [applicant, setApplicant] = useState("");
+    const [selectedFamilyHead, setSelectedFamilyHead] = useState("");
+    
+    useImperativeHandle(ref,()=>({
+        clearDropdown:()=>{
+           setFamilyHeads([]);
+           setApplicant("");
+           setSelectedFamilyHead("")
+        }
+    }))
+
+    useEffect(() => {
+        if (applicant) {
+            const time = setTimeout(() => {
+                //api call and set setNameOrPanList
+                getFamilyHeads(applicant, setFamilyHeads);
+            }, 500);
+            return () => clearTimeout(time);
+        }
+    }, [applicant]);
+
+
+    let clientChangeHandler = (e) => {
+        setSelectedFamilyHead(e)
+        resetFilters()
+        familyHeadSearchHandler(e.value)
+    }
+
     return <thead className="set-cl-sticky">
         <tr className="tr_head_sticky">
             <th>
@@ -89,23 +125,16 @@ function ClientListTableHeader({ action, selectAll, handleSelectAll, selected, f
             ) : null}
 
             {selected.includes("familyHead") ? (
-                <th className="position-relative">
+                <th className="position-relative" style={{width:"200px"}}>
                     Family Head
-                    <input
-                        type="text"
-                        className="form-control form-control-sm"
-                        placeholder="Search FamilyHead"
-                        value={filters.familyHead}
-                        onChange={(e) =>
-                            handleSearchChange(
-                                "familyHead",
-                                e.target.value
-                            )
-                        }
-                        onKeyDown={(e) =>
-                            enterHandler(e, "familyHead")
-                        }
-                        disabled={action}
+                    <Select
+                        // isDisabled={!Boolean(rm)}
+                        onInputChange={(e) => setApplicant(e)}
+                        inputValue={applicant}
+                        options={familyHeads}
+                        value={selectedFamilyHead}
+                        onChange={clientChangeHandler}
+                        isDisabled={action}
                     />
                     <div
                         className="icon_absoluteset"
@@ -194,6 +223,11 @@ function ClientListTableHeader({ action, selectAll, handleSelectAll, selected, f
             ) : null}
         </tr>
     </thead>
-}
+
+
+})
+
+
+
 
 export default ClientListTableHeader

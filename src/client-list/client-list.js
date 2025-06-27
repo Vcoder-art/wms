@@ -26,13 +26,14 @@ export class ClientListCtrl {
 
 
 
-  static getClientList(page, setUsers, setTotal, search, key) {
+  static getClientList(page, setUsers, setTotal, search, key,isAdmin,familyHeadUserid) {
     const request = http.post(Http.apis.clientList);
-    request.setBody({ page, limit: 100, search, key });
+    request.setBody({ page, limit: 100, search, key, isAdmin, userid:familyHeadUserid });
     Http.loader(true);
     request.call({
       next: (response) => {
-        setUsers(response.data.data);
+        console.log(response)
+        setUsers(response.data.clientList);
         setTotal(response.data.total);
         Http.loader(false);
       },
@@ -44,12 +45,28 @@ export class ClientListCtrl {
     });
   }
 
+  static getFamilyHeads(applicant,setFamilyHeads) {
+   const request = http.post(Http.apis.searchFamilyHead)
+   request.setBody({search:applicant})
+   Http.loader(true);
+   request.call({
+    next:(res)=>{
+      Http.loader(false)
+      setFamilyHeads(res.data.familyData.map((el)=>({label:el.familyhead,value:el.userid})))
+    },
+    error:(err)=>{
+      Http.loader(false)
+      console.log(err.response.data)
+    }
+   })
+  }
+
   static exportClientList() {
     const request = http.get(Http.apis.exportList);
     Http.loader(true);
     request.call({
       next: (res) => {
-        ExcelDownloader.ExportToExcel(res.data.data);
+        ExcelDownloader.ExportToExcel(res.data.userList);
         Http.loader(false);
       },
       error: (err) => {
