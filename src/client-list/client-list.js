@@ -28,13 +28,13 @@ export class ClientListCtrl {
 
 
 
-  static getClientList(page, setUsers, setTotal, filters, isAdmin,familyHeadUserid,rmId) {
+  static getClientList(page, setUsers, setTotal, filters, isAdmin,familyHeadUserid,rmId,sortConfig) {
 
     filters["familyHead"] = familyHeadUserid;
     filters["rm"] = rmId
 
     const request = http.post(Http.apis.clientList);
-    request.setBody({ page, limit: 100, filters, isAdmin});
+    request.setBody({ page, limit: 100, filters, isAdmin,orderBy:sortConfig.column,order:sortConfig.order});
     Http.loader(true);
     request.call({
       next: (response) => {

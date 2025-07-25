@@ -1358,3 +1358,13 @@ table.table td {
   text-align: center;
   color: #f1f5f9 ;
 }
+
+.sort_active {
+  color: #00008B;
+  font-size: 25px;
+}
+
+.sort_inactive {
+  color:grey;
+  font-size: 20px;
+}

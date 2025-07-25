@@ -1,10 +1,11 @@
 import { useEffect, useState, forwardRef, useImperativeHandle } from "react";
 import Select from "react-select";
 import { ClientListCtrl } from "../client-list/client-list"
+import SortingIcon from "../components/client-list-sorting"
 
 const { getFamilyHeads } = ClientListCtrl;
 
-const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, selected, filters, handleSearchChange, enterHandler, resetUsers,  familyHeadSearchHandler,rmList ,rmSearchHandler}, ref) => {
+const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, selected, filters, handleSearchChange, enterHandler, resetUsers, familyHeadSearchHandler, rmList, rmSearchHandler,handleSortChange,sortConfig }, ref) => {
 
     //dropdown related state
     const [familyHeads, setFamilyHeads] = useState([]);
@@ -12,14 +13,9 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
     const [selectedFamilyHead, setSelectedFamilyHead] = useState("");
 
     //rm dropdown related state
-    const [rmSearch,setRMSearch] = useState("");
-    const [selectedRm,setSelectedRm] = useState("")
+    const [rmSearch, setRMSearch] = useState("");
+    const [selectedRm, setSelectedRm] = useState("")
 
-    //true means => asc. false means => dec
-    const [sortConfig,setSortConfig] = useState({
-        direction:"asc",
-        isActive:false,
-    })
 
     useImperativeHandle(ref, () => ({
         clearFamilyHeadDropdown: () => {
@@ -27,7 +23,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             setApplicant("");
             setSelectedFamilyHead("")
         },
-        clearRmDropdown:()=>{
+        clearRmDropdown: () => {
             setRMSearch("");
             setSelectedRm("")
         }
@@ -49,7 +45,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
     let clientChangeHandler = (e) => {
         setSelectedFamilyHead(e)
         // resetFilters()
-        familyHeadSearchHandler(e.value)
+        familyHeadSearchHandler(e.label)
     }
 
     let rmChangeHandler = (e) => {
@@ -58,9 +54,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
         rmSearchHandler(e.value)
     }
 
-    let onSort= ()=> {
-         setSortConfig({...sortConfig,isActive:true})   
-    }
+ 
 
     return <thead className="set-cl-sticky">
         <tr className="tr_head_sticky">
@@ -77,7 +71,16 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
 
             {selected.includes("folioname") ? (
                 <th className="position-relative">
+
                     Folioname
+                    <SortingIcon
+                        column="folioname"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
+
+
                     <input
                         type="text"
                         className="form-control form-control-sm"
@@ -95,18 +98,30 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
 
                         disabled={action}
                     />
+
+
                     <div
                         className="icon_absoluteset"
                         onClick={resetUsers}
                     >
                         <b>X</b>
                     </div>
+
+
                 </th>
+
             ) : null}
 
             {selected.includes("pan") ? (
                 <th className="position-relative">
                     PAN
+
+                    <SortingIcon
+                        column="pan"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
                     <input
                         type="text"
                         className="form-control form-control-sm"
@@ -130,7 +145,13 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             {selected.includes("rm") ? (
                 <th className="position-relative" style={{ width: "200px" }}>
                     RM
-                   <Select
+                    <SortingIcon
+                        column="rm"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
+                    <Select
                         onInputChange={(e) => setRMSearch(e)}
                         inputValue={rmSearch}
                         options={rmList}
@@ -150,6 +171,12 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             {selected.includes("familyHead") ? (
                 <th className="position-relative" style={{ width: "200px" }}>
                     Family Head
+                    <SortingIcon
+                        column="familyHead"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
                     <Select
                         // isDisabled={!Boolean(rm)}
                         onInputChange={(e) => setApplicant(e)}
@@ -171,6 +198,13 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             {selected.includes("userid") ? (
                 <th className="position-relative">
                     USERID
+
+                    <SortingIcon
+                        column="userid"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
                     <input
                         type="text"
                         className="form-control form-control-sm"
@@ -197,6 +231,13 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             {selected.includes("add1") ? (
                 <th className="position-relative">
                     ADD1
+
+                    <SortingIcon
+                        column="add1"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
                     <input
                         type="text"
                         className="form-control form-control-sm"
@@ -225,6 +266,14 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             {selected.includes("gpan") ? (
                 <th className="position-relative">
                     GPAN
+
+                    <SortingIcon
+                        column="gpan"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
+
                     <input
                         type="text"
                         className="form-control form-control-sm"
@@ -249,9 +298,12 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             {selected.includes("createdate") ? (
                 <th className="position-relative">
                     Date
-                    <button onClick={onSort}>
-                        {sortConfig.isActive  ? (sortConfig.direction === 'asc' ? ' 🔼' : ' 🔽') : '  ↕'}
-                    </button>
+                    <SortingIcon
+                        column="createdate"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
 
                 </th>
             ) : null}

@@ -37,6 +37,9 @@ const ClientList = () => {
   const [rmId, setRmId] = useState("");
   const [trigger, setTrigger] = useState(0);
 
+  const [sortConfig, setSortConfig] = useState({ column: null, order: null });
+
+
 
   const headerRef = useRef()
 
@@ -45,7 +48,7 @@ const ClientList = () => {
   }, [])
 
   useEffect(() => {
-    ClientListCtrl.getClientList(page, setUsers, setTotal, filters, isAdmin, familyHeadUserid, rmId);
+    ClientListCtrl.getClientList(page, setUsers, setTotal, filters, isAdmin, familyHeadUserid, rmId,sortConfig);
   }, [page, trigger]);
 
 
@@ -175,10 +178,17 @@ const ClientList = () => {
     setPage(1)
   }
 
-  const clearRm = () =>{
+  const clearRm = () => {
     setRm("")
     setAction("")
   }
+  let handleSortChange = ({ column, order }) => {
+    setSortConfig({ column, order });
+    if (page === 1)
+      return setTrigger(p => p + 1);
+    setPage(1)
+  }
+
 
 
 
@@ -257,7 +267,7 @@ const ClientList = () => {
                                   </span>
                                   <span
                                     className="text-white px-1 xx_btn_wmsradio"
-                                    style={{cursor:"pointer"}}
+                                    style={{ cursor: "pointer" }}
                                     onClick={clearRm}
                                   >
                                     X
@@ -328,6 +338,8 @@ const ClientList = () => {
                               familyHeadSearchHandler={familyHeadSearchHandler}
                               rmList={rmList}
                               rmSearchHandler={rmSearchHandler}
+                              handleSortChange={handleSortChange}
+                              sortConfig={sortConfig}
                             />
                             <tbody>
 
