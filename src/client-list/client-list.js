@@ -13,6 +13,8 @@ export class ClientListCtrl {
     { label: "USER_ID", value: "userid" },
     { label: "RM", value: "rm" },
     { label: "FamilyHead", value: "familyHead" },
+    { label: "Create Date", value:"createdate" }
+
   ];
 
 
@@ -26,9 +28,13 @@ export class ClientListCtrl {
 
 
 
-  static getClientList(page, setUsers, setTotal, search, key,isAdmin,familyHeadUserid) {
+  static getClientList(page, setUsers, setTotal, filters, isAdmin,familyHeadUserid,rmId) {
+
+    filters["familyHead"] = familyHeadUserid;
+    filters["rm"] = rmId
+
     const request = http.post(Http.apis.clientList);
-    request.setBody({ page, limit: 100, search, key, isAdmin, userid:familyHeadUserid });
+    request.setBody({ page, limit: 100, filters, isAdmin});
     Http.loader(true);
     request.call({
       next: (response) => {
@@ -151,9 +157,10 @@ export class ClientListCtrl {
         const body = {
           familyHead: {
             pan: mergingUser.pan,
-            userid: mergingUser.userid
+            userId: mergingUser.userid,
+            name: mergingUser.mappedname
           },
-          userids:selectedRows.map(el=>el.userid)
+          userids:selectedRows.filter(el=>el.userid !== mergingUser.userid).map(el=>el.userid)
         };
         ClientListCtrl.setFamilyHead(body,resetUsers)
       }

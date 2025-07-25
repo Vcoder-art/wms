@@ -1349,3 +1349,12 @@ table.table td {
   min-height: 32px !important;
   max-height: 32px !important;
 }
+
+.rounded_setwms_tbn_client_list {
+  background-color: #2d3748 ;
+  border-radius: 25px 0px 0px 25px;
+  padding: 5px 20px;
+  width: 250px;
+  text-align: center;
+  color: #f1f5f9 ;
+}

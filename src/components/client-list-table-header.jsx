@@ -4,20 +4,36 @@ import { ClientListCtrl } from "../client-list/client-list"
 
 const { getFamilyHeads } = ClientListCtrl;
 
-const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, selected, filters, handleSearchChange, enterHandler, resetUsers, resetFilters, familyHeadSearchHandler }, ref) => {
+const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, selected, filters, handleSearchChange, enterHandler, resetUsers,  familyHeadSearchHandler,rmList ,rmSearchHandler}, ref) => {
 
     //dropdown related state
     const [familyHeads, setFamilyHeads] = useState([]);
     const [applicant, setApplicant] = useState("");
     const [selectedFamilyHead, setSelectedFamilyHead] = useState("");
-    
-    useImperativeHandle(ref,()=>({
-        clearDropdown:()=>{
-           setFamilyHeads([]);
-           setApplicant("");
-           setSelectedFamilyHead("")
+
+    //rm dropdown related state
+    const [rmSearch,setRMSearch] = useState("");
+    const [selectedRm,setSelectedRm] = useState("")
+
+    //true means => asc. false means => dec
+    const [sortConfig,setSortConfig] = useState({
+        direction:"asc",
+        isActive:false,
+    })
+
+    useImperativeHandle(ref, () => ({
+        clearFamilyHeadDropdown: () => {
+            setFamilyHeads([]);
+            setApplicant("");
+            setSelectedFamilyHead("")
+        },
+        clearRmDropdown:()=>{
+            setRMSearch("");
+            setSelectedRm("")
         }
     }))
+
+
 
     useEffect(() => {
         if (applicant) {
@@ -32,8 +48,18 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
 
     let clientChangeHandler = (e) => {
         setSelectedFamilyHead(e)
-        resetFilters()
+        // resetFilters()
         familyHeadSearchHandler(e.value)
+    }
+
+    let rmChangeHandler = (e) => {
+        setSelectedRm(e);
+        // resetFilters();
+        rmSearchHandler(e.value)
+    }
+
+    let onSort= ()=> {
+         setSortConfig({...sortConfig,isActive:true})   
     }
 
     return <thead className="set-cl-sticky">
@@ -102,18 +128,15 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("rm") ? (
-                <th className="position-relative">
+                <th className="position-relative" style={{ width: "200px" }}>
                     RM
-                    <input
-                        type="text"
-                        className="form-control form-control-sm"
-                        placeholder="Search RM"
-                        value={filters.rm}
-                        onChange={(e) =>
-                            handleSearchChange("rm", e.target.value)
-                        }
-                        onKeyDown={(e) => enterHandler(e, "rm")}
-                        disabled={action}
+                   <Select
+                        onInputChange={(e) => setRMSearch(e)}
+                        inputValue={rmSearch}
+                        options={rmList}
+                        value={selectedRm}
+                        onChange={rmChangeHandler}
+                        isDisabled={action}
                     />
                     <div
                         className="icon_absoluteset"
@@ -125,7 +148,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("familyHead") ? (
-                <th className="position-relative" style={{width:"200px"}}>
+                <th className="position-relative" style={{ width: "200px" }}>
                     Family Head
                     <Select
                         // isDisabled={!Boolean(rm)}
@@ -219,6 +242,17 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
                     >
                         <b>X</b>
                     </div>
+                </th>
+            ) : null}
+
+
+            {selected.includes("createdate") ? (
+                <th className="position-relative">
+                    Date
+                    <button onClick={onSort}>
+                        {sortConfig.isActive  ? (sortConfig.direction === 'asc' ? ' 🔼' : ' 🔽') : '  ↕'}
+                    </button>
+
                 </th>
             ) : null}
         </tr>

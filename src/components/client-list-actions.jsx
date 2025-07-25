@@ -11,7 +11,7 @@ function ClientListActions({actions,setAction,selectedRows,setMergingUser,action
                     }
                     setAction(e.target.value)
                 }}
-                disabled={action}
+                // disabled={action}
             >
                 <option value={""}>Actions</option>
                 <option

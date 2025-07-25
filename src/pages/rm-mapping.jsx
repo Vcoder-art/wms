@@ -137,7 +137,8 @@ const RmMapping = () => {
               <button
                 onClick={onMap}
                 className="bg-gradient-primary text-white p-2 custom-button padding-btn "
-                disabled={!nameOrPanValue || !rm}
+                // disabled={!nameOrPanValue || !rm}
+                disabled={true}
               >
                 Map
               </button>

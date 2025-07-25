@@ -49,13 +49,13 @@ const Upload_Master_Files = () => {
   const camsUploader = (e) => {
     clearFileInput(e);
     const upload = new Upload(e.target.files[0], camsCallback);
-    upload.read();
+    upload.read({pattern:"YYYY-MM-DD"});
   };
 
   const karvyUploader = (e) => {
     clearFileInput(e);
     const upload = new Upload(e.target.files[0], karvyCallback);
-    upload.read();
+    upload.read({pattern:"YYYY-MM-DD"});
   };
 
   const clearFileInput = (e) => {

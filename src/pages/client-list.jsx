@@ -1,4 +1,4 @@
-import { useState, useEffect,useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { FaDatabase } from "react-icons/fa";
 import "react-tabs/style/react-tabs.css";
 import { ClientListCtrl } from "../client-list/client-list";
@@ -34,16 +34,18 @@ const ClientList = () => {
   const [searchKey, setSearchKey] = useState("");
   const [searchValue, setSearchValue] = useState("");
   const [familyHeadUserid, setFamilyHeadUserid] = useState("")
+  const [rmId, setRmId] = useState("");
   const [trigger, setTrigger] = useState(0);
 
-  const headerRef = useRef() 
+
+  const headerRef = useRef()
 
   useEffect(() => {
     getRmUsers(setRmList);
   }, [])
 
   useEffect(() => {
-    ClientListCtrl.getClientList(page, setUsers, setTotal, searchValue ? searchValue : "", searchKey, isAdmin, familyHeadUserid);
+    ClientListCtrl.getClientList(page, setUsers, setTotal, filters, isAdmin, familyHeadUserid, rmId);
   }, [page, trigger]);
 
 
@@ -58,18 +60,28 @@ const ClientList = () => {
   });
 
   const initialLoad = () => {
-    ClientListCtrl.getClientList(page, setUsers, setTotal, "", "", isAdmin,"");
+    setFilters({
+      folioname: "",
+      pan: "",
+      address: "",
+      gpan: "",
+      userid: "",
+      rm: "",
+      familyHead: "",
+    })
+    setFamilyHeadUserid("");
+    setRmId("")
+    if (page !== 1) {
+      setPage(1)
+    } else {
+      setTrigger(p => p + 1)
+    }
   };
 
   const handleSearchChange = (field, value) => {
+    filters[field] = value
     setFilters({
-      folioname: field === "folioname" ? value : "",
-      pan: field === "pan" ? value : "",
-      address: field === "address" ? value : "",
-      gpan: field === "gpan" ? value : "",
-      userid: field === "userid" ? value : "",
-      rm: field === "rm" ? value : "",
-      familyHead: field === "familyHead" ? value : "",
+      ...filters,
     });
   };
 
@@ -80,16 +92,11 @@ const ClientList = () => {
       // setSelectAll(false);
       if (page !== 1)
         setPage(1)
-      setSearchValue(filters[key])
-      setSearchKey(key)
-      setFamilyHeadUserid("")
-      setTrigger(prev=>prev+1)
-
+      setTrigger(prev => prev + 1)
     }
   };
 
   const resetUsers = () => {
-    resetFilters()
     initialLoad();
     setAction("");
     setSelectedRows([]);
@@ -98,22 +105,10 @@ const ClientList = () => {
     setRm("")
     setMergingUser("")
     setFamilyHeadUserid("")
-    headerRef.current.clearDropdown()
+    setRmId("")
+    headerRef.current.clearFamilyHeadDropdown()
+    headerRef.current.clearRmDropdown()
   };
-
-  const resetFilters =()=>{
-      setFilters({
-      folioname: "",
-      pan: "",
-      address: "",
-      gpan: "",
-      userid: "",
-      rm: "",
-      familyHead: "",
-    });
-    setSearchKey("")
-    setSearchValue("");
-  } 
 
   const handleRowSelect = (user, isChecked) => {
     const { active } = user
@@ -163,15 +158,29 @@ const ClientList = () => {
   const isAdminHandler = (e) => {
     setIsAdmin(e.target.checked)
     if (page === 1)
-      return setTrigger(p=>p+1);
+      return setTrigger(p => p + 1);
     setPage(1)
   }
 
-  const familyHeadSearchHandler = (userid)=> {
+  const familyHeadSearchHandler = (userid) => {
     setFamilyHeadUserid(userid)
     setPage(1)
-    setTrigger(p=>p+1)
+    setTrigger(p => p + 1)
   }
+
+  const rmSearchHandler = (rmId) => {
+    setRmId(rmId);
+    if (page === 1)
+      return setTrigger(p => p + 1);
+    setPage(1)
+  }
+
+  const clearRm = () =>{
+    setRm("")
+    setAction("")
+  }
+
+
 
   return (
     <>
@@ -237,7 +246,24 @@ const ClientList = () => {
                             )}
 
 
+
                             {action === actions.setRelationshipManager && (<>
+
+                              <label htmlFor="applicant">
+                                <div className="d-flex wmsw_fit_content mb-2">
+                                  <span className="text-white px-1 rounded_setwms_tbn_client_list">
+                                    {/* {amcValue.label} */}
+                                    {action}
+                                  </span>
+                                  <span
+                                    className="text-white px-1 xx_btn_wmsradio"
+                                    style={{cursor:"pointer"}}
+                                    onClick={clearRm}
+                                  >
+                                    X
+                                  </span>
+                                </div>
+                              </label>
 
                               <Select placeholder="RMs" className="client-list-select" options={rmList} value={rm} onChange={(e) => {
                                 setAction(actions.setRelationshipManager);
@@ -298,10 +324,11 @@ const ClientList = () => {
                               resetUsers={resetUsers}
                               selectAll={selectAll}
                               selected={selected}
-                              setFamilyHeadUserid={setFamilyHeadUserid} 
-                              resetFilters={resetFilters}
+                              setFamilyHeadUserid={setFamilyHeadUserid}
                               familyHeadSearchHandler={familyHeadSearchHandler}
-                              />
+                              rmList={rmList}
+                              rmSearchHandler={rmSearchHandler}
+                            />
                             <tbody>
 
                               {(action === actions.mergeDuplicate || action === actions.setFamilyHead)
@@ -354,6 +381,11 @@ const ClientList = () => {
 
                                         {selected.includes("gpan") ? (
                                           <td>{el.gpan}</td>
+                                        ) : null}
+
+
+                                        {selected.includes("createdate") ? (
+                                          <td>{new Date(el.createdate).toLocaleDateString()}</td>
                                         ) : null}
 
                                       </tr>
@@ -418,6 +450,11 @@ const ClientList = () => {
                                     {selected.includes("gpan") ? (
                                       <td>{el.gpan}</td>
                                     ) : null}
+
+                                    {selected.includes("createdate") ? (
+                                      <td>{new Date(el.createdate).toLocaleDateString()}</td>
+                                    ) : null}
+
                                   </tr>
                                 );
                               })}
@@ -485,6 +522,9 @@ const ClientList = () => {
                                       <td>{el.gpan}</td>
                                     ) : null}
 
+                                    {selected.includes("createdate") ? (
+                                      <td>{new Date(el.createdate).toLocaleDateString()}</td>
+                                    ) : null}
 
                                   </tr>
                                 );

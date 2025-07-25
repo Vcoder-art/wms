@@ -13,6 +13,7 @@ export class Upload {
 
   validate() {}
 
+
   read(date = { pattern: "" }) {
     const fileNameArray = this.#file.name.split(".");
 
