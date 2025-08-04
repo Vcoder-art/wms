@@ -86,7 +86,8 @@ function setApis() {
     clientFolios: "/users/client-list-folios",
     clientListRmMapping:"/users/client-list-rm-mapping",
     setFamilyHead:"/users/client-list-set-family-head",
-    searchFamilyHead:"/users/search-family-head"
+    searchFamilyHead:"/users/search-family-head",
+    getClientDetailsByName:"/users/get-client-details-by-name"
   });
 }
 setApis();

@@ -4,7 +4,7 @@ import { Http, http } from "../../http";
 export class TransactionDetailsReport {
   static getTransactionDetails(clientObject, setAllStatesValue) {
     const request = http.post(Http.apis.portfolioTransactionDetail);
-
+    console.log("transobject",clientObject)
     if (
       clientObject.path === "data-management" ||
       clientObject.path === "folio-lookup"
@@ -15,7 +15,7 @@ export class TransactionDetailsReport {
         product: clientObject.PRODCODE,
         schemecode: clientObject.SCHEMECODE,
       });
-    } else if (clientObject.path === "reconcilation") {
+    } else if (clientObject.path === "reconcilation" || clientObject.path === "folio-list") {
       request.setBody({
         rta: clientObject.rta,
         folio: clientObject.folio,

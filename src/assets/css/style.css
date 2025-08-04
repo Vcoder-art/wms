@@ -1351,20 +1351,43 @@ table.table td {
 }
 
 .rounded_setwms_tbn_client_list {
-  background-color: #2d3748 ;
+  background-color: #2d3748;
   border-radius: 25px 0px 0px 25px;
   padding: 5px 20px;
   width: 250px;
   text-align: center;
-  color: #f1f5f9 ;
+  color: #f1f5f9;
 }
 
 .sort_active {
   color: #00008B;
   font-size: 25px;
+  z-index: 1;
 }
 
 .sort_inactive {
-  color:grey;
+  color: grey;
   font-size: 20px;
+  z-index: 2;
+}
+
+
+.sort_active,
+.sort_inactive {
+  line-height: 0.8;
+  font-size: 18px;
+  /* adjust as needed */
+}
+
+.ssss {
+  position: relative;
+  left: -18px;
+}
+.vishal_wms {
+  position: relative;
+  left: 0px;
+}
+
+.disable_date_fields{
+  background-color: #F7F7F7 !important;
 }

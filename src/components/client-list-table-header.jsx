@@ -5,7 +5,7 @@ import SortingIcon from "../components/client-list-sorting"
 
 const { getFamilyHeads } = ClientListCtrl;
 
-const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, selected, filters, handleSearchChange, enterHandler, resetUsers, familyHeadSearchHandler, rmList, rmSearchHandler,handleSortChange,sortConfig }, ref) => {
+const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, selected, filters, handleSearchChange, enterHandler, resetUsers, familyHeadSearchHandler, rmList, rmSearchHandler, handleSortChange, sortConfig, clearSearched }, ref) => {
 
     //dropdown related state
     const [familyHeads, setFamilyHeads] = useState([]);
@@ -54,11 +54,11 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
         rmSearchHandler(e.value)
     }
 
- 
+
 
     return <thead className="set-cl-sticky">
         <tr className="tr_head_sticky">
-            <th>
+            <th style={{ width: "50px" }}>
                 <input
                     disabled={action != ""}
                     type="checkbox"
@@ -67,10 +67,10 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
                     onChange={handleSelectAll}
                 />
             </th>
-            <th>S.No</th>
+            <th style={{ width: "75px" }}>S.No</th>
 
             {selected.includes("folioname") ? (
-                <th className="position-relative">
+                <th className="position-relative" style={{ width: "200px" }}>
 
                     Folioname
                     <SortingIcon
@@ -102,7 +102,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
 
                     <div
                         className="icon_absoluteset"
-                        onClick={resetUsers}
+                        onClick={() => clearSearched("folioname")}
                     >
                         <b>X</b>
                     </div>
@@ -113,7 +113,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("pan") ? (
-                <th className="position-relative">
+                <th className="position-relative" style={{ width: "175px" }}>
                     PAN
 
                     <SortingIcon
@@ -135,7 +135,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
                     />
                     <div
                         className="icon_absoluteset"
-                        onClick={resetUsers}
+                        onClick={() => clearSearched("pan")}
                     >
                         <b>X</b>
                     </div>
@@ -161,7 +161,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
                     />
                     <div
                         className="icon_absoluteset"
-                        onClick={resetUsers}
+                        onClick={() => clearSearched("rm")}
                     >
                         <b>X</b>
                     </div>
@@ -169,7 +169,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("familyHead") ? (
-                <th className="position-relative" style={{ width: "200px" }}>
+                <th className="position-relative" style={{ width: "250px" }}>
                     Family Head
                     <SortingIcon
                         column="familyHead"
@@ -188,7 +188,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
                     />
                     <div
                         className="icon_absoluteset"
-                        onClick={resetUsers}
+                        onClick={() => clearSearched("familyHead")}
                     >
                         <b>X</b>
                     </div>
@@ -196,7 +196,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("userid") ? (
-                <th className="position-relative">
+                <th className="position-relative" style={{ width: "175px" }}>
                     USERID
 
                     <SortingIcon
@@ -221,7 +221,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
                     />
                     <div
                         className="icon_absoluteset"
-                        onClick={resetUsers}
+                        onClick={() => clearSearched("userid")}
                     >
                         <b>X</b>
                     </div>
@@ -229,7 +229,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("add1") ? (
-                <th className="position-relative">
+                <th className="position-relative" style={{ width: "175px" }}>
                     ADD1
 
                     <SortingIcon
@@ -256,7 +256,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
                     />
                     <div
                         className="icon_absoluteset"
-                        onClick={resetUsers}
+                        onClick={() => clearSearched("address")}
                     >
                         <b>X</b>
                     </div>
@@ -264,7 +264,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("gpan") ? (
-                <th className="position-relative">
+                <th className="position-relative" style={{ width: "175px" }}>
                     GPAN
 
                     <SortingIcon
@@ -287,7 +287,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
                     />
                     <div
                         className="icon_absoluteset"
-                        onClick={resetUsers}
+                        onClick={() => clearSearched("gpan")}
                     >
                         <b>X</b>
                     </div>
@@ -296,13 +296,18 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
 
 
             {selected.includes("createdate") ? (
-                <th className="position-relative">
+                <th className="position-relative" style={{ width: "175px" }}>
                     Date
                     <SortingIcon
                         column="createdate"
                         currentSortColumn={sortConfig.column}
                         currentSortOrder={sortConfig.order}
                         onSortChange={handleSortChange}
+                    />
+                    <input
+                        type="hide"
+                        className="disable form-control form-control-sm border-0 disable_date_fields"
+                        disabled
                     />
 
                 </th>

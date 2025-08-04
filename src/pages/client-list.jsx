@@ -48,7 +48,7 @@ const ClientList = () => {
   }, [])
 
   useEffect(() => {
-    ClientListCtrl.getClientList(page, setUsers, setTotal, filters, isAdmin, familyHeadUserid, rmId,sortConfig);
+    ClientListCtrl.getClientList(page, setUsers, setTotal, filters, isAdmin, familyHeadUserid, rmId, sortConfig);
   }, [page, trigger]);
 
 
@@ -72,8 +72,6 @@ const ClientList = () => {
       rm: "",
       familyHead: "",
     })
-    setFamilyHeadUserid("");
-    setRmId("")
     if (page !== 1) {
       setPage(1)
     } else {
@@ -100,7 +98,6 @@ const ClientList = () => {
   };
 
   const resetUsers = () => {
-    initialLoad();
     setAction("");
     setSelectedRows([]);
     setSelectAll(false);
@@ -111,6 +108,7 @@ const ClientList = () => {
     setRmId("")
     headerRef.current.clearFamilyHeadDropdown()
     headerRef.current.clearRmDropdown()
+    initialLoad();
   };
 
   const handleRowSelect = (user, isChecked) => {
@@ -182,8 +180,24 @@ const ClientList = () => {
     setRm("")
     setAction("")
   }
+
   let handleSortChange = ({ column, order }) => {
     setSortConfig({ column, order });
+    if (page === 1)
+      return setTrigger(p => p + 1);
+    setPage(1)
+  }
+
+  let clearSearched = (fieldName) => {
+    filters[fieldName] = "";
+    if (fieldName == "rm") {
+      headerRef.current.clearRmDropdown()
+      setRmId("")
+    } else if (fieldName == "familyHead") {
+      headerRef.current.clearFamilyHeadDropdown()
+      setFamilyHeadUserid("")
+    }
+
     if (page === 1)
       return setTrigger(p => p + 1);
     setPage(1)
@@ -340,6 +354,7 @@ const ClientList = () => {
                               rmSearchHandler={rmSearchHandler}
                               handleSortChange={handleSortChange}
                               sortConfig={sortConfig}
+                              clearSearched={clearSearched}
                             />
                             <tbody>
 

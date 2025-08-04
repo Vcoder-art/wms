@@ -5,20 +5,36 @@ import { FoliolistCtrl } from "../folio_list";
 import { MdSavings } from "react-icons/md";
 import { Button } from "react-bootstrap";
 import { ExcelDownloader } from "../uploader/excel-downloader";
+import {DataManagement} from "../data-management"
+import DetailsPopup from "../components/details";
 
 
 function FolioList() {
 
     const [userData, setUserData] = useState(data);
     const userid = sessionStorage.getItem("folioUserId")
+    const [popup, setPopup] = useState(false);
+    const [fullFolioDetails, setFullFolioDetails] = useState("");
 
 
     useEffect(() => {
-        FoliolistCtrl.getFolioList({userid:parseInt(userid) }, (newData) => setUserData({ ...userData, rows: newData }))
+        FoliolistCtrl.getFolioList({ userid: parseInt(userid) }, (newData) => setUserData({ ...userData, rows: newData }),getFullFolioDetails)
     }, [])
+
+    const getFullFolioDetails = (el) => {
+        el.FOLIO = el.folio.props.children;
+        el.RTA = el.rta;
+        el.PRODCODE = el.product;
+        DataManagement.getFullFolioDetails(el, setFullFolioDetails, setPopup);
+    };
 
 
     return <main id="main">
+        <DetailsPopup
+            setShow={setPopup}
+            show={popup}
+            data={fullFolioDetails}
+        />
         <div className="content-wrapper">
             <div className="page-nav">
                 <div className="container-fluid">
@@ -40,11 +56,11 @@ function FolioList() {
             </div>
             <div className="row justify-content-center mt-5">
                 <div className="col-12">
-                    <Button variant="primary" className="set-padding-font" disabled={userData.rows.length < 1} onClick={()=>ExcelDownloader.ExportToExcel(userData.rows,"foliolist")}>export excel</Button>
+                    <Button variant="primary" className="set-padding-font" disabled={userData.rows.length < 1} onClick={() => ExcelDownloader.ExportToExcel(userData.rows, "foliolist")}>export excel</Button>
                 </div>
                 <div className="col-12 ">
                     <div className="row justify-content-center">
- 
+
                         <MDBDataTable
                             data={userData}
                             tableFoot={false}

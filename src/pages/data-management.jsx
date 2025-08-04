@@ -7,6 +7,7 @@ import { PortfolioController } from "../portfolio";
 import Select from "react-select";
 import { columns, DataManagement } from "../data-management";
 import DetailsPopup from "../components/details";
+import {ExcelDownloader} from "../uploader/excel-downloader"
 
 const data = {
   columns,
@@ -49,7 +50,7 @@ const Data_Management = () => {
   const getShortFolioDetail = () => {
     DataManagement.getShortFolioDetail(
       folio,
-      (data)=>setShortFolioDetails({...shortFolioDetails,rows:data}),
+      (data) => setShortFolioDetails({ ...shortFolioDetails, rows: data }),
       getFullFolioDetails
     );
   };
@@ -109,6 +110,7 @@ const Data_Management = () => {
                         <br />
 
                         <div className="col-12">
+                          <button className="btn btn-primary" disabled={clientDetails.rows.length < 1} onClick={()=>ExcelDownloader.ExportToExcel(clientDetails.rows,"ClientDetails")}>Export Excel</button>
                           <section className="upload-recm ">
                             <div className="container-fluid">
                               <div className="row">
@@ -148,7 +150,9 @@ const Data_Management = () => {
                         <br />
 
                         <div className="row">
+
                           <div className="col-12">
+                            <button className="btn btn-primary" disabled={shortFolioDetails.rows.length < 1} onClick={()=>ExcelDownloader.ExportToExcel(shortFolioDetails.rows,"ShortFolios")}>Export Excel</button>
                             <section className="upload-recm ">
                               <div className="container-fluid">
                                 <div className="row">

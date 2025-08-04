@@ -15,7 +15,14 @@ export const data = {
       width: 150,
     },
 
-       {
+    {
+      label: "Details",
+      field: "show",
+      sort: "asc",
+      width: 150,
+    },
+
+    {
       label: "Scheme Name",
       field: "scheme",
       sort: "asc",

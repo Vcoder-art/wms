@@ -13,7 +13,7 @@ export class ClientListCtrl {
     { label: "USER_ID", value: "userid" },
     { label: "RM", value: "rm" },
     { label: "FamilyHead", value: "familyHead" },
-    { label: "Create Date", value:"createdate" }
+    { label: "Create Date", value: "createdate" }
 
   ];
 
@@ -28,13 +28,13 @@ export class ClientListCtrl {
 
 
 
-  static getClientList(page, setUsers, setTotal, filters, isAdmin,familyHeadUserid,rmId,sortConfig) {
+  static getClientList(page, setUsers, setTotal, filters, isAdmin, familyHeadUserid, rmId, sortConfig) {
 
     filters["familyHead"] = familyHeadUserid;
     filters["rm"] = rmId
 
     const request = http.post(Http.apis.clientList);
-    request.setBody({ page, limit: 100, filters, isAdmin,orderBy:sortConfig.column,order:sortConfig.order});
+    request.setBody({ page, limit: 100, filters, isAdmin, orderBy: sortConfig.column, order: sortConfig.order });
     Http.loader(true);
     request.call({
       next: (response) => {
@@ -51,20 +51,20 @@ export class ClientListCtrl {
     });
   }
 
-  static getFamilyHeads(applicant,setFamilyHeads) {
-   const request = http.post(Http.apis.searchFamilyHead)
-   request.setBody({search:applicant})
-   Http.loader(true);
-   request.call({
-    next:(res)=>{
-      Http.loader(false)
-      setFamilyHeads(res.data.familyData.map((el)=>({label:el.familyhead,value:el.userid})))
-    },
-    error:(err)=>{
-      Http.loader(false)
-      console.log(err.response.data)
-    }
-   })
+  static getFamilyHeads(applicant, setFamilyHeads) {
+    const request = http.post(Http.apis.searchFamilyHead)
+    request.setBody({ search: applicant })
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        Http.loader(false)
+        setFamilyHeads(res.data.familyData.map((el) => ({ label: el.familyhead, value: el.userid })))
+      },
+      error: (err) => {
+        Http.loader(false)
+        console.log(err.response.data)
+      }
+    })
   }
 
   static exportClientList() {
@@ -158,11 +158,13 @@ export class ClientListCtrl {
           familyHead: {
             pan: mergingUser.pan,
             userId: mergingUser.userid,
-            name: mergingUser.mappedname
+            name: mergingUser.mappedname,
+            rm: mergingUser.rm ? mergingUser.rm : "",
+            rmid: mergingUser.rmid ? mergingUser.rmid : ""
           },
-          userids:selectedRows.filter(el=>el.userid !== mergingUser.userid).map(el=>el.userid)
+          userids: selectedRows.filter(el => el.userid !== mergingUser.userid).map(el => el.userid)
         };
-        ClientListCtrl.setFamilyHead(body,resetUsers)
+        ClientListCtrl.setFamilyHead(body, resetUsers)
       }
 
     }
@@ -250,7 +252,7 @@ export class ClientListCtrl {
     })
   }
 
-  static setFamilyHead(body,resetUsers) {
+  static setFamilyHead(body, resetUsers) {
     const request = http.post(Http.apis.setFamilyHead)
     request.setBody(body)
     Http.loader(true)
@@ -273,6 +275,23 @@ export class ClientListCtrl {
     return data.map((el) => {
       return { label: el.NAME, value: el.RMID };
     });
+  }
+
+  static getClientDetailsByName(id,setUserDetails) {
+    const request = http.post(Http.apis.getClientDetailsByName)
+    request.setBody({userId:id});
+  
+    // Http.loader(true)
+    request.call({
+      next:(res)=> {
+         setUserDetails(res.data.clientDetails)
+        //  Http.loader(false)     
+      },
+      error:(error)=> {
+         setUserDetails({})
+        //  Http.loader(false)
+      }
+    })
   }
 
 
