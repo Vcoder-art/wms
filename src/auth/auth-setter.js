@@ -11,7 +11,7 @@ export class AuthSetter {
     Http.loader(true);
     request.call({
       next: (res) => {
-        const user = res.data.userData;
+        const user = res.data.data.userData;
         Auth.user = new Auth(user.token, user.name, user.userrole, user.rmid);
         localStorage.setItem("wms_user", JSON.stringify(user));
         Http.loader(false);

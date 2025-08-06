@@ -7,7 +7,7 @@ export class RMappingCtrl {
     Http.loader(true);
     request.call({
       next: (res) => {
-        callBack(RMappingCtrl.transformToLabelAndValue(res.data.list));
+        callBack(RMappingCtrl.transformToLabelAndValue(res.data.data.list));
         Http.loader(false);
       },
       error: (error) => {
@@ -98,7 +98,7 @@ export class RMappingCtrl {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setRmClients(res.data.list);
+        setRmClients(res.data.data.list);
         Http.loader(false);
       },
       error: (error) => {
@@ -131,7 +131,7 @@ export class RMappingCtrl {
     request.call({
       next: (res) => {
         Http.loader(false);
-        setUnmappedRMList(res.data.unmappedClients);
+        setUnmappedRMList(res.data.data.unmappedClients);
       },
       error: () => {
         Http.loader(false);

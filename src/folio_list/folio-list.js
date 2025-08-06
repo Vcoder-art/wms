@@ -10,7 +10,7 @@ export class FoliolistCtrl {
         request.call({
             next: (res) => {
                 Http.loader(false)
-                res.data.folioDetail.map((el, i) => {
+                res.data.data.folioDetail.map((el, i) => {
                     el.serialNumber = i + 1;
                     el.folio = <span className="text-primary ps-2" role="button" onClick={() => getFullFolioDetails(el)}>{el.folio}</span>
                     el.show = <span className="text-primary ps-2" role="button" onClick={() => {
@@ -21,7 +21,7 @@ export class FoliolistCtrl {
                         window.open("/transaction-detail-report", "_blank");
                     }}>show</span>
                 })
-                setNewData(res.data.folioDetail)
+                setNewData(res.data.data.folioDetail)
             },
             error: (error) => {
                 setNewData([])

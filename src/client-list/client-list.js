@@ -38,9 +38,8 @@ export class ClientListCtrl {
     Http.loader(true);
     request.call({
       next: (response) => {
-        console.log(response)
-        setUsers(response.data.clientList);
-        setTotal(response.data.total);
+        setUsers(response.data.data.clientList);
+        setTotal(response.data.data.total);
         Http.loader(false);
       },
       error: (err) => {
@@ -58,7 +57,7 @@ export class ClientListCtrl {
     request.call({
       next: (res) => {
         Http.loader(false)
-        setFamilyHeads(res.data.familyData.map((el) => ({ label: el.familyhead, value: el.userid })))
+        setFamilyHeads(res.data.data.familyData.map((el) => ({ label: el.familyhead, value: el.userid })))
       },
       error: (err) => {
         Http.loader(false)
@@ -67,12 +66,13 @@ export class ClientListCtrl {
     })
   }
 
-  static exportClientList() {
-    const request = http.get(Http.apis.exportList);
+  static exportClientList(isAdmin) {
+    const request = http.post(Http.apis.exportList);
+    request.setBody({isAdmin})
     Http.loader(true);
     request.call({
       next: (res) => {
-        ExcelDownloader.ExportToExcel(res.data.userList);
+        ExcelDownloader.ExportToExcel(res.data.data.userList);
         Http.loader(false);
       },
       error: (err) => {
@@ -284,7 +284,7 @@ export class ClientListCtrl {
     // Http.loader(true)
     request.call({
       next:(res)=> {
-         setUserDetails(res.data.clientDetails)
+         setUserDetails(res.data.data.clientDetails)
         //  Http.loader(false)     
       },
       error:(error)=> {

@@ -150,7 +150,7 @@ const ClientList = () => {
 
   const exportExcel = () => {
     if (Object.values(filters).every(value => value === "")) {
-      ClientListCtrl.exportClientList()
+      ClientListCtrl.exportClientList(isAdmin)
     } else {
       ExcelDownloader.ExportToExcel(users, "search")
     }

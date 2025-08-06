@@ -45,7 +45,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
     let clientChangeHandler = (e) => {
         setSelectedFamilyHead(e)
         // resetFilters()
-        familyHeadSearchHandler(e.label)
+        familyHeadSearchHandler(e.value)
     }
 
     let rmChangeHandler = (e) => {

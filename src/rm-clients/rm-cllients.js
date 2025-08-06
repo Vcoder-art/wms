@@ -7,7 +7,7 @@ export class RMClientsCTRL {
     Http.loader(true);
     request.call({
       next: (res) => {
-        callBack(res.data.list);
+        callBack(res.data.data.list);
         Http.loader(false);
       },
       error: (err) => {

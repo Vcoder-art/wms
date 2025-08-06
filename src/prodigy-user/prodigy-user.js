@@ -8,7 +8,7 @@ export class ProdigyUser {
     Http.loader(true);
     request.call({
       next: (res) => {
-        callBack(ProdigyUser.transformInKeyValuePair(res.data.userList));
+        callBack(ProdigyUser.transformInKeyValuePair(res.data.data.userList));
         Http.loader(false);
       },
       error: (error) => {
@@ -24,7 +24,7 @@ export class ProdigyUser {
 
     request.call({
       next: (res) => {
-        setUsers(res.data.userList);
+        setUsers(res.data.data.userList);
         Http.loader(false);
       },
       error: () => {
@@ -41,7 +41,7 @@ export class ProdigyUser {
 
     request.call({
       next: (res) => {
-        setUsersDetails(res.data.userList)
+        setUsersDetails(res.data.data.userList)
         Http.loader(false);
       },
       error: (error) => {
