@@ -7,7 +7,7 @@ export class RM_Wise_Report {
     Http.loader(true);
     request.call({
       next: (res) => {
-        callBack(RM_Wise_Report.transformToLabelAndValue(res.data.list));
+        callBack(RM_Wise_Report.transformToLabelAndValue(res.data.data.list));
         Http.loader(false);
       },
       error: (error) => {

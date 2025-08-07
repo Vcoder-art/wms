@@ -74,7 +74,7 @@ export class RMCreator {
     request.call({
       next: (res) => {
         // console.log(res.data.list);
-        callBack(res.data.list);
+        callBack(res.data.data.list);
         Http.loader(false);
       },
       error: (error) => {
