@@ -2,9 +2,7 @@ import toast from "react-hot-toast";
 import { Http, http } from "../http";
 import { ExcelDownloader } from "../uploader/excel-downloader";
 
-
 export class ClientListCtrl {
-
   static showList = [
     { label: "Folioname", value: "folioname" },
     { label: "Pan", value: "pan" },
@@ -13,28 +11,39 @@ export class ClientListCtrl {
     { label: "USER_ID", value: "userid" },
     { label: "RM", value: "rm" },
     { label: "FamilyHead", value: "familyHead" },
-    { label: "Create Date", value: "createdate" }
-
+    { label: "Create Date", value: "createdate" },
   ];
-
 
   static actions = {
     mergeDuplicate: "merge-duplicate",
     disable: "disable",
     enable: "enable",
     setRelationshipManager: "set-relationship-manager",
-    setFamilyHead: "set-family-head"
-  }
+    setFamilyHead: "set-family-head",
+  };
 
-
-
-  static getClientList(page, setUsers, setTotal, filters, isAdmin, familyHeadUserid, rmId, sortConfig) {
-
+  static getClientList(
+    page,
+    setUsers,
+    setTotal,
+    filters,
+    isAdmin,
+    familyHeadUserid,
+    rmId,
+    sortConfig
+  ) {
     filters["familyHead"] = familyHeadUserid;
-    filters["rm"] = rmId
+    filters["rm"] = rmId;
 
     const request = http.post(Http.apis.clientList);
-    request.setBody({ page, limit: 100, filters, isAdmin, orderBy: sortConfig.column, order: sortConfig.order });
+    request.setBody({
+      page,
+      limit: 100,
+      filters,
+      isAdmin,
+      orderBy: sortConfig.column,
+      order: sortConfig.order,
+    });
     Http.loader(true);
     request.call({
       next: (response) => {
@@ -51,24 +60,29 @@ export class ClientListCtrl {
   }
 
   static getFamilyHeads(applicant, setFamilyHeads) {
-    const request = http.post(Http.apis.searchFamilyHead)
-    request.setBody({ search: applicant })
+    const request = http.post(Http.apis.searchFamilyHead);
+    request.setBody({ search: applicant });
     Http.loader(true);
     request.call({
       next: (res) => {
-        Http.loader(false)
-        setFamilyHeads(res.data.data.familyData.map((el) => ({ label: el.familyhead, value: el.userid })))
+        Http.loader(false);
+        setFamilyHeads(
+          res.data.data.familyData.map((el) => ({
+            label: el.familyhead,
+            value: el.userid,
+          }))
+        );
       },
       error: (err) => {
-        Http.loader(false)
-        console.log(err.response.data)
-      }
-    })
+        Http.loader(false);
+        console.log(err.response.data);
+      },
+    });
   }
 
   static exportClientList(isAdmin) {
     const request = http.post(Http.apis.exportList);
-    request.setBody({isAdmin})
+    request.setBody({ isAdmin });
     Http.loader(true);
     request.call({
       next: (res) => {
@@ -100,23 +114,30 @@ export class ClientListCtrl {
   }
 
   static enableOrDisableUser(body, resetUsers) {
-    const request = http.post(Http.apis.enableORDisableUser)
+    const request = http.post(Http.apis.enableORDisableUser);
     request.setBody(body);
-    Http.loader(true)
+    Http.loader(true);
     request.call({
       next: (res) => {
-        toast.success(res.data.msg)
-        resetUsers()
-        Http.loader(false)
+        toast.success(res.data.msg);
+        resetUsers();
+        Http.loader(false);
       },
       error: (err) => {
         toast.error("Failed to enable or disable");
-        Http.loader(false)
-      }
-    })
+        Http.loader(false);
+      },
+    });
   }
 
-  static performActions(result, action, mergingUser, selectedRows, resetUsers, rm) {
+  static performActions(
+    result,
+    action,
+    mergingUser,
+    selectedRows,
+    resetUsers,
+    rm
+  ) {
     if (result) {
       //perform action fro merge duplicate
 
@@ -124,7 +145,9 @@ export class ClientListCtrl {
         ClientListCtrl.merginClient(
           {
             seletedId: mergingUser.userid,
-            mergingIds: selectedRows.filter((el) => el.userid != mergingUser.userid).map(user => user.userid),
+            mergingIds: selectedRows
+              .filter((el) => el.userid != mergingUser.userid)
+              .map((user) => user.userid),
           },
           resetUsers
         );
@@ -133,24 +156,34 @@ export class ClientListCtrl {
       //perform enable or disable
 
       if (action === "enable") {
-        ClientListCtrl.enableOrDisableUser({
-          active: true, userid: selectedRows.map(el => el.userid)
-        }, resetUsers)
-
+        ClientListCtrl.enableOrDisableUser(
+          {
+            active: true,
+            userid: selectedRows.map((el) => el.userid),
+          },
+          resetUsers
+        );
       }
 
       if (action === "disable") {
-        ClientListCtrl.enableOrDisableUser({
-          active: false, userid: selectedRows.map(el => el.userid)
-        }, resetUsers)
+        ClientListCtrl.enableOrDisableUser(
+          {
+            active: false,
+            userid: selectedRows.map((el) => el.userid),
+          },
+          resetUsers
+        );
       }
 
       if (action === "set-relationship-manager") {
-        ClientListCtrl.mergeRm({
-          clientIds: selectedRows.map(el => el.userid),
-          rmId: rm.value,
-          rm: rm.label
-        }, resetUsers);
+        ClientListCtrl.mergeRm(
+          {
+            clientIds: selectedRows.map((el) => el.userid),
+            rmId: rm.value,
+            rm: rm.label,
+          },
+          resetUsers
+        );
       }
 
       if (action === ClientListCtrl.actions.setFamilyHead) {
@@ -160,13 +193,14 @@ export class ClientListCtrl {
             userId: mergingUser.userid,
             name: mergingUser.mappedname,
             rm: mergingUser.rm ? mergingUser.rm : "",
-            rmid: mergingUser.rmid ? mergingUser.rmid : ""
+            rmid: mergingUser.rmid ? mergingUser.rmid : "",
           },
-          userids: selectedRows.filter(el => el.userid !== mergingUser.userid).map(el => el.userid)
+          userids: selectedRows
+            .filter((el) => el.userid !== mergingUser.userid)
+            .map((el) => el.userid),
         };
-        ClientListCtrl.setFamilyHead(body, resetUsers)
+        ClientListCtrl.setFamilyHead(body, resetUsers);
       }
-
     }
   }
 
@@ -178,7 +212,7 @@ export class ClientListCtrl {
     for (let i = 1; i < users.length; i++) {
       if (isFullActive !== users[i].active) {
         toast.error("Only select one type of data.");
-        return
+        return;
       }
     }
 
@@ -195,7 +229,7 @@ export class ClientListCtrl {
     Http.loader(true);
     request.call({
       next: (res) => {
-        callBack(ClientListCtrl.transformToLabelAndValue(res.data.list));
+        callBack(ClientListCtrl.transformToLabelAndValue(res.data.data.list));
         Http.loader(false);
       },
       error: (error) => {
@@ -205,57 +239,54 @@ export class ClientListCtrl {
     });
   }
 
-
   static Validations(mergingUser, action, rm, selectedRows) {
-
     if (ClientListCtrl.actions.mergeDuplicate === action) {
       if (!mergingUser) {
-        return { status: false, message: "Please select merging user." }
+        return { status: false, message: "Please select merging user." };
       }
     }
 
     if (ClientListCtrl.actions.setFamilyHead === action) {
       if (!mergingUser) {
-        return { status: false, message: "Please select the family head." }
+        return { status: false, message: "Please select the family head." };
       }
     }
 
     if (ClientListCtrl.actions.setRelationshipManager === action) {
       if (!rm) {
-        return { status: false, message: "Please select rm." }
+        return { status: false, message: "Please select rm." };
       }
 
       if (selectedRows.length < 1) {
-        return { status: false, message: "Please select at least one user." }
+        return { status: false, message: "Please select at least one user." };
       }
     }
 
-    return { status: true }
-
+    return { status: true };
   }
 
   static mergeRm(body, resetUsers) {
-    const request = http.post(Http.apis.clientListRmMapping)
-    request.setBody(body)
-    Http.loader(true)
+    const request = http.post(Http.apis.clientListRmMapping);
+    request.setBody(body);
+    Http.loader(true);
 
     request.call({
       next: (res) => {
-        toast.success(res.data.msg)
-        Http.loader(false)
-        resetUsers()
+        toast.success(res.data.msg);
+        Http.loader(false);
+        resetUsers();
       },
       error: (err) => {
-        toast.error(err.response.data.msg)
-        Http.loader(false)
-      }
-    })
+        toast.error(err.response.data.msg);
+        Http.loader(false);
+      },
+    });
   }
 
   static setFamilyHead(body, resetUsers) {
-    const request = http.post(Http.apis.setFamilyHead)
-    request.setBody(body)
-    Http.loader(true)
+    const request = http.post(Http.apis.setFamilyHead);
+    request.setBody(body);
+    Http.loader(true);
 
     request.call({
       next: (res) => {
@@ -266,9 +297,8 @@ export class ClientListCtrl {
       error: (error) => {
         toast.error(error.response.data.msg);
         Http.loader(false);
-      }
-    })
-
+      },
+    });
   }
 
   static transformToLabelAndValue(data) {
@@ -277,22 +307,20 @@ export class ClientListCtrl {
     });
   }
 
-  static getClientDetailsByName(id,setUserDetails) {
-    const request = http.post(Http.apis.getClientDetailsByName)
-    request.setBody({userId:id});
-  
+  static getClientDetailsByName(id, setUserDetails) {
+    const request = http.post(Http.apis.getClientDetailsByName);
+    request.setBody({ userId: id });
+
     // Http.loader(true)
     request.call({
-      next:(res)=> {
-         setUserDetails(res.data.data.clientDetails)
-        //  Http.loader(false)     
-      },
-      error:(error)=> {
-         setUserDetails({})
+      next: (res) => {
+        setUserDetails(res.data.data.clientDetails);
         //  Http.loader(false)
-      }
-    })
+      },
+      error: (error) => {
+        setUserDetails({});
+        //  Http.loader(false)
+      },
+    });
   }
-
-
 }
