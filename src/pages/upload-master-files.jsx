@@ -127,7 +127,7 @@ const Upload_Master_Files = () => {
                 </Tabs>
               </div>
 
-              <div className="col-2 col-md-4" style={{ marginLeft: "10%" }}>
+              <div className="col-2 col-md-6" style={{ marginLeft: "10%" }}>
                 <FileList files={savedFiles} />
               </div>
             </div>

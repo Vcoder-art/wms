@@ -12,6 +12,11 @@ export class ClientListCtrl {
     { label: "RM", value: "rm" },
     { label: "FamilyHead", value: "familyHead" },
     { label: "Create Date", value: "createdate" },
+    { label: "Mobile", value: "mobile" },
+    { label: "Email", value: "email" },
+    { label: "City", value: "city" },
+    { label: "picode", value: "pincode" },
+    { label: "AUM", value:"aum"}
   ];
 
   static actions = {
@@ -68,7 +73,7 @@ export class ClientListCtrl {
         Http.loader(false);
         setFamilyHeads(
           res.data.data.familyData.map((el) => ({
-            label: el.familyhead,
+            label: el.familyhead+ "/" + el.pan,
             value: el.userid,
           }))
         );

@@ -18,15 +18,15 @@ export const getAUMSavedFiles = () => {
 };
 
 // For master files names
-export const saveMasterFileNames = (name, type) => {
+export const saveMasterFileNames = (name, type, success) => {
   let fileNames = JSON.parse(localStorage.getItem("masterFiles"));
   if (!fileNames) {
     fileNames = [];
-    fileNames.push({ name, date: new Date(), type });
+    fileNames.push({ name, date: new Date(), type, success });
     localStorage.setItem("masterFiles", JSON.stringify(fileNames));
     return;
   }
-  fileNames.push({ name, date: new Date(), type });
+  fileNames.push({ name, date: new Date(), type, success });
   localStorage.setItem("masterFiles", JSON.stringify(fileNames));
 };
 
@@ -37,15 +37,15 @@ export const getMasterSavedFiles = () => {
 };
 
 // For Trans master files names
-export const saveTransMasterFileNames = (name, type) => {
+export const saveTransMasterFileNames = (name, type, success) => {
   let fileNames = JSON.parse(localStorage.getItem("transMasterFiles"));
   if (!fileNames) {
     fileNames = [];
-    fileNames.push({ name, date: new Date(), type });
+    fileNames.push({ name, date: new Date(), type, success });
     localStorage.setItem("transMasterFiles", JSON.stringify(fileNames));
     return;
   }
-  fileNames.push({ name, date: new Date(), type });
+  fileNames.push({ name, date: new Date(), type, success });
   localStorage.setItem("transMasterFiles", JSON.stringify(fileNames));
 };
 
@@ -77,15 +77,15 @@ export const dateWithTime = (timestamp) => {
 
 //for nav upload
 
-export const saveUploadNavFileNames = (name, type) => {
+export const saveUploadNavFileNames = (name, type,success) => {
   let fileNames = JSON.parse(localStorage.getItem("uploaded_nav_files"));
   if (!fileNames) {
     fileNames = [];
-    fileNames.push({ name, date: new Date(), type });
+    fileNames.push({ name, date: new Date(), type, success });
     localStorage.setItem("uploaded_nav_files", JSON.stringify(fileNames));
     return;
   }
-  fileNames.push({ name, date: new Date(), type });
+  fileNames.push({ name, date: new Date(), type, success });
   localStorage.setItem("uploaded_nav_files", JSON.stringify(fileNames));
 };
 

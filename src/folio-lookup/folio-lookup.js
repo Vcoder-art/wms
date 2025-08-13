@@ -31,7 +31,7 @@ class FolioLookupCtrl {
       next: (res) => {
         Http.loader(false);
         setAmcs(
-          FolioLookupCtrl.transformList(res.data.data, {
+          FolioLookupCtrl.transformList(res.data.data.amcList, {
             label: "s_name",
             value: "amc_code",
           })

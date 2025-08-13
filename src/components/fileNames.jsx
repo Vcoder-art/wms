@@ -1,4 +1,6 @@
 import React from "react";
+import { GiCrossMark } from "react-icons/gi";
+import { FcCheckmark } from "react-icons/fc";
 import { dateWithTime } from "../utils/utils";
 
 const FileList = ({ files, type }) => {
@@ -18,8 +20,9 @@ const FileList = ({ files, type }) => {
       <ul style={{ listStyleType: "none" }}>
         {files.map((file, index) => (
           <li key={index}>
-            {index + 1} - {file.name}
-            <span style={{ color: "red" }}> {dateWithTime(file.date)}</span>
+            <span className={file.success ? "text-success" : "text-danger"}>{index + 1} - {file.name}</span>
+            <span style={{ color: "blue" }}> {dateWithTime(file.date)}</span>
+            {file.success ? <FcCheckmark className="mx-2" /> : <GiCrossMark color="red" className="mx-2" />}
           </li>
         ))}
       </ul>

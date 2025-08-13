@@ -14,10 +14,12 @@ const Main = ({ loader }) => {
   const { pathname } = useLocation();
   const [reloader, setReloader] = useState("")
   Auth.currentPath = pathname;
+  const SidebarComponent = Auth.Sidebar;
 
   useEffect(() => {
     AuthSetter.refreshUser(setReloader);
   }, []);
+
 
   return (
     <>
@@ -27,7 +29,7 @@ const Main = ({ loader }) => {
       {pathname !== "/login" && (
         <>
           <Header />
-          {Auth.Sidebar}
+          {SidebarComponent && <SidebarComponent />}
         </>
       )}
 

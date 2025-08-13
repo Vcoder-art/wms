@@ -31,9 +31,10 @@ export class TransKarvy extends Validators {
     Http.loader(true);
     request.call({
       next: (res) => {
-        saveTransMasterFileNames(this.filename, "TRANS_KARVY");
-        filesSetter();
-        this.uploadTransKarvy();
+        this.uploadTransKarvy({
+          saveFile: (success)=>  saveTransMasterFileNames(this.filename, "TRANS_KARVY",success),
+          fetchFiles: filesSetter
+        });
       },
       error: (error) => {
         Http.loader(false);
@@ -43,11 +44,20 @@ export class TransKarvy extends Validators {
     });
   }
 
-  uploadTransKarvy() {
+  uploadTransKarvy({
+    saveFile,
+    fetchFiles
+  }) {
     const request = http.post(Http.apis.uploadTransKarvy);
     request.call({
-      next: (res) => this.folioTransKarvyList(),
+      next: (res) => {
+        saveFile(true)
+        fetchFiles()
+        this.folioTransKarvyList()
+      },
       error: () => {
+        saveFile(false)
+        fetchFiles()
         Http.loader(false);
         toast.error("Failed To Upload.");
       },

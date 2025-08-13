@@ -295,6 +295,146 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
 
+
+
+            {selected.includes("mobile") ? (
+                <th className="position-relative" style={{ width: "175px" }}>
+                    Mobile
+
+                    <SortingIcon
+                        column="mobile"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
+                    <input
+                        type="text"
+                        className="form-control form-control-sm"
+                        placeholder="Search Address"
+                        value={filters.mobile}
+                        onChange={(e) =>
+                            handleSearchChange(
+                                "mobile",
+                                e.target.value
+                            )
+                        }
+                        onKeyDown={(e) =>
+                            enterHandler(e)
+                        }
+                        disabled={action}
+                    />
+                    <div
+                        className="icon_absoluteset"
+                        onClick={() => clearSearched("mobile")}
+                    >
+                        <b>X</b>
+                    </div>
+                </th>
+            ) : null}
+
+            {selected.includes("email") ? (
+                <th className="position-relative" style={{ width: "175px" }}>
+                    Email
+
+                    <SortingIcon
+                        column="email"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
+                    <input
+                        type="text"
+                        className="form-control form-control-sm"
+                        placeholder="Search Address"
+                        value={filters.email}
+                        onChange={(e) =>
+                            handleSearchChange(
+                                "email",
+                                e.target.value
+                            )
+                        }
+                        onKeyDown={(e) =>
+                            enterHandler(e)
+                        }
+                        disabled={action}
+                    />
+                    <div
+                        className="icon_absoluteset"
+                        onClick={() => clearSearched("email")}
+                    >
+                        <b>X</b>
+                    </div>
+                </th>
+            ) : null}
+
+            {selected.includes("city") ? (
+                <th className="position-relative" style={{ width: "175px" }}>
+                    City
+                    <SortingIcon
+                        column="city"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
+                    <input
+                        type="text"
+                        className="form-control form-control-sm"
+                        placeholder="Search Address"
+                        value={filters.city}
+                        onChange={(e) =>
+                            handleSearchChange(
+                                "city",
+                                e.target.value
+                            )
+                        }
+                        onKeyDown={(e) =>
+                            enterHandler(e)
+                        }
+                        disabled={action}
+                    />
+                    <div
+                        className="icon_absoluteset"
+                        onClick={() => clearSearched("city")}
+                    >
+                        <b>X</b>
+                    </div>
+                </th>
+            ) : null}
+
+            {selected.includes("pincode") ? (
+                <th className="position-relative" style={{ width: "175px" }}>
+                    Pincode
+                    <SortingIcon
+                        column="pincode"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
+                    <input
+                        type="text"
+                        className="form-control form-control-sm"
+                        placeholder="Search Address"
+                        value={filters.pincode}
+                        onChange={(e) =>
+                            handleSearchChange(
+                                "pincode",
+                                e.target.value
+                            )
+                        }
+                        onKeyDown={(e) =>
+                            enterHandler(e)
+                        }
+                        disabled={action}
+                    />
+                    <div
+                        className="icon_absoluteset"
+                        onClick={() => clearSearched("pincode")}
+                    >
+                        <b>X</b>
+                    </div>
+                </th>
+            ) : null}
+
             {selected.includes("createdate") ? (
                 <th className="position-relative" style={{ width: "175px" }}>
                     Date
@@ -312,6 +452,43 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
 
                 </th>
             ) : null}
+
+            {selected.includes("aum") ? (
+                <th className="position-relative" style={{ width: "175px" }}>
+                    AUM
+                    <SortingIcon
+                        column="aum"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
+                    <input
+                        type="text"
+                        className="form-control form-control-sm"
+                        placeholder="Search Address"
+                        value={filters.aum}
+                        onChange={(e) =>
+                            handleSearchChange(
+                                "aum",
+                                e.target.value
+                            )
+                        }
+                        onKeyDown={(e) =>
+                            enterHandler(e)
+                        }
+                        disabled={action}
+                    />
+                    <div
+                        className="icon_absoluteset"
+                        onClick={() => clearSearched("aum")}
+                    >
+                        <b>X</b>
+                    </div>
+                </th>
+            ) : null}
+
+
+
         </tr>
     </thead>
 

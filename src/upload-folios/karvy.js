@@ -28,9 +28,10 @@ export class Karvy extends Validators {
     Http.loader(true);
     request.call({
       next: (res) => {
-        saveMasterFileNames(this.filename, "KARVY");
-        filesSetter();
-        this.uploadFolioKarvy();
+        this.uploadFolioKarvy({
+          saveFile: (success) => saveMasterFileNames(this.filename, "KARVY", success),
+          fetchFiles: filesSetter
+        });
       },
       error: (error) => {
         Http.loader(false);
@@ -40,13 +41,18 @@ export class Karvy extends Validators {
     });
   }
 
-  uploadFolioKarvy() {
-    console.log("running");
+  uploadFolioKarvy({saveFile,fetchFiles}) {
     const request = http.post(Http.apis.uploadFolioKarvy);
     request.call({
-      next: (res) => this.newFolioKarvyList(),
+      next: (res) => {
+        saveFile(true)
+        fetchFiles()
+        this.newFolioKarvyList()
+      },
       error: () => {
         Http.loader(false);
+        saveFile(false)
+        fetchFiles()
         toast.error("Failed To Upload.");
       },
     });

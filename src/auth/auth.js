@@ -32,11 +32,11 @@ export class Auth {
 
   static get Sidebar() {
     if (Auth.user && Auth.user.userRole === "admin") {
-      return <Sidebar />;
+      return Sidebar;
     } else if (Auth.user && Auth.user.userRole === "executive") {
-      return <ExecutiveSidebar />;
+      return ExecutiveSidebar;
     } else if (Auth.user && Auth.user.userRole === "rm") {
-      return <RMSidebar />;
+      return RMSidebar;
     }
   }
 

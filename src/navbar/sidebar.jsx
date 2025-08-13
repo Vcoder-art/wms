@@ -23,6 +23,7 @@ import { RiMapPinUserFill } from "react-icons/ri";
 const Sidebar = () => {
   const [toggle, setToggle] = React.useState(false);
   const [toggle1, setToggle1] = React.useState(false);
+  const [toggle2, setToggle2] = React.useState(false);
 
   return (
     <>
@@ -42,7 +43,7 @@ const Sidebar = () => {
           </li>
 
           <li className="nav-item drop">
-            <Link
+            <span
               className="nav-link collapsed navc"
               onClick={() => {
                 setToggle(!toggle);
@@ -62,13 +63,14 @@ const Sidebar = () => {
                     : "ms-8  ddshow collapseshow d-none"
                 }
               />
-            </Link>
+            </span>
             <ul
               id="components-nav"
               className={
                 toggle ? `nav-content collapse show` : `nav-content collapse`
               }
               data-bs-parent="#sidebar-nav"
+              style={{ marginLeft: "8%" }}
             >
               <li>
                 <NavLink to="/upload-master-files" className="nav-link ">
@@ -82,7 +84,7 @@ const Sidebar = () => {
               <li>
                 <NavLink
                   to="/upload-master-files-trans"
-                  activeclassname="nav-link "
+                  classname="nav-link "
                 >
                   <span className="menu-icon">
                     <FaRandom className="nav-icon" />
@@ -160,14 +162,63 @@ const Sidebar = () => {
               <span className="menu-title">Portfolio</span>
             </NavLink>
           </li>
-          <li className="nav-item">
-            <NavLink to="/data-management" className="d-flex nav-link-c">
+
+
+
+          <li className="nav-item drop">
+            <span
+              className="nav-link collapsed navc"
+              onClick={() => {
+                setToggle2(!toggle2);
+              }}
+            >
               <span className="menu-icon">
                 <FaDatabase />
               </span>
-              <span className="menu-title">Data Management</span>
-            </NavLink>
+              <span className="ps-3 main-sidenav">Data Management</span>
+              <FaChevronDown
+                className={toggle2 ? "ms-8  dshow d-none" : "ms-8  dshow "}
+              />
+              <FaChevronUp
+                className={
+                  toggle2
+                    ? "ms-8  ddshow collapseshow "
+                    : "ms-8  ddshow collapseshow d-none"
+                }
+              />
+            </span>
+            <ul
+              id="components-nav2"
+              className={
+                toggle2 ? `nav-content collapse show` : `nav-content collapse`
+              }
+              style={{ marginLeft: "8%" }}
+              data-bs-parent="#sidebar-nav"
+            >
+
+              <li>
+                <NavLink to="/data-management" className="nav-link ">
+                  <span className="menu-icon">
+                    <FaClipboardCheck className="nav-icon" />
+                  </span>
+                  <span className="ps-2">Data Management</span>
+                </NavLink>
+              </li>
+
+              <li>
+                <NavLink to="/side-actions" className="nav-link ">
+                  <span className="menu-icon">
+                    <FaClipboardCheck className="nav-icon" />
+                  </span>
+                  <span className="ps-2">Side Actions</span>
+                </NavLink>
+              </li>
+
+
+            </ul>
           </li>
+
+
 
           <li className="nav-item">
             <NavLink to="/clientmapping" className="d-flex nav-link-c">
@@ -179,7 +230,7 @@ const Sidebar = () => {
           </li>
 
           <li className="nav-item drop">
-            <Link
+            <span
               className="nav-link collapsed navc"
               onClick={() => {
                 setToggle1(!toggle1);
@@ -201,7 +252,7 @@ const Sidebar = () => {
                     : "ms-2rem  ddshow collapseshow d-none"
                 }
               />
-            </Link>
+            </span>
             <ul
               id="components-nav"
               className={

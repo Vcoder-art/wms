@@ -30,6 +30,8 @@ import FolioLookup from "./pages/folio-lookup";
 import UploadNav from "./pages/upload-nav";
 import ClientList from "./pages/client-list";
 import FolioList from "./pages/folio-list";
+import SideActions from "./pages/side-actions";
+
 
 
 const ApplicationRoutes = () => {
@@ -88,6 +90,7 @@ const ApplicationRoutes = () => {
       />
       <Route element={<UploadNav />} path="/upload-nav" />
       <Route element={<ClientList />} path="/client-list" />
+      <Route element={<SideActions />} path="/side-actions"/>
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );

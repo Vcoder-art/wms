@@ -31,9 +31,10 @@ export class TransCams extends Validators {
     Http.loader(true);
     request.call({
       next: (res) => {
-        saveTransMasterFileNames(this.filename, "TRANS_CAMS");
-        filesSetter();
-        this.uploadTransCams();
+        this.uploadTransCams({
+          saveFile: (success) => saveTransMasterFileNames(this.filename, "TRANS_CAMS", success),
+          fetchFiles: filesSetter
+        });
       },
       error: (error) => {
         Http.loader(false);
@@ -43,12 +44,20 @@ export class TransCams extends Validators {
     });
   }
 
-  uploadTransCams() {
+  uploadTransCams({saveFile,fetchFiles}) {
     const request = http.post(Http.apis.uploadTransCams);
     request.call({
-      next: (res) => this.folioTransCamsList(),
+      next: (res) => {
+        console.log("Call pass")
+        saveFile(true)
+        fetchFiles()
+        this.folioTransCamsList()
+      },
       error: () => {
+        saveFile(false)
+        fetchFiles()
         Http.loader(false);
+        console.log("Iam running")
         toast.error("Failed To Upload.");
       },
     });

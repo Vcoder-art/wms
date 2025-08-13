@@ -1328,6 +1328,13 @@ table.table td {
   overflow: scroll;
 }
 
+.wms-scrollset th, 
+.wms-scrollset td {
+  padding: 8px;
+  border: 1px solid #ccc;
+  white-space: nowrap;     /* Prevent line break in cells */
+}
+
 .tr_head_sticky {
   position: sticky;
   width: 100%;
@@ -1391,3 +1398,4 @@ table.table td {
 .disable_date_fields{
   background-color: #F7F7F7 !important;
 }
+

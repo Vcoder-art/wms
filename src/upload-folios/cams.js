@@ -29,9 +29,10 @@ export class Cams extends Validators {
     Http.loader(true);
     request.call({
       next: (res) => {
-        saveMasterFileNames(this.filename, "CAMS");
-        filesSetter();
-        this.uploadFolioCams();
+        this.uploadFolioCams({
+          saveFile: (success) => saveMasterFileNames(this.filename, "CAMS",success),
+          fetchFiles: filesSetter
+        });
       },
       error: (error) => {
         console.log(error);
@@ -42,39 +43,43 @@ export class Cams extends Validators {
     });
   }
 
-  uploadDumpInBatches(
-    startIndex,
-    limit,
-    length = this.jsonDataForUpload.length
-  ) {
-    if (length > limit) {
-      const slicedData = this.jsonDataForUpload.slice(
-        startIndex,
-        startIndex + limit
-      );
-      // console.log(slicedData)
-      this.uploadDumpAll(slicedData);
-      length = length - slicedData.length;
-      this.uploadDumpInBatches(startIndex + limit, limit, length);
-    } else {
-      const slicedData = this.jsonDataForUpload.slice(
-        startIndex,
-        startIndex + length
-      );
-      // console.log(slicedData)
-      this.uploadDumpAll(slicedData);
-      return this.uploadFolioCams();
-    }
-  }
+  // uploadDumpInBatches(
+  //   startIndex,
+  //   limit,
+  //   length = this.jsonDataForUpload.length
+  // ) {
+  //   if (length > limit) {
+  //     const slicedData = this.jsonDataForUpload.slice(
+  //       startIndex,
+  //       startIndex + limit
+  //     );
+  //     // console.log(slicedData)
+  //     this.uploadDumpAll(slicedData);
+  //     length = length - slicedData.length;
+  //     this.uploadDumpInBatches(startIndex + limit, limit, length);
+  //   } else {
+  //     const slicedData = this.jsonDataForUpload.slice(
+  //       startIndex,
+  //       startIndex + length
+  //     );
+  //     // console.log(slicedData)
+  //     this.uploadDumpAll(slicedData);
+  //     return this.uploadFolioCams();
+  //   }
+  // }
 
-  uploadFolioCams() {
+  uploadFolioCams({saveFile,fetchFiles}) {
     const request = http.post(Http.apis.uploadFolioCams);
     request.call({
       next: (res) => {
+        saveFile(true);
+        fetchFiles();
         this.newFolioCamsList();
       },
       error: () => {
         Http.loader(false);
+        saveFile(false);
+        fetchFiles();
         toast.error("Failed To Upload.");
       },
     });

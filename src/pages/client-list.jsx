@@ -60,6 +60,11 @@ const ClientList = () => {
     userid: "",
     rm: "",
     familyHead: "",
+    mobile: "",
+    email: "",
+    city: "",
+    pincode: "",
+    aum: ""
   });
 
   const initialLoad = () => {
@@ -71,6 +76,11 @@ const ClientList = () => {
       userid: "",
       rm: "",
       familyHead: "",
+      mobile: "",
+      email: "",
+      city: "",
+      pincode: "",
+      aum: ""
     })
     if (page !== 1) {
       setPage(1)
@@ -411,8 +421,29 @@ const ClientList = () => {
                                         ) : null}
 
 
+
+                                        {selected.includes("mobile") ? (
+                                          <td>{el.mobile}</td>
+                                        ) : null}
+
+                                        {selected.includes("email") ? (
+                                          <td>{el.email}</td>
+                                        ) : null}
+
+                                        {selected.includes("city") ? (
+                                          <td>{el.city}</td>
+                                        ) : null}
+
+                                        {selected.includes("pincode") ? (
+                                          <td>{el.pincode}</td>
+                                        ) : null}
+
                                         {selected.includes("createdate") ? (
-                                          <td>{new Date(el.createdate).toLocaleDateString()}</td>
+                                          <td>{new Date(el.createdate).toLocaleDateString("en-GB")}</td>
+                                        ) : null}
+
+                                        {selected.includes("aum") ? (
+                                          <td>{el.aum}</td>
                                         ) : null}
 
                                       </tr>
@@ -478,8 +509,30 @@ const ClientList = () => {
                                       <td>{el.gpan}</td>
                                     ) : null}
 
+
+
+                                    {selected.includes("mobile") ? (
+                                      <td>{el.mobile}</td>
+                                    ) : null}
+
+                                    {selected.includes("email") ? (
+                                      <td>{el.email}</td>
+                                    ) : null}
+
+                                    {selected.includes("city") ? (
+                                      <td>{el.city}</td>
+                                    ) : null}
+
+                                    {selected.includes("pincode") ? (
+                                      <td>{el.pincode}</td>
+                                    ) : null}
+
                                     {selected.includes("createdate") ? (
-                                      <td>{new Date(el.createdate).toLocaleDateString()}</td>
+                                      <td>{new Date(el.createdate).toLocaleDateString("en-GB")}</td>
+                                    ) : null}
+
+                                    {selected.includes("aum") ? (
+                                      <td>{el.aum}</td>
                                     ) : null}
 
                                   </tr>
@@ -549,8 +602,30 @@ const ClientList = () => {
                                       <td>{el.gpan}</td>
                                     ) : null}
 
+
+
+                                    {selected.includes("mobile") ? (
+                                      <td>{el.mobile}</td>
+                                    ) : null}
+
+                                    {selected.includes("email") ? (
+                                      <td>{el.email}</td>
+                                    ) : null}
+
+                                    {selected.includes("city") ? (
+                                      <td>{el.city}</td>
+                                    ) : null}
+
+                                    {selected.includes("pincode") ? (
+                                      <td>{el.pincode}</td>
+                                    ) : null}
+
                                     {selected.includes("createdate") ? (
-                                      <td>{new Date(el.createdate).toLocaleDateString()}</td>
+                                      <td>{new Date(el.createdate).toLocaleDateString("en-GB")}</td>
+                                    ) : null}
+
+                                    {selected.includes("aum") ? (
+                                      <td>{el.aum}</td>
                                     ) : null}
 
                                   </tr>

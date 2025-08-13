@@ -9,12 +9,14 @@ export class NAV {
     Http.loader(true);
     request.call({
       next: (res) => {
-        saveUploadNavFileNames(filename, "KARVY");
+        saveUploadNavFileNames(filename, "KARVY", true);
         filesSetter();
         Http.loader(false);
         toast.success("Upload karvy nav successfully.");
       },
       error: () => {
+        saveUploadNavFileNames(filename, "KARVY", false);
+        filesSetter();
         Http.loader(false);
         toast.error("Failed to upload karvy nav.");
       },
@@ -27,12 +29,14 @@ export class NAV {
     Http.loader(true);
     request.call({
       next: (res) => {
-        saveUploadNavFileNames(filename, "CAMS");
+        saveUploadNavFileNames(filename, "CAMS",true);
         filesSetter();
         Http.loader(false);
         toast.success("Upload cams nav successfully.");
       },
       error: () => {
+        saveUploadNavFileNames(filename, "CAMS",false);
+        filesSetter();
         Http.loader(false);
         toast.error("Failed to upload  cams nav.");
       },
