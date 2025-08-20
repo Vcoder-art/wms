@@ -28,12 +28,14 @@ export class Karvy {
     // Http.loader(true);
     request.call({
       next: (res) => {
-        saveAumFileNames(this.fileName, "KARVY");
+        saveAumFileNames(this.fileName, "KARVY", true);
         filesSetter();
         Http.loader(false);
         toast.success("Successfully Uploaded.");
       },
       error: (error) => {
+        saveAumFileNames(this.fileName, "KARVY", false);
+        filesSetter();
         toast.error("Failed To Uploaded.");
         Http.loader(false);
       },

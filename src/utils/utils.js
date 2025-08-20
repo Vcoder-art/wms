@@ -1,13 +1,13 @@
 // For aum files names
-export const saveAumFileNames = (name, type) => {
+export const saveAumFileNames = (name, type, success) => {
   let fileNames = JSON.parse(localStorage.getItem("aumFileNames"));
   if (!fileNames) {
     fileNames = [];
-    fileNames.push({ name, date: new Date(), type });
+    fileNames.push({ name, date: new Date(), type, success });
     localStorage.setItem("aumFileNames", JSON.stringify(fileNames));
     return;
   }
-  fileNames.push({ name, date: new Date(), type });
+  fileNames.push({ name, date: new Date(), type, success });
   localStorage.setItem("aumFileNames", JSON.stringify(fileNames));
 };
 
@@ -77,7 +77,7 @@ export const dateWithTime = (timestamp) => {
 
 //for nav upload
 
-export const saveUploadNavFileNames = (name, type,success) => {
+export const saveUploadNavFileNames = (name, type, success) => {
   let fileNames = JSON.parse(localStorage.getItem("uploaded_nav_files"));
   if (!fileNames) {
     fileNames = [];

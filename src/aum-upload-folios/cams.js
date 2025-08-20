@@ -28,12 +28,14 @@ export class Cams {
     // Http.loader(true);
     request.call({
       next: (res) => {
-        saveAumFileNames(this.fileName, "CAMS");
+        saveAumFileNames(this.fileName, "CAMS",true);
         filesSetter();
         Http.loader(false);
         toast.success("Successfully Uploaded.");
       },
       error: (error) => {
+        saveAumFileNames(this.fileName, "CAMS",false);
+        filesSetter();
         Http.loader(false);
         toast.error("Failed To Uploaded.");
       },
