@@ -44,12 +44,14 @@ const ClientList = () => {
   const headerRef = useRef()
 
   useEffect(() => {
+    ClientListCtrl.getClientList(page, setUsers, setTotal, filters, isAdmin, familyHeadUserid, rmId, sortConfig);
+  }, [page, trigger]);
+
+
+  useEffect(() => {
     getRmUsers(setRmList);
   }, [])
 
-  useEffect(() => {
-    ClientListCtrl.getClientList(page, setUsers, setTotal, filters, isAdmin, familyHeadUserid, rmId, sortConfig);
-  }, [page, trigger]);
 
 
   const [filters, setFilters] = useState({
@@ -121,6 +123,14 @@ const ClientList = () => {
     initialLoad();
   };
 
+  const reloader = ()=> {
+    setAction("");
+    setSelectedRows([]);
+    setSelectAll(false);
+    setTrackActive("");
+    initialLoad();
+  }
+
   const handleRowSelect = (user, isChecked) => {
     const { active } = user
     if (trackActive === "") {
@@ -146,7 +156,7 @@ const ClientList = () => {
   };
 
   const performAction = (result) => {
-    ClientListCtrl.performActions(result, action, mergingUser, selectedRows, resetUsers, rm)
+    ClientListCtrl.performActions(result, action, mergingUser, selectedRows, reloader, rm)
   }
 
   const applyAction = () => {

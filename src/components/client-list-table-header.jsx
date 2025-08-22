@@ -113,7 +113,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("pan") ? (
-                <th className="position-relative" style={{ width: "175px" }}>
+                <th className="position-relative" style={{ minWidth: "175px" }}>
                     PAN
 
                     <SortingIcon
@@ -143,7 +143,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("rm") ? (
-                <th className="position-relative" style={{ width: "200px" }}>
+                <th className="position-relative" style={{ minWidth: "175px" }}>
                     RM
                     <SortingIcon
                         column="rm"

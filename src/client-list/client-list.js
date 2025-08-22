@@ -231,15 +231,15 @@ export class ClientListCtrl {
 
   static getRmUsers(callBack) {
     const request = http.get(Http.apis.rmUsers);
-    Http.loader(true);
+    // Http.loader(true);
     request.call({
       next: (res) => {
         callBack(ClientListCtrl.transformToLabelAndValue(res.data.data.list));
-        Http.loader(false);
+        // Http.loader(false);
       },
       error: (error) => {
         console.log(error);
-        Http.loader(false);
+        // Http.loader(false);
       },
     });
   }
