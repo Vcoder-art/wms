@@ -31,7 +31,9 @@ import UploadNav from "./pages/upload-nav";
 import ClientList from "./pages/client-list";
 import FolioList from "./pages/folio-list";
 import SideActions from "./pages/side-actions";
-
+import ProdigyProNewUser from "./pages/prodigy-pro-new-user";
+import PortfolioReport from "./pages/new-portfolio";
+import PortfolioSummary from "./pages/portfolio-summary"
 
 
 const ApplicationRoutes = () => {
@@ -91,6 +93,9 @@ const ApplicationRoutes = () => {
       <Route element={<UploadNav />} path="/upload-nav" />
       <Route element={<ClientList />} path="/client-list" />
       <Route element={<SideActions />} path="/side-actions"/>
+      <Route element={<ProdigyProNewUser/>} path="/prodigy-pro-new-user" />
+      <Route element={<PortfolioReport/>} path="/portfolio-report"/>
+      <Route element={<PortfolioSummary/>} path="/portfolio-summary-pdf"/>
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );

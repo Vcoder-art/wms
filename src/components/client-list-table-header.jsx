@@ -68,11 +68,12 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
                 />
             </th>
             <th style={{ width: "75px" }}>S.No</th>
+            <th style={{ width: "75px" }}>Edit</th>
 
             {selected.includes("folioname") ? (
                 <th className="position-relative" style={{ width: "200px" }}>
 
-                    Folioname
+                    Clientname 
                     <SortingIcon
                         column="folioname"
                         currentSortColumn={sortConfig.column}
@@ -263,36 +264,75 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
                 </th>
             ) : null}
 
-            {selected.includes("gpan") ? (
-                <th className="position-relative" style={{ width: "175px" }}>
-                    GPAN
 
+            {selected.includes("city") ? (
+                <th className="position-relative" style={{ width: "175px" }}>
+                    City
                     <SortingIcon
-                        column="gpan"
+                        column="city"
                         currentSortColumn={sortConfig.column}
                         currentSortOrder={sortConfig.order}
                         onSortChange={handleSortChange}
                     />
-
                     <input
                         type="text"
                         className="form-control form-control-sm"
-                        placeholder="Search GPAN"
-                        value={filters.gpan}
+                        placeholder="Search Address"
+                        value={filters.city}
                         onChange={(e) =>
-                            handleSearchChange("gpan", e.target.value)
+                            handleSearchChange(
+                                "city",
+                                e.target.value
+                            )
                         }
-                        onKeyDown={(e) => enterHandler(e, "gpan")}
+                        onKeyDown={(e) =>
+                            enterHandler(e)
+                        }
                         disabled={action}
                     />
                     <div
                         className="icon_absoluteset"
-                        onClick={() => clearSearched("gpan")}
+                        onClick={() => clearSearched("city")}
                     >
                         <b>X</b>
                     </div>
                 </th>
             ) : null}
+
+            {selected.includes("pincode") ? (
+                <th className="position-relative" style={{ width: "175px" }}>
+                    Pincode
+                    <SortingIcon
+                        column="pincode"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    />
+                    <input
+                        type="text"
+                        className="form-control form-control-sm"
+                        placeholder="Search Address"
+                        value={filters.pincode}
+                        onChange={(e) =>
+                            handleSearchChange(
+                                "pincode",
+                                e.target.value
+                            )
+                        }
+                        onKeyDown={(e) =>
+                            enterHandler(e)
+                        }
+                        disabled={action}
+                    />
+                    <div
+                        className="icon_absoluteset"
+                        onClick={() => clearSearched("pincode")}
+                    >
+                        <b>X</b>
+                    </div>
+                </th>
+            ) : null}
+
 
 
 
@@ -367,73 +407,39 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
                 </th>
             ) : null}
 
-            {selected.includes("city") ? (
+            {selected.includes("gpan") ? (
                 <th className="position-relative" style={{ width: "175px" }}>
-                    City
+                    GPAN
+
                     <SortingIcon
-                        column="city"
+                        column="gpan"
                         currentSortColumn={sortConfig.column}
                         currentSortOrder={sortConfig.order}
                         onSortChange={handleSortChange}
                     />
+
                     <input
                         type="text"
                         className="form-control form-control-sm"
-                        placeholder="Search Address"
-                        value={filters.city}
+                        placeholder="Search GPAN"
+                        value={filters.gpan}
                         onChange={(e) =>
-                            handleSearchChange(
-                                "city",
-                                e.target.value
-                            )
+                            handleSearchChange("gpan", e.target.value)
                         }
-                        onKeyDown={(e) =>
-                            enterHandler(e)
-                        }
+                        onKeyDown={(e) => enterHandler(e, "gpan")}
                         disabled={action}
                     />
                     <div
                         className="icon_absoluteset"
-                        onClick={() => clearSearched("city")}
+                        onClick={() => clearSearched("gpan")}
                     >
                         <b>X</b>
                     </div>
                 </th>
             ) : null}
 
-            {selected.includes("pincode") ? (
-                <th className="position-relative" style={{ width: "175px" }}>
-                    Pincode
-                    <SortingIcon
-                        column="pincode"
-                        currentSortColumn={sortConfig.column}
-                        currentSortOrder={sortConfig.order}
-                        onSortChange={handleSortChange}
-                    />
-                    <input
-                        type="text"
-                        className="form-control form-control-sm"
-                        placeholder="Search Address"
-                        value={filters.pincode}
-                        onChange={(e) =>
-                            handleSearchChange(
-                                "pincode",
-                                e.target.value
-                            )
-                        }
-                        onKeyDown={(e) =>
-                            enterHandler(e)
-                        }
-                        disabled={action}
-                    />
-                    <div
-                        className="icon_absoluteset"
-                        onClick={() => clearSearched("pincode")}
-                    >
-                        <b>X</b>
-                    </div>
-                </th>
-            ) : null}
+
+
 
             {selected.includes("createdate") ? (
                 <th className="position-relative" style={{ width: "175px" }}>

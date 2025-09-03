@@ -18,6 +18,34 @@ function ProfileDetails({ show, setShow, data }) {
     window.open(url, "_blank");
   };
 
+  const getUserIds = ()=>{
+    let userIds = [];
+
+    if (data.userid) {
+      userIds.push(data.userid);
+
+      if (data.familymember?.length > 0) {
+        data.familymember.forEach(el => userIds.push(el.userid))
+      }
+    }
+    return userIds;
+  }
+
+  const getPortfolio = (url) => {
+    sessionStorage.setItem("portfolioIds", JSON.stringify(getUserIds()));
+    window.open(url, "_blank");
+  }
+
+  const openPdfSummary = (url) => {
+      const pdfSummaryData = {
+        userids:getUserIds(),
+        user: userDetails
+      }
+      sessionStorage.setItem("pdfSummaryData", JSON.stringify(pdfSummaryData));
+      window.open(url, "_blank");
+  }
+
+
   const renderLoader = () => (
     <div className="row">
       <div className="col-4 text-center">
@@ -65,9 +93,9 @@ function ProfileDetails({ show, setShow, data }) {
             <span className="d-block profile-values">operations@bfccapital.com</span>
             <span className="d-block profile-values">9506475474</span>
             <hr />
-            <span className="d-block profile-heading">RM - {data.rm}</span>
-            <span className="d-block profile-values">sparsh@bfccapital.com</span>
-            <span className="d-block profile-values">9506475474</span>
+            <span className="d-block profile-heading">RM - {userDetails.rm}</span>
+            <span className="d-block profile-values">{userDetails.rm_email}</span>
+            <span className="d-block profile-values">{userDetails.rm_mobile}</span>
           </div>
         </div>
       </div>
@@ -77,12 +105,16 @@ function ProfileDetails({ show, setShow, data }) {
           <div className="col-12">
             {[
               ["Pan", userDetails.pan],
-              ["Landline No", userDetails.landlineNo],
-              ["Address", userDetails.add1],
+              ["Landline No", userDetails.landline],
+              ["Address", <div>
+                {userDetails.add1}<br />
+                {userDetails.add2}<br />
+                {userDetails.add3}
+              </div>],
               ["Date of Birth", userDetails.dob],
               ["Anniversary Date", userDetails.anniversary],
-              ["AUM", userDetails.aum],
-              ["Created Date", userDetails.createdDate],
+              ["AUM", userDetails.aum.toString()],
+              ["Created Date", new Date(userDetails.createdate).toLocaleDateString("en-GB")],
             ].map(([label, value], idx) => (
               <div className="row mb-2" key={idx}>
                 <div className="col-5">
@@ -99,11 +131,14 @@ function ProfileDetails({ show, setShow, data }) {
           <button className="btn btn-primary btn-sm" onClick={() => openInNewTab("/folio-list")}>
             Folio List
           </button>
-          <button className="btn btn-primary btn-sm" onClick={() => openInNewTab("/portfolio")}>
+          <button className="btn btn-primary btn-sm" onClick={() => getPortfolio("/portfolio-report")}>
             Portfolio
           </button>
           <button className="btn btn-primary btn-sm" onClick={() => openInNewTab("/transaction")}>
             Transaction
+          </button>
+          <button className="btn btn-primary btn-sm" onClick={() => openPdfSummary("/portfolio-summary-pdf")}>
+            Open PDF
           </button>
         </div>
       </div>

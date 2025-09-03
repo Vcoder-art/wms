@@ -2,6 +2,27 @@ import toast from "react-hot-toast";
 import { Http, http } from "../http";
 import { ExcelDownloader } from "../uploader/excel-downloader";
 
+export const excelColumnsOrder = [
+          "folioname",
+          "mappedname",
+          "pan",
+          "add1",
+          "add2",
+          "add3",
+          "city",
+          "pincode",
+          "email",
+          "mobile",
+          "gpan",
+          "rm",
+          "rmid",
+          "familyhead",
+          "active",
+          "admin",
+          "aum",
+          "createdate"
+        ]
+
 export class ClientListCtrl {
   static showList = [
     { label: "Folioname", value: "folioname" },
@@ -16,7 +37,7 @@ export class ClientListCtrl {
     { label: "Email", value: "email" },
     { label: "City", value: "city" },
     { label: "picode", value: "pincode" },
-    { label: "AUM", value:"aum"}
+    { label: "AUM", value: "aum" },
   ];
 
   static actions = {
@@ -73,7 +94,7 @@ export class ClientListCtrl {
         Http.loader(false);
         setFamilyHeads(
           res.data.data.familyData.map((el) => ({
-            label: el.familyhead+ "/" + el.pan,
+            label: el.familyhead + "/" + el.pan,
             value: el.userid,
           }))
         );
@@ -91,7 +112,7 @@ export class ClientListCtrl {
     Http.loader(true);
     request.call({
       next: (res) => {
-        ExcelDownloader.ExportToExcel(res.data.data.userList);
+        ExcelDownloader.ExportToExcel(res.data.data.userList, "data", excelColumnsOrder);
         Http.loader(false);
       },
       error: (err) => {
@@ -325,6 +346,23 @@ export class ClientListCtrl {
       error: (error) => {
         setUserDetails({});
         //  Http.loader(false)
+      },
+    });
+  }
+
+  static updateUser(body, reset) {
+    const request = http.post(Http.apis.updateClientlistDetail);
+    request.setBody(body);
+
+    Http.loader(true);
+    request.call({
+      next: (res) => {
+        Http.loader(false);
+        reset();
+      },
+      error: (error) => {
+        Http.loader(false);
+        toast.error("Failed to update user.");
       },
     });
   }

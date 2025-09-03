@@ -88,8 +88,10 @@ function setApis() {
     setFamilyHead:"/users/client-list-set-family-head",
     searchFamilyHead:"/users/search-family-head",
     getClientDetailsByName:"/users/get-client-details-by-name",
-    removeSlashFromFolio: "/datamanage/remove-slash-from-folio"
-
+    removeSlashFromFolio: "/datamanage/remove-slash-from-folio",
+    prodigyProNewUser: "/users/get-new-prodigypro-userlist",
+    getUserPortfolio:"/portfolio/portfolio-from-clientlist",
+    updateClientlistDetail:"/users/update-clientlist-detail"
   });
 }
 setApis();

@@ -1,0 +1,167 @@
+import { useState, useEffect } from "react";
+import { Modal, Button, Form } from "react-bootstrap";
+
+export default function EditUserModal({ show, handleClose, initialData, handleSave }) {
+  const [form, setForm] = useState({
+    email: "",
+    add1: "",
+    add2: "",
+    add3: "",
+    mobile: "",
+    city: "",
+    pincode: ""
+  });
+
+  const [validated, setValidated] = useState(false);
+
+  useEffect(() => {
+    if (initialData) {
+      setForm(initialData);
+    }
+  }, [initialData]);
+
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const formEl = e.currentTarget;
+
+    if (formEl.checkValidity() === false) {
+      e.stopPropagation();
+    } else {
+      handleSave(form);
+      handleClose();
+    }
+    
+    setValidated(true);
+  };
+
+  return (
+    <Modal show={show} onHide={handleClose} centered>
+      <Modal.Header closeButton>
+        <Modal.Title>Edit User Info</Modal.Title>
+      </Modal.Header>
+      <Modal.Body>
+        <Form noValidate validated={validated} onSubmit={handleSubmit}>
+          {/* Email */}
+          <Form.Group className="mb-2">
+            <Form.Control
+              required
+              type="email"
+              name="email"
+              placeholder="Email"
+              value={form.email}
+              onChange={handleChange}
+              size="sm"
+            />
+            <Form.Control.Feedback type="invalid">
+              Please provide a valid email.
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          {/* Address 1 (required) */}
+          <Form.Group className="mb-2">
+            <Form.Control
+              required
+              type="text"
+              name="add1"
+              placeholder="Address 1"
+              value={form.add1}
+              onChange={handleChange}
+              size="sm"
+            />
+            <Form.Control.Feedback type="invalid">
+              Address 1 is required.
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          {/* Address 2 (optional) */}
+          <Form.Group className="mb-2">
+            <Form.Control
+              type="text"
+              name="add2"
+              placeholder="Address 2 (optional)"
+              value={form.add2}
+              onChange={handleChange}
+              size="sm"
+            />
+          </Form.Group>
+
+          {/* Address 3 (optional) */}
+          <Form.Group className="mb-2">
+            <Form.Control
+              type="text"
+              name="add3"
+              placeholder="Address 3 (optional)"
+              value={form.add3}
+              onChange={handleChange}
+              size="sm"
+            />
+          </Form.Group>
+
+          {/* Mobile */}
+          <Form.Group className="mb-2">
+            <Form.Control
+              required
+              type="tel"
+              name="mobile"
+              placeholder="Mobile (10 digits)"
+              value={form.mobile}
+              onChange={handleChange}
+              size="sm"
+              pattern="^\+91\d{10}$"
+            />
+            <Form.Control.Feedback type="invalid">
+              Please enter a valid Indian mobile number (e.g. +919876543210).
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          {/* City */}
+          <Form.Group className="mb-2">
+            <Form.Control
+              required
+              type="text"
+              name="city"
+              placeholder="City"
+              value={form.city}
+              onChange={handleChange}
+              size="sm"
+            />
+            <Form.Control.Feedback type="invalid">
+              City is required.
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          {/* Pincode */}
+          <Form.Group className="mb-2">
+            <Form.Control
+              required
+              type="text"
+              name="pincode"
+              placeholder="Pincode (6 digits)"
+              value={form.pincode}
+              onChange={handleChange}
+              size="sm"
+              pattern="^[0-9]{6}$"
+            />
+            <Form.Control.Feedback type="invalid">
+              Please enter a valid 6-digit pincode.
+            </Form.Control.Feedback>
+          </Form.Group>
+
+          <Modal.Footer className="py-2">
+            <Button variant="danger" size="sm" onClick={handleClose}>
+              Cancel
+            </Button>
+            <Button variant="primary" size="sm" type="submit">
+              Save
+            </Button>
+          </Modal.Footer>
+        </Form>
+      </Modal.Body>
+    </Modal>
+  );
+}

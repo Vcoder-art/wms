@@ -73,6 +73,9 @@ a:hover {
   bottom: 0;
   width: 90%;
   text-align: center;
+  /* height: 50px; */
+  padding-top: 0px;
+  padding-bottom: 0px;
 }
 
 .btn:focus {
@@ -242,7 +245,8 @@ a:hover {
   line-height: 1;
 }
 
-.logo-pt {}
+.logo-pt {
+}
 
 @media (min-width: 1200px) {
   .logo {
@@ -350,7 +354,7 @@ a:hover {
   list-style: none;
 }
 
-.header-nav>ul {
+.header-nav > ul {
   margin: 0;
   padding: 0;
 }
@@ -531,7 +535,6 @@ a:hover {
 }
 
 @media (min-width: 1200px) {
-
   .toggle-sidebar #main,
   .toggle-sidebar #footer {
     margin-left: 0;
@@ -717,11 +720,13 @@ a:hover {
 }
 
 .bg-gradient-primary {
-  background: -webkit-gradient(linear,
-      left top,
-      right top,
-      from(#da8cff),
-      to(#9a55ff)) !important;
+  background: -webkit-gradient(
+    linear,
+    left top,
+    right top,
+    from(#da8cff),
+    to(#9a55ff)
+  ) !important;
   background: linear-gradient(to right, #3f51b5, #9a55ff) !important;
 }
 
@@ -753,11 +758,13 @@ a:hover {
 }
 
 .btn-gradient-primary {
-  background: -webkit-gradient(linear,
-      left top,
-      right top,
-      from(#3f51b5),
-      to(#9a55ff));
+  background: -webkit-gradient(
+    linear,
+    left top,
+    right top,
+    from(#3f51b5),
+    to(#9a55ff)
+  );
   background: linear-gradient(to right, #3f51b5, #9a55ff);
   border: 0;
   -webkit-transition: opacity 0.3s ease;
@@ -774,12 +781,12 @@ a:hover {
   border-radius: 4px;
 }
 
-.sidebar .nav .nav-item.active>.nav-link .menu-title {
+.sidebar .nav .nav-item.active > .nav-link .menu-title {
   color: #b66dff;
   font-family: "Poppins" !important;
 }
 
-.sidebar .nav .nav-item.active>.nav-link i {
+.sidebar .nav .nav-item.active > .nav-link i {
   color: #b66dff;
 }
 
@@ -788,7 +795,7 @@ a:hover {
   justify-content: end !important;
 }
 
-.table> :not(caption)>*>* {
+.table > :not(caption) > * > * {
   font-size: 15px;
   /* padding: 12px 0px ; */
 }
@@ -810,9 +817,11 @@ th .sorting {
 
 .sidebar .active {
   color: #3f51b5;
-  background: linear-gradient(to right,
-      rgba(66, 138, 121, 0.1) 30%,
-      transparent 100%);
+  background: linear-gradient(
+    to right,
+    rgba(66, 138, 121, 0.1) 30%,
+    transparent 100%
+  );
 }
 
 .active .menu-icon {
@@ -973,7 +982,7 @@ th .sorting {
   min-width: 3em;
 }
 
-.table-bordered> :not(caption)>* {
+.table-bordered > :not(caption) > * {
   border-width: 1px 0;
   padding: 7px 0px !important;
 }
@@ -1045,7 +1054,7 @@ button {
   margin-bottom: 0px;
 }
 
-.aum-listing .table-bordered> :not(caption)>*>* {
+.aum-listing .table-bordered > :not(caption) > * > * {
   border-width: 1px 1px;
 }
 
@@ -1147,15 +1156,13 @@ body::-webkit-scrollbar {
 
 body::-webkit-scrollbar-thumb {
   margin: 2px;
-  background: linear-gradient(90deg,
-      #3f51b5 50%,
-      #9a55ff 50%);
+  background: linear-gradient(90deg, #3f51b5 50%, #9a55ff 50%);
   /* color of the scroll thumb */
   border-radius: 10px;
   box-shadow: inset 0 0 6px rgba(255, 255, 255, 0.3);
 }
 
-tbody+thead {
+tbody + thead {
   display: none;
 }
 
@@ -1272,7 +1279,7 @@ table.table td {
 }
 
 .profile {
-  background-color: #CCCCFF !important;
+  background-color: #ccccff !important;
   border-radius: 5px;
 }
 
@@ -1298,7 +1305,7 @@ table.table td {
 }
 
 .profile-values {
-  color: #00008B;
+  color: #00008b;
   font-size: small;
 }
 
@@ -1324,15 +1331,15 @@ table.table td {
 }
 
 .wms-scrollset {
-  height: 350px;
+  height: 450px;
   overflow: scroll;
 }
 
-.wms-scrollset th, 
+.wms-scrollset th,
 .wms-scrollset td {
   padding: 8px;
   border: 1px solid #ccc;
-  white-space: nowrap;     /* Prevent line break in cells */
+  white-space: nowrap; /* Prevent line break in cells */
 }
 
 .tr_head_sticky {
@@ -1367,7 +1374,7 @@ table.table td {
 }
 
 .sort_active {
-  color: #00008B;
+  color: #00008b;
   font-size: 25px;
   z-index: 1;
 }
@@ -1377,7 +1384,6 @@ table.table td {
   font-size: 20px;
   z-index: 2;
 }
-
 
 .sort_active,
 .sort_inactive {
@@ -1395,7 +1401,282 @@ table.table td {
   left: 0px;
 }
 
-.disable_date_fields{
-  background-color: #F7F7F7 !important;
+.disable_date_fields {
+  background-color: #f7f7f7 !important;
 }
 
+/* portfolio table font size */
+.p-table th {
+  font-size: 12px !important;
+}
+
+.client-name {
+  font-size: 12px !important;
+}
+
+.sticky-header-1 {
+  top: 65px;
+  position: sticky;
+}
+
+.sticky-footer-1 {
+  bottom: 20px;
+  position: sticky;
+}
+
+.edit-icon {
+  color: orange;
+  cursor: pointer;
+}
+
+/* ******************  pdf css *********************** */
+
+.custom-shodow {
+  box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
+    rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
+  padding: 30px;
+  border-radius: 8px;
+  background-color: #fff;
+  margin-bottom: 4em;
+}
+
+.bg-color {
+  background: #f06d70;
+  margin: 20px 0;
+}
+.heading h2 {
+  margin-top: 0px;
+  margin-bottom: 0px;
+  font-size: 24px;
+  padding: 8px 0;
+  color: #000;
+}
+.pt-30 {
+  padding-top: 30px;
+}
+.pb-20 {
+  padding-bottom: 20px;
+}
+.pl-12 {
+  padding-left: 12px !important;
+}
+
+.btn {
+  padding: 10px 40px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 16px;
+  background: #f06d70;
+  box-shadow: rgb(0 0 0 / 35%) 0px 5px 15px;
+  border: none;
+  color: #fff;
+}
+.btn.focus,
+.btn:focus,
+.btn:hover {
+  color: #fff !important;
+  text-decoration: none;
+  box-shadow: rgb(0 0 0 / 35%) 0px 5px 15px !important;
+}
+@media only screen and (max-width: 768px) {
+  .personalHeading {
+    color: red;
+    font-size: 18px !important;
+  }
+  .fs-12 {
+    font-size: 12px !important;
+  }
+  /* .center {
+    position: inherit;
+    top: 0;
+    left: 0;
+    transform: translate(0%, 0%);
+    } */
+}
+.wd-352 {
+  width: 352px;
+  font-size: 17px;
+}
+.wd-230 {
+  width: 250px;
+  font-size: 17px;
+}
+.d-justify {
+  display: flex;
+  justify-content: space-between;
+}
+.wd-100 {
+  width: 100px;
+  font-weight: 600;
+}
+.bb-0 {
+  border-bottom: 0px solid #000 !important;
+}
+.review {
+  background: #f06d70;
+  padding: 20px;
+  border-radius: 8px;
+}
+.review table {
+  color: #fff !important;
+}
+.review-2 {
+  background: #fff;
+  padding: 20px;
+  border-radius: 8px;
+}
+.review-2 table {
+  color: #000 !important;
+}
+.bold {
+  font-weight: bold;
+}
+.wd-254 {
+  width: 254px;
+}
+.line-border {
+  border: 2px solid #de7072;
+  border-style: dotted;
+  border-radius: 12px;
+  padding: 32px 32px 32px 32px;
+}
+.table-bordered td,
+.table-bordered th {
+  border-bottom: 1px solid #000;
+}
+.table-striped tbody th {
+  /* background-color: #ffe4cf; */
+  color: #cf3031;
+}
+.sign p {
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 0;
+}
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: transparent;
+}
+.mx-wd-80 {
+  max-width: 80% !important;
+}
+.fs-12 {
+  font-size: 12px;
+}
+.mx-wd-40 {
+  max-width: 40px;
+  padding-right: 12px;
+}
+.table td,
+.table th {
+  padding: 0.35rem;
+  text-align: center;
+  font-size: 14px;
+}
+.letter {
+  letter-spacing: 0.6px;
+}
+.mx-20 {
+  max-width: 22em;
+}
+li {
+  text-align: justify;
+}
+.left-add div {
+  font-size: 14px;
+}
+.total th,
+.text-blue {
+  color: #3e4095 !important;
+}
+th {
+  font-weight: 600 !important;
+}
+b {
+  font-weight: 600 !important;
+}
+.row {
+  display: -ms-flexbox;
+  display: flex;
+  -ms-flex-wrap: wrap;
+  flex-wrap: wrap;
+  margin-right: -15px;
+  margin-left: -15px;
+}
+.col-md-5 {
+  -ms-flex: 0 0 41.666667%;
+  flex: 0 0 41.666667%;
+  max-width: 41.666667%;
+}
+.col-md-4 {
+  -ms-flex: 0 0 33.333333%;
+  flex: 0 0 33.333333%;
+  max-width: 33.333333%;
+}
+.col-md-3 {
+  -ms-flex: 0 0 25%;
+  flex: 0 0 25%;
+  max-width: 25%;
+}
+.text-black {
+  color: #000 !important;
+}
+.mutual .name {
+  font-size: 15px;
+  font-weight: 500 !important;
+}
+.mutual th {
+  font-size: 14px;
+}
+.footer-h p {
+  font-size: 14px;
+  text-align: justify;
+  margin-bottom: 0px;
+}
+.box-1,
+.box-2,
+.box-3,
+.box-4 {
+  width: 30px;
+  height: 10px;
+
+  content: "";
+  margin-top: 8px;
+  position: absolute;
+}
+.box-1 {
+  background: #4f46e5;
+}
+.box-2 {
+  background: rgb(34, 197, 94);
+}
+.box-3 {
+  background: rgb(245, 158, 11);
+}
+.box-4 {
+  background: rgb(245, 158, 11);
+}
+
+
+.floating-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  background-color: #2563eb; /* blue */
+  color: white;
+  font-size: 20px;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  z-index: 9999;
+  transition: background 0.2s ease-in-out;
+}
+
+.floating-btn:hover {
+  background-color: #1e40af; /* darker blue */
+}
+
+
+/* ******************  pdf css ends here *********************** */

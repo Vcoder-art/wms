@@ -29,6 +29,16 @@ const ExecutiveSidebar = () => {
               <span className="menu-title">Prodigy-Pro User</span>
             </NavLink>
           </li>
+
+          <li className="nav-item">
+            <NavLink to="/prodigy-pro-new-user" className="d-flex nav-link-c">
+              <span className="menu-icon">
+                <FaUser />
+              </span>
+              <span className="menu-title">Prodigy-Pro-New User</span>
+            </NavLink>
+          </li>
+
         </ul>
       </aside>
     </>

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
-import { FaDatabase } from "react-icons/fa";
+import { FaDatabase, FaEdit } from "react-icons/fa";
 import "react-tabs/style/react-tabs.css";
-import { ClientListCtrl } from "../client-list/client-list";
+import { ClientListCtrl ,excelColumnsOrder} from "../client-list/client-list";
 import { ExcelDownloader } from "../uploader/excel-downloader";
 import DataNotFound from "../components/data-not-found";
 import CheckboxModal from "../components/list-model";
@@ -12,8 +12,9 @@ import ClientListActions from "../components/client-list-actions";
 import ClientListTableHeader from "../components/client-list-table-header";
 import ClientListPagination from "../components/client-list-pagination";
 import Select from "react-select";
+import EditUserModal from "../components/edit-client-list-user";
 
-const { actions, showList, getRmUsers, Validations } = ClientListCtrl
+const { actions, showList, getRmUsers, Validations, updateUser} = ClientListCtrl
 
 const ClientList = () => {
   const [users, setUsers] = useState([]);
@@ -36,10 +37,17 @@ const ClientList = () => {
   const [familyHeadUserid, setFamilyHeadUserid] = useState("")
   const [rmId, setRmId] = useState("");
   const [trigger, setTrigger] = useState(0);
-
   const [sortConfig, setSortConfig] = useState({ column: null, order: null });
-
-
+  const [isUserUpdate, setIsUserUpdate] = useState(false);
+  const [updateData, setUpdateData] = useState({
+    email: "",
+    add1: "",
+    add2: "",
+    add3: "",
+    mobile: "",
+    city: "",
+    pincode: ""
+  })
 
   const headerRef = useRef()
 
@@ -123,11 +131,12 @@ const ClientList = () => {
     initialLoad();
   };
 
-  const reloader = ()=> {
+  const reloader = () => {
     setAction("");
     setSelectedRows([]);
     setSelectAll(false);
     setTrackActive("");
+    setRm("")
     initialLoad();
   }
 
@@ -172,7 +181,7 @@ const ClientList = () => {
     if (Object.values(filters).every(value => value === "")) {
       ClientListCtrl.exportClientList(isAdmin)
     } else {
-      ExcelDownloader.ExportToExcel(users, "search")
+      ExcelDownloader.ExportToExcel(users, "search",excelColumnsOrder)
     }
   }
 
@@ -223,6 +232,37 @@ const ClientList = () => {
     setPage(1)
   }
 
+  const openUserUpdateModal = (initialData) => {
+    setIsUserUpdate(true);
+    setUpdateData(initialData)
+  }
+
+  const closeUserUpdateModal = () => {
+    setIsUserUpdate(false)
+    setUpdateData({
+      email: "",
+      add1: "",
+      add2: "",
+      add3: "",
+      mobile: "",
+      city: "",
+      pincode: ""
+    })
+  }
+
+  const submitEditForm = (form) => {
+    updateUser({
+      email: form.email,
+      add1: form.add1,
+      add2: form.add2,
+      add3: form.add3,
+      mobile: form.mobile,
+      userid: form.userid,
+      city:form.city,
+      pincode:form.pincode
+    },resetUsers)
+  }
+
 
 
 
@@ -238,6 +278,12 @@ const ClientList = () => {
         setShow={setProfileModal}
         data={profileData}
         show={profileModal}
+      />
+      <EditUserModal
+        handleClose={closeUserUpdateModal}
+        show={isUserUpdate}
+        handleSave={submitEditForm}
+        initialData={updateData}
       />
       <main id="main">
         <div className="content-wrapper">
@@ -274,8 +320,8 @@ const ClientList = () => {
 
                     <span>Selected count - <span className="fw-bold">{selectedRows.length}</span></span><br />
 
-                    {action && <><span>Action - <span className="fw-bold">{action.toUpperCase()}</span></span><br /></>}
-                    {mergingUser && <span> Selected user - <span className="fw-bold">{mergingUser.folioname}</span></span>}
+                    {/* {action && <><span>Action - <span className="fw-bold">{action.toUpperCase()}</span></span><br /></>}
+                    {mergingUser && <span> Selected user - <span className="fw-bold">{mergingUser.folioname}</span></span>} */}
 
                     <div className="col-12 table-shadow bg-white p-2">
 
@@ -394,6 +440,7 @@ const ClientList = () => {
                                         <td className="red-client fw-bold">
                                           {i + 1}.
                                         </td>
+                                        <td><FaEdit className="edit-icon" onClick={() => openUserUpdateModal(el)} /></td>
                                         {selected.includes("folioname") ? (
                                           <td className={el.active ? "link" : ""} onClick={() => {
                                             if (el.active) {
@@ -423,12 +470,29 @@ const ClientList = () => {
 
 
                                         {selected.includes("add1") ? (
-                                          <td>{el.add1}</td>
+                                          <td
+                                            title={el.add1}
+                                            style={{
+                                              maxWidth: 200,
+                                              whiteSpace: "nowrap",
+                                              overflow: "hidden",
+                                              textOverflow: "ellipsis"
+                                            }}
+                                          >
+                                            {el.add1}
+                                          </td>
                                         ) : null}
 
-                                        {selected.includes("gpan") ? (
-                                          <td>{el.gpan}</td>
+
+                                        {selected.includes("city") ? (
+                                          <td>{el.city}</td>
                                         ) : null}
+
+                                        {selected.includes("pincode") ? (
+                                          <td>{el.pincode}</td>
+                                        ) : null}
+
+
 
 
 
@@ -440,13 +504,11 @@ const ClientList = () => {
                                           <td>{el.email}</td>
                                         ) : null}
 
-                                        {selected.includes("city") ? (
-                                          <td>{el.city}</td>
+
+                                        {selected.includes("gpan") ? (
+                                          <td>{el.gpan}</td>
                                         ) : null}
 
-                                        {selected.includes("pincode") ? (
-                                          <td>{el.pincode}</td>
-                                        ) : null}
 
                                         {selected.includes("createdate") ? (
                                           <td>{new Date(el.createdate).toLocaleDateString("en-GB")}</td>
@@ -479,6 +541,7 @@ const ClientList = () => {
                                     <td className="red-client fw-bold">
                                       {i + 1}.
                                     </td>
+                                    <td><FaEdit className="edit-icon" onClick={() => openUserUpdateModal(el)} /></td>
                                     {selected.includes("folioname") ? (
                                       <td
                                         className={el.active ? "link" : ""}
@@ -512,13 +575,26 @@ const ClientList = () => {
                                     ) : null}
 
                                     {selected.includes("add1") ? (
-                                      <td>{el.add1}</td>
+                                      <td
+                                        title={el.add1}
+                                        style={{
+                                          maxWidth: 200,
+                                          whiteSpace: "nowrap",
+                                          overflow: "hidden",
+                                          textOverflow: "ellipsis"
+                                        }}
+                                      >
+                                        {el.add1}
+                                      </td>
                                     ) : null}
 
-                                    {selected.includes("gpan") ? (
-                                      <td>{el.gpan}</td>
+                                    {selected.includes("city") ? (
+                                      <td>{el.city}</td>
                                     ) : null}
 
+                                    {selected.includes("pincode") ? (
+                                      <td>{el.pincode}</td>
+                                    ) : null}
 
 
                                     {selected.includes("mobile") ? (
@@ -529,13 +605,10 @@ const ClientList = () => {
                                       <td>{el.email}</td>
                                     ) : null}
 
-                                    {selected.includes("city") ? (
-                                      <td>{el.city}</td>
+                                    {selected.includes("gpan") ? (
+                                      <td>{el.gpan}</td>
                                     ) : null}
 
-                                    {selected.includes("pincode") ? (
-                                      <td>{el.pincode}</td>
-                                    ) : null}
 
                                     {selected.includes("createdate") ? (
                                       <td>{new Date(el.createdate).toLocaleDateString("en-GB")}</td>
@@ -571,6 +644,7 @@ const ClientList = () => {
                                     <td className="red-client fw-bold">
                                       {i + 1}.
                                     </td>
+                                    <td><FaEdit className="edit-icon" onClick={() => openUserUpdateModal(el)} /></td>
                                     {selected.includes("folioname") ? (
                                       <td
                                         className={el.active ? "link" : ""}
@@ -605,12 +679,28 @@ const ClientList = () => {
 
 
                                     {selected.includes("add1") ? (
-                                      <td>{el.add1}</td>
+                                      <td
+                                        title={el.add1}
+                                        style={{
+                                          maxWidth: 200,
+                                          whiteSpace: "nowrap",
+                                          overflow: "hidden",
+                                          textOverflow: "ellipsis"
+                                        }}
+                                      >
+                                        {el.add1}
+                                      </td>
                                     ) : null}
 
-                                    {selected.includes("gpan") ? (
-                                      <td>{el.gpan}</td>
+
+                                    {selected.includes("city") ? (
+                                      <td>{el.city}</td>
                                     ) : null}
+
+                                    {selected.includes("pincode") ? (
+                                      <td>{el.pincode}</td>
+                                    ) : null}
+
 
 
 
@@ -622,13 +712,12 @@ const ClientList = () => {
                                       <td>{el.email}</td>
                                     ) : null}
 
-                                    {selected.includes("city") ? (
-                                      <td>{el.city}</td>
+
+                                    {selected.includes("gpan") ? (
+                                      <td>{el.gpan}</td>
                                     ) : null}
 
-                                    {selected.includes("pincode") ? (
-                                      <td>{el.pincode}</td>
-                                    ) : null}
+
 
                                     {selected.includes("createdate") ? (
                                       <td>{new Date(el.createdate).toLocaleDateString("en-GB")}</td>
