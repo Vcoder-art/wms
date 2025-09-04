@@ -2,22 +2,19 @@ import logo from "../assets/img/logo/logo.webp";
 import PortfolioChart from "./portfolio-chart";
 import { PortfolioReportCtrl, calculateMemberCagr, calculateGrandTotal } from "../portfolio-report";
 import { useEffect, useState } from "react"
-import { downloadPdf } from "../uploader/pdf-downloader";
 import FloatingDownloadButton from "../components/download-button";
+import { excelForPortfolio } from "../uploader/portfolio-summary-excel"
+
 
 function PortfolioPDF() {
 
     const [userList, setUserList] = useState([]);
     const [user, setUser] = useState(null)
-
     const headerDetails = []
-
-    const formatNum = (num) =>
-        num ? num.toLocaleString("en-IN", { maximumFractionDigits: 2 }) : "-";
-
+    const { grandTotal, percentages } = calculateGrandTotal(userList)
 
     useEffect(() => {
-        const data = JSON.parse(sessionStorage.getItem("pdfSummaryData"));
+        const data = getUserIds();
         if (data && data.userids.length > 0) {
             PortfolioReportCtrl.getUserPortfolio(data.userids, setUserList);
             setUser(data.user)
@@ -25,11 +22,115 @@ function PortfolioPDF() {
     }, []);
 
 
-    const { grandTotal, percentages } = calculateGrandTotal(userList)
+    const formatNum = (num) =>
+        num ? num.toLocaleString("en-IN", { maximumFractionDigits: 2 }) : "-";
 
-     
+
+    const getYesterday = () => {
+        const today = new Date();
+        const yesterday = new Date(today);
+        yesterday.setDate(today.getDate() - 1);
+        return yesterday.toLocaleDateString("en-GB");
+    };
+
+
+    const getUserIds = () => {
+        const data = JSON.parse(sessionStorage.getItem("pdfSummaryData"));
+        if (data && data.userids.length > 0) {
+            return data
+        } else {
+            return []
+        }
+    }
+
+
+    const exportExcel = () => {
+        const excelData = {
+            asondate: `Portfolio Valuation Report as on ${getYesterday()}`,
+            company: "BFC Capital Pvt Ltd",
+            grandTotal: {
+                ...grandTotal,
+                ...percentages
+            },
+            header: [
+                "SCHEME",
+                "FOLIO NO",
+                "BALANCE UNITS",
+                "PURCHASE VALUE",
+                "CURRENT NAV",
+                "CURRENT VALUE",
+                "GAIN",
+                "HOLDING DAYS",
+                "ABSOLUTE(%)",
+                "CAGR(%)"
+            ],
+            portfolioValue: userList.map(member => {
+                const { allTotals, debtTotals, equityTotals, goldTotals } = calculateMemberCagr(member)
+                const [name, pan] = member._id.split(":");
+                return {
+                    Debt: member.Debt.map(el => {
+                        return {
+                            scheme: el.scheme,
+                            folio: el.folio,
+                            unit: el.unit,
+                            purchase: el.purchase,
+                            cnav: el.cnav,
+                            currentValue: el.currentvalue,
+                            gain: el.currentvalue - el.purchase,
+                            days: Math.round(el.days),
+                            absolute: el.absolute,
+                            cagr: el.cagr
+                        }
+
+                    }),
+                    Equity: member.Equity.map(el => {
+                        return {
+                            scheme: el.scheme,
+                            folio: el.folio,
+                            unit: el.unit,
+                            purchase: el.purchase,
+                            cnav: el.cnav,
+                            currentValue: el.currentvalue,
+                            gain: el.currentvalue - el.purchase,
+                            days: Math.round(el.days),
+                            absolute: el.absolute,
+                            cagr: el.cagr
+                        }
+                    }),
+                    Gold: member.Gold.map(el => {
+                        return {
+                            scheme: el.scheme,
+                            folio: el.folio,
+                            unit: el.unit,
+                            purchase: el.purchase,
+                            cnav: el.cnav,
+                            currentValue: el.currentvalue,
+                            gain: el.currentvalue - el.purchase,
+                            days: Math.round(el.days),
+                            absolute: el.absolute,
+                            cagr: el.cagr
+                        }
+                    }),
+                    clientTotal: allTotals,
+                    name,
+                    pan,
+                    totaldebt: debtTotals,
+                    totalequity: equityTotals,
+                    totalgold: goldTotals
+                }
+            }),
+            owner: `Client: ${user.mappedname}`,
+            reportdate: `Report printed on: ${new Date().toLocaleDateString("en-GB")}`,
+            rm: `Relationship Manager: ${user.rm}`
+        }
+
+        excelForPortfolio(excelData, user.mappedname)
+    }
+
+
 
     return (
+
         <>
             <main id="main">
 
@@ -57,6 +158,7 @@ function PortfolioPDF() {
                                     <div className="">
                                         <h6>
                                             <b>Portfolio Valuation</b>
+                                            <div>As on {getYesterday()}</div>
                                         </h6>
                                         <p>{headerDetails.asondate}</p>
                                     </div>
@@ -431,10 +533,8 @@ function PortfolioPDF() {
                         </div>
                     </div>
                 </section>
-                <FloatingDownloadButton />
+                <FloatingDownloadButton exportExcel={exportExcel} />
             </main>
-
-
         </>
     );
 }

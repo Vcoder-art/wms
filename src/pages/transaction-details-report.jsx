@@ -52,6 +52,8 @@ const Transaction_Detail_Report = () => {
         ids: selectedRows,
         status: folioData.ACCORD_STATUS,
         rta: RTA,
+        folio:state.folio,
+        product:state.product,
         clientObject: state,
         init: () => {
           setSelectedRows([]);

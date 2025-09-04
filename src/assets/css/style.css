@@ -1227,22 +1227,12 @@ table.table td {
   background-color: #fafafa;
 }
 
-/* .custom-table tr {
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-} */
 
 .scroll_set_wms_bfc {
   overflow-x: scroll;
   width: 120%;
 }
 
-/* .custom-table tbody tr:hover {
-  transform: scale(1.02);
-  box-shadow: rgba(99, 99, 99, 0.2) 0px 2px 8px 0px;
-  z-index: 1;
-  position: relative;
-  font-weight: bolder;
-} */
 
 .icon_absoluteset {
   position: absolute;
@@ -1430,6 +1420,7 @@ table.table td {
 }
 
 /* ******************  pdf css *********************** */
+
 
 .custom-shodow {
   box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
@@ -1677,6 +1668,5 @@ b {
 .floating-btn:hover {
   background-color: #1e40af; /* darker blue */
 }
-
 
 /* ******************  pdf css ends here *********************** */

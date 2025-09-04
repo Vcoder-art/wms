@@ -358,6 +358,7 @@ export class ClientListCtrl {
     request.call({
       next: (res) => {
         Http.loader(false);
+        toast.success(res.data.msg)
         reset();
       },
       error: (error) => {

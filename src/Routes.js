@@ -34,7 +34,7 @@ import SideActions from "./pages/side-actions";
 import ProdigyProNewUser from "./pages/prodigy-pro-new-user";
 import PortfolioReport from "./pages/new-portfolio";
 import PortfolioSummary from "./pages/portfolio-summary"
-
+import ReportGenerator from "./pages/report-generator";
 
 const ApplicationRoutes = () => {
   return (
@@ -96,6 +96,7 @@ const ApplicationRoutes = () => {
       <Route element={<ProdigyProNewUser/>} path="/prodigy-pro-new-user" />
       <Route element={<PortfolioReport/>} path="/portfolio-report"/>
       <Route element={<PortfolioSummary/>} path="/portfolio-summary-pdf"/>
+      <Route element={<ReportGenerator/>} path="/reporter-generator" />
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );

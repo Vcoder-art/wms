@@ -1,7 +1,6 @@
 import ExcelJS from "exceljs"
 
 export const excelForPortfolio = async ({ data },ownerName) => {
-
     const workbook = new ExcelJS.Workbook()
     const worksheet = workbook.addWorksheet("sheet1")
 
@@ -40,9 +39,6 @@ export const excelForPortfolio = async ({ data },ownerName) => {
         worksheet.mergeCells(`${cellAddress}:${nextRowAddress}`);
 
     });
-
-
-
     worksheet.columns.forEach(column => {
         let maxLength = 15;  // Set a minimum width
         column.eachCell({ includeEmpty: true }, cell => {

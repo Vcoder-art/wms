@@ -35,7 +35,7 @@ export default function EditUserModal({ show, handleClose, initialData, handleSa
       handleSave(form);
       handleClose();
     }
-    
+
     setValidated(true);
   };
 
@@ -46,8 +46,12 @@ export default function EditUserModal({ show, handleClose, initialData, handleSa
       </Modal.Header>
       <Modal.Body>
         <Form noValidate validated={validated} onSubmit={handleSubmit}>
+
           {/* Email */}
           <Form.Group className="mb-2">
+            <Form.Label className="mb-1" style={{ fontSize: "0.8rem" }}>
+              Email
+            </Form.Label>
             <Form.Control
               required
               type="email"
@@ -62,8 +66,11 @@ export default function EditUserModal({ show, handleClose, initialData, handleSa
             </Form.Control.Feedback>
           </Form.Group>
 
-          {/* Address 1 (required) */}
+          {/* Address 1 */}
           <Form.Group className="mb-2">
+            <Form.Label className="mb-1" style={{ fontSize: "0.8rem" }}>
+              Address 1
+            </Form.Label>
             <Form.Control
               required
               type="text"
@@ -78,8 +85,11 @@ export default function EditUserModal({ show, handleClose, initialData, handleSa
             </Form.Control.Feedback>
           </Form.Group>
 
-          {/* Address 2 (optional) */}
+          {/* Address 2 */}
           <Form.Group className="mb-2">
+            <Form.Label className="mb-1" style={{ fontSize: "0.8rem" }}>
+              Address 2
+            </Form.Label>
             <Form.Control
               type="text"
               name="add2"
@@ -90,8 +100,11 @@ export default function EditUserModal({ show, handleClose, initialData, handleSa
             />
           </Form.Group>
 
-          {/* Address 3 (optional) */}
+          {/* Address 3 */}
           <Form.Group className="mb-2">
+            <Form.Label className="mb-1" style={{ fontSize: "0.8rem" }}>
+              Address 3
+            </Form.Label>
             <Form.Control
               type="text"
               name="add3"
@@ -104,6 +117,9 @@ export default function EditUserModal({ show, handleClose, initialData, handleSa
 
           {/* Mobile */}
           <Form.Group className="mb-2">
+            <Form.Label className="mb-1" style={{ fontSize: "0.8rem" }}>
+              Mobile
+            </Form.Label>
             <Form.Control
               required
               type="tel"
@@ -112,15 +128,18 @@ export default function EditUserModal({ show, handleClose, initialData, handleSa
               value={form.mobile}
               onChange={handleChange}
               size="sm"
-              pattern="^\+91\d{10}$"
+              pattern="^\d{10}$"
             />
             <Form.Control.Feedback type="invalid">
-              Please enter a valid Indian mobile number (e.g. +919876543210).
+              Please enter a valid Indian mobile number (e.g. 9876543210).
             </Form.Control.Feedback>
           </Form.Group>
 
           {/* City */}
           <Form.Group className="mb-2">
+            <Form.Label className="mb-1" style={{ fontSize: "0.8rem" }}>
+              City
+            </Form.Label>
             <Form.Control
               required
               type="text"
@@ -137,6 +156,9 @@ export default function EditUserModal({ show, handleClose, initialData, handleSa
 
           {/* Pincode */}
           <Form.Group className="mb-2">
+            <Form.Label className="mb-1" style={{ fontSize: "0.8rem" }}>
+              Pincode
+            </Form.Label>
             <Form.Control
               required
               type="text"
@@ -163,5 +185,6 @@ export default function EditUserModal({ show, handleClose, initialData, handleSa
         </Form>
       </Modal.Body>
     </Modal>
+
   );
 }

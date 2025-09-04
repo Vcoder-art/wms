@@ -4,6 +4,7 @@ import { ClientListCtrl } from "../client-list/client-list";
 import { useEffect, useState } from "react";
 
 function ProfileDetails({ show, setShow, data }) {
+
   const handleClose = () => setShow(false);
   const [userDetails, setUserDetails] = useState(null);
 
@@ -18,7 +19,7 @@ function ProfileDetails({ show, setShow, data }) {
     window.open(url, "_blank");
   };
 
-  const getUserIds = ()=>{
+  const getUserIds = () => {
     let userIds = [];
 
     if (data.userid) {
@@ -37,14 +38,13 @@ function ProfileDetails({ show, setShow, data }) {
   }
 
   const openPdfSummary = (url) => {
-      const pdfSummaryData = {
-        userids:getUserIds(),
-        user: userDetails
-      }
-      sessionStorage.setItem("pdfSummaryData", JSON.stringify(pdfSummaryData));
-      window.open(url, "_blank");
+    const pdfSummaryData = {
+      userids: getUserIds(),
+      user: userDetails
+    }
+    sessionStorage.setItem("pdfSummaryData", JSON.stringify(pdfSummaryData));
+    window.open(url, "_blank");
   }
-
 
   const renderLoader = () => (
     <div className="row">
@@ -79,6 +79,7 @@ function ProfileDetails({ show, setShow, data }) {
     </div>
   );
 
+
   const renderProfileDetails = () => (
     <div className="row">
       <div className="col-4 profile">
@@ -91,7 +92,7 @@ function ProfileDetails({ show, setShow, data }) {
           <div className="profile-details mb-2">
             <span className="d-block profile-heading">Broker - BFC Capital Pvt Ltd.</span>
             <span className="d-block profile-values">operations@bfccapital.com</span>
-            <span className="d-block profile-values">9506475474</span>
+            <span className="d-block profile-values">9506031502</span>
             <hr />
             <span className="d-block profile-heading">RM - {userDetails.rm}</span>
             <span className="d-block profile-values">{userDetails.rm_email}</span>
@@ -127,18 +128,18 @@ function ProfileDetails({ show, setShow, data }) {
           </div>
         </div>
 
-        <div className="mt-4 d-flex gap-2">
-          <button className="btn btn-primary btn-sm" onClick={() => openInNewTab("/folio-list")}>
+        <div className="mt-4 row">
+          <button className="btn btn-primary btn-sm col-md-3" onClick={() => openInNewTab("/folio-list")}>
             Folio List
           </button>
-          <button className="btn btn-primary btn-sm" onClick={() => getPortfolio("/portfolio-report")}>
+          <button className="btn btn-primary btn-sm col-md-3" onClick={() => getPortfolio("/portfolio-report")}>
             Portfolio
           </button>
-          <button className="btn btn-primary btn-sm" onClick={() => openInNewTab("/transaction")}>
+          <button className="btn btn-primary btn-sm col-md-3" onClick={() => openInNewTab("/transaction")}>
             Transaction
           </button>
-          <button className="btn btn-primary btn-sm" onClick={() => openPdfSummary("/portfolio-summary-pdf")}>
-            Open PDF
+          <button className="btn btn-primary btn-sm col-md-4" onClick={() => openPdfSummary("/portfolio-summary-pdf")}>
+            Generate Report
           </button>
         </div>
       </div>
