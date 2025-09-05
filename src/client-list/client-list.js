@@ -354,15 +354,15 @@ export class ClientListCtrl {
     const request = http.post(Http.apis.updateClientlistDetail);
     request.setBody(body);
 
-    Http.loader(true);
+    // Http.loader(true);
     request.call({
       next: (res) => {
-        Http.loader(false);
+        // Http.loader(false);
         toast.success(res.data.msg)
-        reset();
+        reset(body);
       },
       error: (error) => {
-        Http.loader(false);
+        // Http.loader(false);
         toast.error("Failed to update user.");
       },
     });

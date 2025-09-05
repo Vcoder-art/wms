@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { FaDatabase, FaEdit } from "react-icons/fa";
 import "react-tabs/style/react-tabs.css";
-import { ClientListCtrl ,excelColumnsOrder} from "../client-list/client-list";
+import { ClientListCtrl, excelColumnsOrder } from "../client-list/client-list";
 import { ExcelDownloader } from "../uploader/excel-downloader";
 import DataNotFound from "../components/data-not-found";
 import CheckboxModal from "../components/list-model";
@@ -14,7 +14,7 @@ import ClientListPagination from "../components/client-list-pagination";
 import Select from "react-select";
 import EditUserModal from "../components/edit-client-list-user";
 
-const { actions, showList, getRmUsers, Validations, updateUser} = ClientListCtrl
+const { actions, showList, getRmUsers, Validations, updateUser } = ClientListCtrl
 
 const ClientList = () => {
   const [users, setUsers] = useState([]);
@@ -181,7 +181,7 @@ const ClientList = () => {
     if (Object.values(filters).every(value => value === "")) {
       ClientListCtrl.exportClientList(isAdmin)
     } else {
-      ExcelDownloader.ExportToExcel(users, "search",excelColumnsOrder)
+      ExcelDownloader.ExportToExcel(users, "search", excelColumnsOrder)
     }
   }
 
@@ -258,12 +258,24 @@ const ClientList = () => {
       add3: form.add3,
       mobile: form.mobile,
       userid: form.userid,
-      city:form.city,
-      pincode:form.pincode
-    },resetUsers)
+      city: form.city,
+      pincode: form.pincode
+    }, resetUpdatedObjects)
   }
 
-
+  const resetUpdatedObjects = (form) => {
+    const user = users.find((el) => el.userid === form.userid)
+    if (user) {
+      user.email = form.email;
+      user.add1 = form.add1;
+      user.add2 = form.add2;
+      user.add3 = form.add3;
+      user.mobile = form.mobile;
+      user.city = form.city;
+      user.pincode = form.pincode;
+      setUsers([...users])
+    }
+  }
 
 
   return (
@@ -440,7 +452,7 @@ const ClientList = () => {
                                         <td className="red-client fw-bold">
                                           {i + 1}.
                                         </td>
-                                        <td><FaEdit className="edit-icon" onClick={() => openUserUpdateModal(el)} /></td>
+                                        <td><FaEdit className="opacity-25" /></td>
                                         {selected.includes("folioname") ? (
                                           <td className={el.active ? "link" : ""} onClick={() => {
                                             if (el.active) {
@@ -644,7 +656,7 @@ const ClientList = () => {
                                     <td className="red-client fw-bold">
                                       {i + 1}.
                                     </td>
-                                    <td><FaEdit className="edit-icon" onClick={() => openUserUpdateModal(el)} /></td>
+                                    <td> <FaEdit className="opacity-25" /></td>
                                     {selected.includes("folioname") ? (
                                       <td
                                         className={el.active ? "link" : ""}

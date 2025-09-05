@@ -317,6 +317,16 @@ const Sidebar = () => {
             </NavLink>
           </li>
 
+
+          <li className="nav-item">
+            <NavLink to="/email-scheduler" className="d-flex nav-link-c">
+              <span className="menu-icon">
+                <FaUser />
+              </span>
+              <span className="menu-title">Email Scheduler</span>
+            </NavLink>
+          </li>
+
           <li className="nav-item">
             <NavLink to="/rm-mapping" className="d-flex nav-link-c">
               <span className="menu-icon">

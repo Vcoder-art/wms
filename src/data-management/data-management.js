@@ -147,6 +147,7 @@ export class DataManagement {
     setClientDetails
   ) {
     const request = http.post(Http.apis.syncSingleScheme);
+   
     request.setBody({
       folio: user.FOLIO,
       productcode: user.PRODCODE,
@@ -156,6 +157,8 @@ export class DataManagement {
       pan: user.PAN,
       ACCORD_STATUS: user.STATUS,
       ACCORD_SCHEMECODE: user.SCHEMECODE,
+      jointpan1 : user.JOINT1_PAN,
+      jointpan2 : user.JOINT2_PAN
     });
 
     Http.loader(true);

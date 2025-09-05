@@ -27,6 +27,7 @@
     "react-hot-toast": "^2.4.1",
     "react-icons": "^4.7.1",
     "react-loader-spinner": "^6.1.6",
+    "react-loading-skeleton": "^3.5.0",
     "react-multi-select-component": "^4.3.4",
     "react-router-dom": "^6.8.1",
     "react-scripts": "5.0.1",
