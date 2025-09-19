@@ -12,7 +12,8 @@ export default function EditUserModal({ show, handleClose, initialData, handleSa
     add3: "",
     mobile: "",
     city: "",
-    pincode: ""
+    pincode: "",
+    dob:""
   });
 
   const [validated, setValidated] = useState(false);
@@ -89,6 +90,30 @@ export default function EditUserModal({ show, handleClose, initialData, handleSa
                 Please provide a valid email.
               </Form.Control.Feedback>
             </Form.Group>
+
+            {/* Email */}
+            <Form.Group className="mb-2">
+              <Form.Label className="mb-1" style={{ fontSize: "0.8rem" }}>
+                DOB
+              </Form.Label>
+              <Form.Control
+                required
+                type="date"
+                name="dob"
+                placeholder="DOB"
+                value={form.dob ? new Date(form.dob).toISOString().split("T")[0] : ""}
+                onChange={handleChange}
+                size="sm"
+              />
+
+              <Form.Control.Feedback type="invalid">
+                Please provide a valid DOB.
+              </Form.Control.Feedback>
+            </Form.Group>
+
+
+
+
 
             {/* Address 1 */}
             <Form.Group className="mb-2">

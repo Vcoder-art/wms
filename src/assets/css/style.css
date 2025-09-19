@@ -1227,12 +1227,10 @@ table.table td {
   background-color: #fafafa;
 }
 
-
 .scroll_set_wms_bfc {
   overflow-x: scroll;
   width: 120%;
 }
-
 
 .icon_absoluteset {
   position: absolute;
@@ -1421,233 +1419,6 @@ table.table td {
 
 /* ******************  pdf css *********************** */
 
-
-.custom-shodow {
-  box-shadow: rgba(0, 0, 0, 0.02) 0px 1px 3px 0px,
-    rgba(27, 31, 35, 0.15) 0px 0px 0px 1px;
-  padding: 30px;
-  border-radius: 8px;
-  background-color: #fff;
-  margin-bottom: 4em;
-}
-
-.bg-color {
-  background: #f06d70;
-  margin: 20px 0;
-}
-.heading h2 {
-  margin-top: 0px;
-  margin-bottom: 0px;
-  font-size: 24px;
-  padding: 8px 0;
-  color: #000;
-}
-.pt-30 {
-  padding-top: 30px;
-}
-.pb-20 {
-  padding-bottom: 20px;
-}
-.pl-12 {
-  padding-left: 12px !important;
-}
-
-.btn {
-  padding: 10px 40px;
-  font-size: 14px;
-  font-weight: 600;
-  border-radius: 16px;
-  background: #f06d70;
-  box-shadow: rgb(0 0 0 / 35%) 0px 5px 15px;
-  border: none;
-  color: #fff;
-}
-.btn.focus,
-.btn:focus,
-.btn:hover {
-  color: #fff !important;
-  text-decoration: none;
-  box-shadow: rgb(0 0 0 / 35%) 0px 5px 15px !important;
-}
-@media only screen and (max-width: 768px) {
-  .personalHeading {
-    color: red;
-    font-size: 18px !important;
-  }
-  .fs-12 {
-    font-size: 12px !important;
-  }
-  /* .center {
-    position: inherit;
-    top: 0;
-    left: 0;
-    transform: translate(0%, 0%);
-    } */
-}
-.wd-352 {
-  width: 352px;
-  font-size: 17px;
-}
-.wd-230 {
-  width: 250px;
-  font-size: 17px;
-}
-.d-justify {
-  display: flex;
-  justify-content: space-between;
-}
-.wd-100 {
-  width: 100px;
-  font-weight: 600;
-}
-.bb-0 {
-  border-bottom: 0px solid #000 !important;
-}
-.review {
-  background: #f06d70;
-  padding: 20px;
-  border-radius: 8px;
-}
-.review table {
-  color: #fff !important;
-}
-.review-2 {
-  background: #fff;
-  padding: 20px;
-  border-radius: 8px;
-}
-.review-2 table {
-  color: #000 !important;
-}
-.bold {
-  font-weight: bold;
-}
-.wd-254 {
-  width: 254px;
-}
-.line-border {
-  border: 2px solid #de7072;
-  border-style: dotted;
-  border-radius: 12px;
-  padding: 32px 32px 32px 32px;
-}
-.table-bordered td,
-.table-bordered th {
-  border-bottom: 1px solid #000;
-}
-.table-striped tbody th {
-  /* background-color: #ffe4cf; */
-  color: #cf3031;
-}
-.sign p {
-  font-size: 12px;
-  font-weight: 500;
-  margin-bottom: 0;
-}
-.table-striped tbody tr:nth-of-type(odd) {
-  background-color: transparent;
-}
-.mx-wd-80 {
-  max-width: 80% !important;
-}
-.fs-12 {
-  font-size: 12px;
-}
-.mx-wd-40 {
-  max-width: 40px;
-  padding-right: 12px;
-}
-.table td,
-.table th {
-  padding: 0.35rem;
-  text-align: center;
-  font-size: 14px;
-}
-.letter {
-  letter-spacing: 0.6px;
-}
-.mx-20 {
-  max-width: 22em;
-}
-li {
-  text-align: justify;
-}
-.left-add div {
-  font-size: 14px;
-}
-.total th,
-.text-blue {
-  color: #3e4095 !important;
-}
-th {
-  font-weight: 600 !important;
-}
-b {
-  font-weight: 600 !important;
-}
-.row {
-  display: -ms-flexbox;
-  display: flex;
-  -ms-flex-wrap: wrap;
-  flex-wrap: wrap;
-  margin-right: -15px;
-  margin-left: -15px;
-}
-.col-md-5 {
-  -ms-flex: 0 0 41.666667%;
-  flex: 0 0 41.666667%;
-  max-width: 41.666667%;
-}
-.col-md-4 {
-  -ms-flex: 0 0 33.333333%;
-  flex: 0 0 33.333333%;
-  max-width: 33.333333%;
-}
-.col-md-3 {
-  -ms-flex: 0 0 25%;
-  flex: 0 0 25%;
-  max-width: 25%;
-}
-.text-black {
-  color: #000 !important;
-}
-.mutual .name {
-  font-size: 15px;
-  font-weight: 500 !important;
-}
-.mutual th {
-  font-size: 14px;
-}
-.footer-h p {
-  font-size: 14px;
-  text-align: justify;
-  margin-bottom: 0px;
-}
-.box-1,
-.box-2,
-.box-3,
-.box-4 {
-  width: 30px;
-  height: 10px;
-
-  content: "";
-  margin-top: 8px;
-  position: absolute;
-}
-.box-1 {
-  background: #4f46e5;
-}
-.box-2 {
-  background: rgb(34, 197, 94);
-}
-.box-3 {
-  background: rgb(245, 158, 11);
-}
-.box-4 {
-  background: rgb(245, 158, 11);
-}
-
-
 .floating-btn {
   position: fixed;
   bottom: 20px;
@@ -1670,3 +1441,24 @@ b {
 }
 
 /* ******************  pdf css ends here *********************** */
+.wms-summry-bg {
+  margin-top:100px !important;
+  box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+}
+.wms-summry-pdf-202 th {
+  font-weight: 600 !important;
+}
+
+.wms-summry-pdf-202 .table-striped tbody th {
+  /* background-color: #ffe4cf; */
+  color: #cf3031;
+}
+
+.wms-summry-pdf-202 .total th,
+.text-blue {
+  color: #3e4095 !important;
+}
+.wms-summry-pdf-202 td {
+  color: #000000;
+  /* font-weight: 500; */
+}

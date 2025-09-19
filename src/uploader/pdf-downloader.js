@@ -4,33 +4,58 @@ import html2canvas from "html2canvas";
 export async function downloadPdf(elementId, fileName) {
   const element = document.getElementById(elementId);
 
-  // Smaller scale reduces image size but still good quality
-  const canvas = await html2canvas(element, { scale: 1.5 });
+  // Higher scale = sharper text, but bigger canvas
+  const canvas = await html2canvas(element, { scale: 2, useCORS: true });
 
-  const imgData = canvas.toDataURL("image/jpeg", 0.8); // JPEG + compression
   const pdf = new jsPDF("p", "mm", "a4");
-
   const pageWidth = pdf.internal.pageSize.getWidth();
   const pageHeight = pdf.internal.pageSize.getHeight();
 
-  // Dimensions in PDF for image
   const imgWidth = pageWidth;
   const imgHeight = (canvas.height * imgWidth) / canvas.width;
 
   let heightLeft = imgHeight;
   let position = 0;
 
-  // Add first page
-  pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight);
-  heightLeft -= pageHeight;
+  // Temp canvas for slicing
+  const pageCanvas = document.createElement("canvas");
+  const pageCtx = pageCanvas.getContext("2d");
 
-  // Add remaining pages
+  // Height of one PDF page in canvas pixels
+  const pageCanvasHeight = (canvas.width * pageHeight) / pageWidth;
+  pageCanvas.width = canvas.width;
+  pageCanvas.height = pageCanvasHeight;
+
   while (heightLeft > 0) {
-    position = heightLeft - imgHeight;
-    pdf.addPage();
-    pdf.addImage(imgData, "JPEG", 0, position, imgWidth, imgHeight);
+    // Clear before reusing canvas
+    pageCtx.clearRect(0, 0, pageCanvas.width, pageCanvas.height);
+
+    // Copy slice of original canvas
+    pageCtx.drawImage(
+      canvas,
+      0,
+      position,
+      canvas.width,
+      pageCanvasHeight,
+      0,
+      0,
+      pageCanvas.width,
+      pageCanvas.height
+    );
+
+    // Convert slice → JPEG (smaller size than PNG)
+    const imgData = pageCanvas.toDataURL("image/jpeg", 0.85);
+
+    // Add to PDF
+    pdf.addImage(imgData, "JPEG", 0, 0, pageWidth, pageHeight);
+
     heightLeft -= pageHeight;
+    position += pageCanvasHeight;
+
+    if (heightLeft > 0) pdf.addPage();
   }
 
   pdf.save(`${fileName}.pdf`);
 }
+
+

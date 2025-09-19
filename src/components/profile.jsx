@@ -21,7 +21,7 @@ function ProfileDetails({ show, setShow, data }) {
 
   const getUserIds = () => {
     let userIds = [];
-
+    
     if (data.userid) {
       userIds.push(data.userid);
 
@@ -33,18 +33,14 @@ function ProfileDetails({ show, setShow, data }) {
   }
 
   const getPortfolio = (url) => {
-    sessionStorage.setItem("portfolioIds", JSON.stringify(getUserIds()));
-    window.open(url, "_blank");
-  }
-
-  const openPdfSummary = (url) => {
-    const pdfSummaryData = {
+    const portfolioData = {
       userids: getUserIds(),
       user: userDetails
     }
-    sessionStorage.setItem("pdfSummaryData", JSON.stringify(pdfSummaryData));
+    sessionStorage.setItem("portfolioIds", JSON.stringify(portfolioData));
     window.open(url, "_blank");
   }
+
 
   const renderLoader = () => (
     <div className="row">
@@ -112,7 +108,7 @@ function ProfileDetails({ show, setShow, data }) {
                 {userDetails.add2}<br />
                 {userDetails.add3}
               </div>],
-              ["Date of Birth", userDetails.dob],
+              ["Date of Birth", userDetails.dob ? new Date(userDetails.dob).toLocaleDateString("en-GB") : ""],
               ["Anniversary Date", userDetails.anniversary],
               ["AUM", userDetails.aum.toString()],
               ["Created Date", new Date(userDetails.createdate).toLocaleDateString("en-GB")],
@@ -137,9 +133,6 @@ function ProfileDetails({ show, setShow, data }) {
           </button>
           <button className="btn btn-primary btn-sm col-md-3" onClick={() => openInNewTab("/transaction")}>
             Transaction
-          </button>
-          <button className="btn btn-primary btn-sm col-md-4" onClick={() => openPdfSummary("/portfolio-summary-pdf")}>
-            Generate Report
           </button>
         </div>
       </div>

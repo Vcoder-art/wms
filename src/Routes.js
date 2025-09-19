@@ -35,6 +35,8 @@ import ProdigyProNewUser from "./pages/prodigy-pro-new-user";
 import PortfolioReport from "./pages/new-portfolio";
 import PortfolioSummary from "./pages/portfolio-summary"
 import ReportGenerator from "./pages/report-generator";
+import EmailTemplates from "./pages/email-templates"
+import TemplateEditor from "./pages/editor-page";
 
 const ApplicationRoutes = () => {
   return (
@@ -97,6 +99,8 @@ const ApplicationRoutes = () => {
       <Route element={<PortfolioReport/>} path="/portfolio-report"/>
       <Route element={<PortfolioSummary/>} path="/portfolio-summary-pdf"/>
       <Route element={<ReportGenerator/>} path="/reporter-generator" />
+      <Route element={<EmailTemplates/>}  path="/email-templates"/>
+      <Route element={<TemplateEditor/>} path="/edit-or-create-template/:id"/>
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );

@@ -3,25 +3,25 @@ import { Http, http } from "../http";
 import { ExcelDownloader } from "../uploader/excel-downloader";
 
 export const excelColumnsOrder = [
-          "folioname",
-          "mappedname",
-          "pan",
-          "add1",
-          "add2",
-          "add3",
-          "city",
-          "pincode",
-          "email",
-          "mobile",
-          "gpan",
-          "rm",
-          "rmid",
-          "familyhead",
-          "active",
-          "admin",
-          "aum",
-          "createdate"
-        ]
+  "folioname",
+  "mappedname",
+  "pan",
+  "add1",
+  "add2",
+  "add3",
+  "city",
+  "pincode",
+  "email",
+  "mobile",
+  "gpan",
+  "rm",
+  "rmid",
+  "familyhead",
+  "active",
+  "admin",
+  "aum",
+  "createdate",
+];
 
 export class ClientListCtrl {
   static showList = [
@@ -38,6 +38,7 @@ export class ClientListCtrl {
     { label: "City", value: "city" },
     { label: "picode", value: "pincode" },
     { label: "AUM", value: "aum" },
+    { label: "DOB", value: "dob" },
   ];
 
   static actions = {
@@ -106,13 +107,42 @@ export class ClientListCtrl {
     });
   }
 
-  static exportClientList(isAdmin) {
+  static exportClientList(
+    isAdmin,
+    sortConfig = {
+      column: null,
+      order: null,
+    },
+    filters = {
+      folioname: "",
+      pan: "",
+      address: "",
+      gpan: "",
+      userid: "",
+      rm: "",
+      familyHead: "",
+      mobile: "",
+      email: "",
+      city: "",
+      pincode: "",
+      aum: "",
+    }
+  ) {
     const request = http.post(Http.apis.exportList);
-    request.setBody({ isAdmin });
+    request.setBody({
+      isAdmin,
+      filters,
+      orderBy: sortConfig.column,
+      order: sortConfig.order,
+    });
     Http.loader(true);
     request.call({
       next: (res) => {
-        ExcelDownloader.ExportToExcel(res.data.data.userList, "data", excelColumnsOrder);
+        ExcelDownloader.ExportToExcel(
+          res.data.data.userList,
+          "data",
+          excelColumnsOrder
+        );
         Http.loader(false);
       },
       error: (err) => {
@@ -358,7 +388,7 @@ export class ClientListCtrl {
     request.call({
       next: (res) => {
         // Http.loader(false);
-        toast.success(res.data.msg)
+        toast.success(res.data.msg);
         reset(body);
       },
       error: (error) => {

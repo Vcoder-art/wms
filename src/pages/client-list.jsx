@@ -46,7 +46,8 @@ const ClientList = () => {
     add3: "",
     mobile: "",
     city: "",
-    pincode: ""
+    pincode: "",
+    dob: ""
   })
 
   const headerRef = useRef()
@@ -179,9 +180,9 @@ const ClientList = () => {
 
   const exportExcel = () => {
     if (Object.values(filters).every(value => value === "")) {
-      ClientListCtrl.exportClientList(isAdmin)
+      ClientListCtrl.exportClientList(isAdmin, sortConfig)
     } else {
-      ExcelDownloader.ExportToExcel(users, "search", excelColumnsOrder)
+      ClientListCtrl.exportClientList(isAdmin, sortConfig, filters)
     }
   }
 
@@ -246,7 +247,8 @@ const ClientList = () => {
       add3: "",
       mobile: "",
       city: "",
-      pincode: ""
+      pincode: "",
+      dob: ""
     })
   }
 
@@ -259,7 +261,8 @@ const ClientList = () => {
       mobile: form.mobile,
       userid: form.userid,
       city: form.city,
-      pincode: form.pincode
+      pincode: form.pincode,
+      dob: new Date(form.dob).toISOString()
     }, resetUpdatedObjects)
   }
 
@@ -273,7 +276,20 @@ const ClientList = () => {
       user.mobile = form.mobile;
       user.city = form.city;
       user.pincode = form.pincode;
+      user.dob= new Date(form.dob).toISOString()
       setUsers([...users])
+    }
+  }
+
+  const parseDate = (date) => {
+
+    if (date) {
+      try {
+        const formatted = new Date(date).toLocaleDateString("en-GB");
+        return formatted;
+      } catch (Err) {
+        return date
+      }
     }
   }
 
@@ -521,6 +537,10 @@ const ClientList = () => {
                                           <td>{el.gpan}</td>
                                         ) : null}
 
+                                        {selected.includes("dob") ? (
+                                          <td>{parseDate(el.dob)}</td>
+                                        ) : null}
+
 
                                         {selected.includes("createdate") ? (
                                           <td>{new Date(el.createdate).toLocaleDateString("en-GB")}</td>
@@ -619,6 +639,10 @@ const ClientList = () => {
 
                                     {selected.includes("gpan") ? (
                                       <td>{el.gpan}</td>
+                                    ) : null}
+
+                                    {selected.includes("dob") ? (
+                                      <td>{parseDate(el.dob)}</td>
                                     ) : null}
 
 
@@ -729,6 +753,9 @@ const ClientList = () => {
                                       <td>{el.gpan}</td>
                                     ) : null}
 
+                                    {selected.includes("dob") ? (
+                                      <td>{parseDate(el.dob)}</td>
+                                    ) : null}
 
 
                                     {selected.includes("createdate") ? (

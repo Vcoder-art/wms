@@ -91,7 +91,11 @@ function setApis() {
     removeSlashFromFolio: "/datamanage/remove-slash-from-folio",
     prodigyProNewUser: "/users/get-new-prodigypro-userlist",
     getUserPortfolio:"/portfolio/portfolio-from-clientlist",
-    updateClientlistDetail:"/users/update-clientlist-detail"
+    updateClientlistDetail:"/users/update-clientlist-detail",
+    createEmailTemplate:"/scheduler/create-template",
+    detailEmailTemplate:"/scheduler/show-template",
+    emailTemplateList:"/scheduler/list-template",
+    updateEmailTemplate:"/scheduler/update-template"
   });
 }
 setApis();

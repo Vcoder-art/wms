@@ -37,7 +37,7 @@ export const data = {
       width: 270,
     },
     {
-      label: "KYC",
+      label: "UCC",
       field: "kycJSX",
       sort: "asc",
       width: 270,

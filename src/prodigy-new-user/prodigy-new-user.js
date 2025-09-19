@@ -26,7 +26,7 @@ export class ProdigyUser {
         setUsers(
           res.data.data.userList.map((el,i) => {
             el.sno=i+1
-            el.kycJSX = el.doneKYC ? (
+            el.kycJSX = el.nomination && el.isVerified ? (
               <span className="text-success">Yes</span>
             ) : (
               <span className="text-danger">No</span>

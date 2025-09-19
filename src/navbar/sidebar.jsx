@@ -146,14 +146,14 @@ const Sidebar = () => {
             </NavLink>
           </li>
 
-          <li className="nav-item">
+          {/* <li className="nav-item">
             <NavLink to="/folio-details" className="d-flex nav-link-c">
               <span className="menu-icon">
                 <BiDetail />
               </span>
               <span className="menu-title">Folio Details</span>
             </NavLink>
-          </li>
+          </li> */}
           <li className="nav-item">
             <NavLink to="/portfolio" className="d-flex nav-link-c">
               <span className="menu-icon">
@@ -290,14 +290,14 @@ const Sidebar = () => {
             </ul>
           </li>
 
-          <li className="nav-item">
+          {/* <li className="nav-item">
             <NavLink to="/user" className="d-flex nav-link-c">
               <span className="menu-icon">
                 <FaUser />
               </span>
               <span className="menu-title">Prodigy-Pro User</span>
             </NavLink>
-          </li>
+          </li> */}
 
           <li className="nav-item">
             <NavLink to="/prodigy-pro-new-user" className="d-flex nav-link-c">
@@ -319,7 +319,7 @@ const Sidebar = () => {
 
 
           <li className="nav-item">
-            <NavLink to="/email-scheduler" className="d-flex nav-link-c">
+            <NavLink to="/email-templates" className="d-flex nav-link-c">
               <span className="menu-icon">
                 <FaUser />
               </span>
@@ -327,14 +327,14 @@ const Sidebar = () => {
             </NavLink>
           </li>
 
-          <li className="nav-item">
+          {/* <li className="nav-item">
             <NavLink to="/rm-mapping" className="d-flex nav-link-c">
               <span className="menu-icon">
                 <FaUser />
               </span>
               <span className="menu-title">RM Mapping</span>
             </NavLink>
-          </li>
+          </li> */}
 
           <li className="nav-item">
             <NavLink to="/create-rm" className="d-flex nav-link-c">

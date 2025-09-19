@@ -5,7 +5,7 @@ import { FoliolistCtrl } from "../folio_list";
 import { MdSavings } from "react-icons/md";
 import { Button } from "react-bootstrap";
 import { ExcelDownloader } from "../uploader/excel-downloader";
-import {DataManagement} from "../data-management"
+import { DataManagement } from "../data-management"
 import DetailsPopup from "../components/details";
 
 
@@ -18,7 +18,7 @@ function FolioList() {
 
 
     useEffect(() => {
-        FoliolistCtrl.getFolioList({ userid: parseInt(userid) }, (newData) => setUserData({ ...userData, rows: newData }),getFullFolioDetails)
+        FoliolistCtrl.getFolioList({ userid: parseInt(userid) }, (newData) => setUserData({ ...userData, rows: newData }), getFullFolioDetails)
     }, [])
 
     const getFullFolioDetails = (el) => {
@@ -27,6 +27,63 @@ function FolioList() {
         el.PRODCODE = el.product;
         DataManagement.getFullFolioDetails(el, setFullFolioDetails, setPopup);
     };
+
+    const downloadExcel = () => {
+        let newCloned = JSON.parse(JSON.stringify(userData.rows))
+        newCloned.forEach((el) => {
+            el.folio = el.folio.props.children
+            el.aum = el.amount
+            delete el.amount;
+            delete el.serialNumber;
+            delete el.show
+        })
+        ExcelDownloader.ExportToExcel(newCloned, "foliolist", [
+            "folioname",
+            "mappedname",
+            "pan",
+            "folio",
+            "product",
+            "scheme",
+            "unit",
+            "aum",
+            "email",
+            "mobile",
+            "dob",
+            "modeofhold",
+            "status",
+            "add1",
+            "add2",
+            "add3",
+            "pincode",
+            "city",
+            "state",
+            "country",
+            "bank",
+            "account",
+            "account_type",
+            "ifsc",
+            "badd1",
+            "badd2",
+            "badd3",
+            "bcity",
+            "jtname1",
+            "jtpan1",
+            "jtname2",
+            "jtpan2",
+            "gname",
+            "gpan",
+            "nominee1",
+            "nominee1_rel",
+            "nominee2",
+            "nominee2_rel",
+            "nominee3",
+            "nominee3_rel",
+            "occupation",
+            "rm",
+            "rmid"
+        ])
+
+    }
 
 
     return <main id="main">
@@ -56,7 +113,10 @@ function FolioList() {
             </div>
             <div className="row justify-content-center mt-5">
                 <div className="col-12">
-                    <Button variant="primary" className="set-padding-font" disabled={userData.rows.length < 1} onClick={() => ExcelDownloader.ExportToExcel(userData.rows, "foliolist")}>export excel</Button>
+                    <Button variant="primary"
+                        className="set-padding-font"
+                        disabled={userData.rows.length < 1}
+                        onClick={downloadExcel}>export excel</Button>
                 </div>
                 <div className="col-12 ">
                     <div className="row justify-content-center">

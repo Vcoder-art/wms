@@ -438,6 +438,36 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
                 </th>
             ) : null}
 
+            {selected.includes("dob") ? (
+                <th className="position-relative" style={{ width: "175px" }}>
+                    DOB
+
+                    {/* <SortingIcon
+                        column="gpan"
+                        currentSortColumn={sortConfig.column}
+                        currentSortOrder={sortConfig.order}
+                        onSortChange={handleSortChange}
+                    /> */}
+
+                    {/* <input
+                        type="text"
+                        className="form-control form-control-sm"
+                        placeholder="Search GPAN"
+                        value={filters.gpan}
+                        onChange={(e) =>
+                            handleSearchChange("gpan", e.target.value)
+                        }
+                        onKeyDown={(e) => enterHandler(e, "gpan")}
+                        disabled={action}
+                    /> */}
+                    {/* <div
+                        className="icon_absoluteset"
+                        onClick={() => clearSearched("gpan")}
+                    >
+                        <b>X</b>
+                    </div> */}
+                </th>
+            ) : null}
 
 
 

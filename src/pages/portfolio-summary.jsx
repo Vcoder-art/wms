@@ -10,9 +10,8 @@ function PortfolioPDF() {
 
     const [userList, setUserList] = useState([]);
     const [user, setUser] = useState(null)
-    const headerDetails = []
     const { grandTotal, percentages } = calculateGrandTotal(userList)
-
+ 
     useEffect(() => {
         const data = getUserIds();
         if (data && data.userids.length > 0) {
@@ -126,17 +125,17 @@ function PortfolioPDF() {
 
         excelForPortfolio(excelData, user.mappedname)
     }
-
+    
+    
 
 
     return (
 
         <>
-            <main id="main">
-
-                <section className="mt-4 ms-3 py-5" id="run">
+            <main id="main">y
+                <section className="wms-summry-bg mb-5 mx-3 py-5" id="run">
                     <div className="container">
-                        <div className="row justify-content-center center">
+                        <div className="row wms-summry-pdf-202 justify-content-center center">
                             <div className="col-md-12 custom-shodow bg-img ">
                                 <div className="row mb-3">
                                     <div className="col-md-12 text-center">
@@ -158,9 +157,9 @@ function PortfolioPDF() {
                                     <div className="">
                                         <h6>
                                             <b>Portfolio Valuation</b>
-                                            <div>As on {getYesterday()}</div>
+                                         
                                         </h6>
-                                        <p>{headerDetails.asondate}</p>
+                                        <p>As on {getYesterday()}</p>
                                     </div>
                                     <div className=" left-add">
                                         <h6 className="personalHeading">
@@ -198,7 +197,7 @@ function PortfolioPDF() {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="pg-response   mb-5">
+                                <div className="pg-response mb-5">
                                     <table className="table table-bordered table-striped  ">
                                         <tbody>
                                             <tr>
@@ -219,7 +218,7 @@ function PortfolioPDF() {
                                             {userList.map((member, idx) => {
                                                 const { allTotals } = calculateMemberCagr(member);
                                                 return <tr key={idx}>
-                                                    <td>{member._id.replace(":", " - ")}</td>
+                                                    <td>{member._id.split(":")[0]}</td>
                                                     <td>{formatNum(allTotals.purchase)}</td>
                                                     <td>{formatNum(allTotals.currentValue)}</td>
                                                     <td>{formatNum(allTotals.absoluteReturn)}</td>
@@ -244,7 +243,7 @@ function PortfolioPDF() {
                                 </div>
 
                                 <div className="pg-response   mb-5">
-                                    <table className="table table-bordered table-striped  mutual">
+                                    <table className="table table-bordered mutual">
                                         <tbody>
                                             <tr>
                                                 <th colspan="11" className="text-center text-black">
@@ -273,7 +272,7 @@ function PortfolioPDF() {
                                                                     colspan="11"
                                                                     className="text-start name text-blue"
                                                                 >
-                                                                    {member._id.replace(":", " - ")}
+                                                                    {member._id.split(":")[0]}
                                                                 </td>
                                                             </tr>
 
@@ -293,7 +292,6 @@ function PortfolioPDF() {
                                                                                 <td
                                                                                     // colspan="11"
                                                                                     className="text-start"
-                                                                                    style={{ color: "blue" }}
                                                                                 >
                                                                                     {equityData.scheme} {equityData.folio}
                                                                                 </td>
@@ -360,7 +358,6 @@ function PortfolioPDF() {
                                                                                 <td
                                                                                     // colspan="11"
                                                                                     className="text-start"
-                                                                                    style={{ color: "blue" }}
                                                                                 >
                                                                                     {debtData.scheme} {debtData.folio}
                                                                                 </td>
@@ -423,7 +420,7 @@ function PortfolioPDF() {
                                                                                 <td
                                                                                     // colspan="11"
                                                                                     className="text-start"
-                                                                                    style={{ color: "blue" }}
+                                                                                    // style={{ color: "blue" }}
                                                                                 >
                                                                                     {goldData.scheme} {goldData.folio}
                                                                                 </td>
@@ -476,7 +473,7 @@ function PortfolioPDF() {
 
 
                                                             <tr className="total">
-                                                                <th>({member._id.replace(":", " - ")})</th>
+                                                                <th>  {member._id.split(":")[0]}</th>
                                                                 <th></th>
                                                                 <th></th>
                                                                 <th>{formatNum(allTotals.purchase)}</th>
@@ -533,7 +530,7 @@ function PortfolioPDF() {
                         </div>
                     </div>
                 </section>
-                <FloatingDownloadButton exportExcel={exportExcel} />
+                <FloatingDownloadButton user={user} exportExcel={exportExcel} getYesterday={getYesterday} />
             </main>
         </>
     );

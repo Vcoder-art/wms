@@ -11,8 +11,16 @@ const ProdigyProNewUser = () => {
   const [allUsers, setAllUsers] = useState(data); // keep original list
   const [show, setShow] = useState(false);
   const [downloadFileType, setDownloadFileType] = useState("");
-  const [filter, setFilter] = useState("all"); // all | active | non-active
+  const [filter, setFilter] = useState("all"); // all | active | non-active | non-verified
 
+  // ✅ Utility to assign serial numbers
+  const assignSno = (rows) =>
+    rows.map((u, index) => ({
+      ...u,
+      sno: index + 1,
+    }));
+
+  // Fetch users from API
   useEffect(() => {
     ProdigyUser.getUsers((fetchedData) => {
       setUsers({ ...users, rows: fetchedData });
@@ -23,19 +31,28 @@ const ProdigyProNewUser = () => {
   // Handle filter change
   useEffect(() => {
     if (!allUsers?.rows) return;
+
+    let filteredRows = allUsers.rows;
+
     if (filter === "active") {
-      setUsers({
-        ...allUsers,
-        rows: allUsers.rows.filter((u) => u.nomination === true),
-      });
+      filteredRows = allUsers.rows.filter(
+        (u) => u.nomination === true && u.isVerified === true
+      );
     } else if (filter === "non-active") {
-      setUsers({
-        ...allUsers,
-        rows: allUsers.rows.filter((u) => u.nomination === false),
-      });
-    } else {
-      setUsers(allUsers);
+      filteredRows = allUsers.rows.filter(
+        (u) => u.nomination === false && u.isVerified === true
+      );
+    } else if (filter === "non-verified") {
+      filteredRows = allUsers.rows.filter((u) => u.isVerified === false);
     }
+
+    // ✅ Always regenerate sno after filtering
+    const rowsWithSno = assignSno(filteredRows);
+
+    setUsers({
+      ...allUsers,
+      rows: rowsWithSno,
+    });
   }, [filter, allUsers]);
 
   const attemptToDownload = (result) => {
@@ -136,7 +153,21 @@ const ProdigyProNewUser = () => {
                   onChange={() => setFilter("non-active")}
                 />
                 <label className="form-check-label" htmlFor="non-active">
-                  Non-Active Clients
+                  In-Active Clients
+                </label>
+              </div>
+
+              <div className="form-check">
+                <input
+                  className="form-check-input"
+                  type="radio"
+                  name="filter"
+                  id="non-verified"
+                  checked={filter === "non-verified"}
+                  onChange={() => setFilter("non-verified")}
+                />
+                <label className="form-check-label" htmlFor="non-verified">
+                  Non-Verified Clients
                 </label>
               </div>
             </div>
