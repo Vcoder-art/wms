@@ -37,6 +37,7 @@ import PortfolioSummary from "./pages/portfolio-summary"
 import ReportGenerator from "./pages/report-generator";
 import EmailTemplates from "./pages/email-templates"
 import TemplateEditor from "./pages/editor-page";
+import CreateCampaign from "./pages/create-campaign";
 
 const ApplicationRoutes = () => {
   return (
@@ -101,6 +102,7 @@ const ApplicationRoutes = () => {
       <Route element={<ReportGenerator/>} path="/reporter-generator" />
       <Route element={<EmailTemplates/>}  path="/email-templates"/>
       <Route element={<TemplateEditor/>} path="/edit-or-create-template/:id"/>
+      <Route element={<CreateCampaign/>} path="/create-campaign"/>
       <Route path="*" element={<Navigate to="/" />} />
     </Routes>
   );

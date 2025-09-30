@@ -1462,3 +1462,118 @@ table.table td {
   color: #000000;
   /* font-weight: 500; */
 }
+
+/*  create campaign page start  */
+
+.table-scroll-container-cam::-webkit-scrollbar {
+  height: 0px; /* Hide bottom scrollbar */
+  background: transparent;
+}
+
+.table-scroll-container-cam {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE and Edge */
+}
+.scroll-table-cam {
+  min-width: 1200px;
+  width: max-content;
+  border-collapse: collapse;
+}
+.scroll-table-cam th {
+  position: sticky;
+  top: 0;
+  background: #fff;
+  z-index: 1;
+}
+.scroll-table-cam th,
+.scroll-table-cam td {
+  border: 1px solid #ccc;
+  padding: 8px;
+  min-width: 120px;
+  white-space: nowrap;
+}
+
+.card-cam {
+  box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 10px;
+}
+
+/* Stepper Css */
+
+.compact-stepper {
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+.compact-stepper .step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  min-width: 48px;
+}
+
+.compact-stepper .step-btn {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid #dee2e6;
+  background: #fff;
+  color: #6c757d;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.compact-stepper .step-btn.completed {
+  background: #e9f2ff;
+  color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.compact-stepper .step-btn.active {
+  background: #0d6efd;
+  color: #fff;
+  border-color: #0d6efd;
+}
+
+.compact-stepper .step-label {
+  font-size: 12px;
+  color: #495057;
+  margin-top: 4px;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.compact-stepper .connector {
+  display: flex;
+  align-items: center;
+  height: 6px;
+}
+
+.compact-stepper .bar {
+  height: 3px;
+  width: 100%;
+  background: #dee2e6;
+  border-radius: 2px;
+}
+
+.compact-stepper .bar.filled {
+  background: #0d6efd;
+}
+
+/* Small screens */
+@media (max-width: 420px) {
+  .compact-stepper {
+    max-width: 320px;
+  }
+  .compact-stepper .step-label {
+    font-size: 11px;
+  }
+}
+

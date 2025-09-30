@@ -131,14 +131,14 @@ export const calculateGrandTotal = (members) => {
   };
 };
 
-export const handlePdfDownload = (user, type, total,clientTotal) => {
+export const handlePdfDownload = (user, type, total,clientTotal,userids) => {
   const pdfSummaryData = {
     pan: user.pan,
     name: user.mappedname,
     userid: user.userid,
     rmid: user.rmid,
     as_on_date: getYesterday(),
-    data1: [user.userid, ...user.familymember.map((el) => el.userid)],
+    data1: userids,
     total,
     clientTotal
   };

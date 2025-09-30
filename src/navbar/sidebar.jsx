@@ -219,7 +219,7 @@ const Sidebar = () => {
           </li>
 
 
-
+{/* 
           <li className="nav-item">
             <NavLink to="/clientmapping" className="d-flex nav-link-c">
               <span className="menu-icon">
@@ -227,7 +227,7 @@ const Sidebar = () => {
               </span>
               <span className="menu-title">Client Mapping</span>
             </NavLink>
-          </li>
+          </li> */}
 
           <li className="nav-item drop">
             <span

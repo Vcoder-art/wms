@@ -12,12 +12,14 @@ const PortfolioReport = () => {
   const [userList, setUserList] = useState([]);
   const [user, setUser] = useState("");
   const [clientTotal,setClientTotal] = useState(new Map())
+  const [userids,setUserids] = useState([]);
 
   useEffect(() => {
     const data = JSON.parse(sessionStorage.getItem("portfolioIds"));
     if (data && data.userids.length > 0) {
       PortfolioReportCtrl.getUserPortfolio(data.userids, setUserList);
       setUser(data.user)
+      setUserids(data.userids)
     }
   }, []);
 
@@ -30,13 +32,13 @@ const PortfolioReport = () => {
   const handlePdfSummary = () => {
     const list = [];
     clientTotal.forEach((value,key)=> list.push({name:key,...value}));
-    handlePdfDownload(user, "summary",{grandTotal,percentages},list)
+    handlePdfDownload(user, "summary",{grandTotal,percentages},list,userids)
   };
 
   const handlePdfValuation = () => {
     const list = [];
     clientTotal.forEach((value,key)=> list.push({name:key,...value,}));
-    handlePdfDownload(user, "valuation",{grandTotal,percentages},list)
+    handlePdfDownload(user, "valuation",{grandTotal,percentages},list,userids)
   };
 
   const handleExcelSummary = () => {

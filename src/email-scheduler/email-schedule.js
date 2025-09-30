@@ -2,10 +2,9 @@
 import { useState, useEffect } from "react";
 import { http, Http } from "../http";
 
-const STORAGE_KEY = "email_templates";
-
 export function useTemplates() {
   const [templates, setTemplates] = useState([]);
+  const [counter,setCounter] = useState(0);
 
   useEffect(() => {
     const request = http.get(Http.apis.emailTemplateList);
@@ -21,11 +20,9 @@ export function useTemplates() {
         setTemplates([]);
       },
     });
-  }, []);
+  }, [counter]);
 
-  const saveTemplates = (newTemplate) => {
-    console.log(newTemplate);
-  };
+
 
   const addTemplate = (template) => {
     return new Promise((res, rej) => {
@@ -48,7 +45,7 @@ export function useTemplates() {
   const updateTemplate = (id, updated) => {
      return new Promise((res, rej) => {
       let request = http.post(Http.apis.updateEmailTemplate);
-      request.setBody({uniqueId:id,...updated});
+      request.setBody({templateId:id,...updated});
       Http.loader(true);
       request.call({
         next: (response) => {
@@ -66,7 +63,7 @@ export function useTemplates() {
   const getTemplateById = (id) => {
     return new Promise((res, rej) => {
       let request = http.post(Http.apis.detailEmailTemplate);
-      request.setBody({ uniqueId: id });
+      request.setBody({ templateId: id });
       Http.loader(true);
       request.call({
         next: (response) => {
@@ -80,9 +77,22 @@ export function useTemplates() {
       });
     });
   };
+  
+  
 
   const deleteTemplate = (id) => {
-    saveTemplates(templates.filter((t) => t.id !== id));
+   const request = http.post(Http.apis.deleteTemplate)
+   request.setBody({id})
+   Http.loader(true)
+    
+   request.call({
+    next:(response)=>{
+       setCounter((prev)=>prev+1)
+    },
+    error:(error)=>{
+       Http.loader(false)
+    }
+   })
   };
 
   return {

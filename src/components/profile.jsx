@@ -21,13 +21,21 @@ function ProfileDetails({ show, setShow, data }) {
 
   const getUserIds = () => {
     let userIds = [];
-    
-    if (data.userid) {
-      userIds.push(data.userid);
 
-      if (data.familymember?.length > 0) {
-        data.familymember.forEach(el => userIds.push(el.userid))
+    if (data.userid) {
+      if (data.familymember.length > 0) {
+
+        let allMemebers = [...data.familymember, { mappedname: data.mappedname, userid: data.userid }];
+        const sortedData = allMemebers.sort((a, b) =>
+          a.mappedname.localeCompare(b.mappedname)
+        );
+
+        sortedData.forEach(el => userIds.push(el.userid))
+
+      } else {
+        userIds.push(data.userid);
       }
+
     }
     return userIds;
   }

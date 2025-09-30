@@ -95,7 +95,13 @@ function setApis() {
     createEmailTemplate:"/scheduler/create-template",
     detailEmailTemplate:"/scheduler/show-template",
     emailTemplateList:"/scheduler/list-template",
-    updateEmailTemplate:"/scheduler/update-template"
+    updateEmailTemplate:"/scheduler/update-template",
+    schedularClientList :"/scheduler/scheduler-client-list",
+    schedularFilterClientList:"/scheduler/filter-client-list",
+    saveCampaign:"/scheduler/save-campaign",
+    campaignList:"/scheduler/list-campaign",
+    deleteCampaign:"/scheduler/delete-campaign",
+    deleteTemplate:"/scheduler/delete-template"
   });
 }
 setApis();
