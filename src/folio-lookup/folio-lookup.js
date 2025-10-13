@@ -12,7 +12,7 @@ class FolioLookupCtrl {
         Http.loader(false);
         setFolioList(
           FolioLookupCtrl.transformFolioList(
-            res.data.alldata,
+            res.data.data.clientDetails,
             getFullFolioDetails
           )
         );
@@ -52,7 +52,7 @@ class FolioLookupCtrl {
       next: (res) => {
         Http.loader(false);
         setSchemes(
-          FolioLookupCtrl.transformList(res.data.data, {
+          FolioLookupCtrl.transformList(res.data.data.schemeDetails, {
             label: "s_name",
             value: "schemecode",
           })
@@ -106,7 +106,7 @@ class FolioLookupCtrl {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setFolioDetails(res.data.data);
+        setFolioDetails(res.data.data.clientDetails);
         setPopup(true);
         Http.loader(false);
       },

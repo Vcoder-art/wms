@@ -17,7 +17,7 @@ export default function TemplateEditorPage() {
   const [templateName, setTemplateName] = useState("");
   const [category, setCategory] = useState("");
   const templateId = id;
-
+  console.log(id)
   useEffect(() => {
     if (!containerRef.current) return;
 
@@ -131,7 +131,7 @@ export default function TemplateEditorPage() {
     <main id="main" className="px-3 py-5">
       <div className="d-flex justify-content-between align-items-center mb-3">
         <h5 className="fw-semibold mb-0">
-          {id ? "✏️ Edit Template" : "🆕 Create Template"}
+          {id !== "new" ? "✏️ Edit Template" : "Create Template"}
         </h5>
         <button className="btn btn-sm btn-success" onClick={handleSave}>
           {templateId !== "new" ? "Update Template" : "Save Template"}

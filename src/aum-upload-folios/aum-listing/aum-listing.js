@@ -6,7 +6,7 @@ export class AumListing {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setAumList(AumListing.sortingAlpha(res.data.scheme));
+        setAumList(AumListing.sortingAlpha(res.data.data.amcList));
         Http.loader(false);
       },
       error: (error) => {
@@ -22,7 +22,7 @@ export class AumListing {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setSchemes(res.data.scheme);
+        setSchemes(res.data.data.schemeList);
       },
       error: (error) => {
         Http.loader(false);

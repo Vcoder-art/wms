@@ -44,7 +44,7 @@ const calcTotals = (schemes) => {
       ((totals.currentValue - totals.purchase) / totals.purchase) * 100;
 
     // Gain / Loss amount
-    totals.gainLoss = totals.currentValue - totals.purchase;
+    totals.gainLoss = Math.round(totals.currentValue - totals.purchase);
 
     // CAGR calculation
     if (totals.days > 0) {
@@ -66,7 +66,7 @@ const calcTotals = (schemes) => {
     days: Math.round(totals.days),
     absoluteReturn: toFixedNum(totals.absoluteReturn),
     cagr: toFixedNum(totals.cagr),
-    gainLoss: toFixedNum(totals.gainLoss),
+    gainLoss: totals.gainLoss,
   };
 };
 

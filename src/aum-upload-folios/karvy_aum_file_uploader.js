@@ -1,6 +1,8 @@
 import { read as xlsxRead, utils } from "xlsx";
 import csv from "csvtojson";
 import { toast } from "react-hot-toast";
+import {Http} from "../http"
+
 
 export class UploadAUMKARVY {
   #file;
@@ -68,7 +70,7 @@ export class UploadAUMKARVY {
           ]);
 
           let content = utils.sheet_to_csv(worksheet);
-
+          
           const jsonArray = await csv().fromString(content);
 
           this.#callback(jsonArray, this.#file.name);
@@ -76,6 +78,7 @@ export class UploadAUMKARVY {
         reader.readAsArrayBuffer(this.#file);
       }
     } else {
+      Http.loader(false)
       toast.error("Invalid file type.");
     }
   }

@@ -17,7 +17,7 @@ export class DataManagement {
       next: (res) => {
         setClientDetails(
           DataManagement.transform(
-            res.data.alldata,
+            res.data.data.clientDetails,
             getFullFolioDetails,
             null,
             setClientDetails
@@ -103,7 +103,7 @@ export class DataManagement {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setFullFolioDetails(res.data.data);
+        setFullFolioDetails(res.data.data.clientDetails);
         setPopup(true);
         Http.loader(false);
       },
@@ -125,7 +125,7 @@ export class DataManagement {
       next: (res) => {
         setShortFolioDetails(
           DataManagement.transform(
-            res.data.alldata,
+            res.data.data.folioDetails,
             getFullFolioDetails,
             setShortFolioDetails
           )

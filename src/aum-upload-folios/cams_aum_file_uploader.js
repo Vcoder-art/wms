@@ -1,6 +1,7 @@
 import { read as xlsxRead, utils } from "xlsx";
 import csv from "csvtojson";
 import { toast } from "react-hot-toast";
+import { Http } from "../http";
 
 export class UploadAUMCAMS {
   #file;
@@ -56,6 +57,7 @@ export class UploadAUMCAMS {
         reader.readAsArrayBuffer(this.#file);
       }
     } else {
+      Http.loader(false)
       toast.error("Invalid file type.");
     }
   }

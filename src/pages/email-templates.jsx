@@ -222,7 +222,7 @@ export default function EmailManagerPage() {
                           className="px-2 py-1"
                         >
                           <BsEye size={14} className="me-1" />
-                          Preview
+                          Edit
                         </Button>
                       </Link>
                       <Button
