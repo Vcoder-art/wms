@@ -71,7 +71,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             <th style={{ width: "75px" }}>Edit</th>
 
             {selected.includes("folioname") ? (
-                <th className="position-relative" style={{ width: "200px" }}>
+                <th className="position-relative" style={{ minWidth: "250px" }}>
 
                     Clientname 
                     <SortingIcon
@@ -114,7 +114,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("pan") ? (
-                <th className="position-relative" style={{ minWidth: "175px" }}>
+                <th className="position-relative" style={{  minWidth: "250px"}}>
                     PAN
 
                     <SortingIcon
@@ -144,7 +144,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("rm") ? (
-                <th className="position-relative" style={{ minWidth: "175px" }}>
+                <th className="position-relative" style={{  minWidth: "250px" }}>
                     RM
                     <SortingIcon
                         column="rm"
@@ -170,7 +170,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("familyHead") ? (
-                <th className="position-relative" style={{ width: "250px" }}>
+                <th className="position-relative" style={{  minWidth: "250px" }}>
                     Family Head
                     <SortingIcon
                         column="familyHead"
@@ -197,7 +197,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("userid") ? (
-                <th className="position-relative" style={{ width: "175px" }}>
+                <th className="position-relative" style={{ minWidth: "250px"}}>
                     USERID
 
                     <SortingIcon
@@ -230,7 +230,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("add1") ? (
-                <th className="position-relative" style={{ width: "175px" }}>
+                <th className="position-relative" style={{  minWidth: "250px" }}>
                     ADD1
 
                     <SortingIcon
@@ -266,7 +266,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
 
 
             {selected.includes("city") ? (
-                <th className="position-relative" style={{ width: "175px" }}>
+                <th className="position-relative" style={{  minWidth: "250px" }}>
                     City
                     <SortingIcon
                         column="city"
@@ -300,7 +300,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("pincode") ? (
-                <th className="position-relative" style={{ width: "175px" }}>
+                <th className="position-relative" style={{  minWidth: "250px" }}>
                     Pincode
                     <SortingIcon
                         column="pincode"
@@ -338,7 +338,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
 
 
             {selected.includes("mobile") ? (
-                <th className="position-relative" style={{ width: "175px" }}>
+                <th className="position-relative" style={{  minWidth: "250px" }}>
                     Mobile
 
                     <SortingIcon
@@ -373,7 +373,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("email") ? (
-                <th className="position-relative" style={{ width: "175px" }}>
+                <th className="position-relative" style={{  minWidth: "250px" }}>
                     Email
 
                     <SortingIcon
@@ -408,7 +408,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("gpan") ? (
-                <th className="position-relative" style={{ width: "175px" }}>
+                <th className="position-relative" style={{ minWidth: "250px" }}>
                     GPAN
 
                     <SortingIcon
@@ -439,7 +439,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("dob") ? (
-                <th className="position-relative" style={{ width: "175px" }}>
+                <th className="position-relative" style={{  minWidth: "250px" }}>
                     DOB
 
                     {/* <SortingIcon
@@ -472,7 +472,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
 
 
             {selected.includes("createdate") ? (
-                <th className="position-relative" style={{ width: "175px" }}>
+                <th className="position-relative" style={{  minWidth: "250px" }}>
                     Date
                     <SortingIcon
                         column="createdate"
@@ -490,7 +490,7 @@ const ClientListTableHeader = forwardRef(({ action, selectAll, handleSelectAll, 
             ) : null}
 
             {selected.includes("aum") ? (
-                <th className="position-relative" style={{ width: "175px" }}>
+                <th className="position-relative" style={{  minWidth: "250px" }}>
                     AUM
                     <SortingIcon
                         column="aum"

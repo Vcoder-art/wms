@@ -19,6 +19,7 @@ export class TransactionDetailsReport {
       clientObject.path === "reconcilation" ||
       clientObject.path === "folio-list"
     ) {
+  
       request.setBody({
         rta: clientObject.rta,
         folio: clientObject.folio,
@@ -76,8 +77,80 @@ export class TransactionDetailsReport {
 
     return {
       totalUnits: sum.toFixed(3),
-      amount: (sum * data.cnav.navrs).toFixed(3),
+      amount: (sum * data.cnav).toFixed(3),
       data,
     };
   }
 }
+
+
+/*
+
+
+{
+    "success": true,
+    "msg": "Success",
+    "cnav": 2038.284,
+    "foliodata": {
+        "folio": "35661069/33",
+        "product": "H02",
+        "pan": "DKMPS2157D",
+        "scheme": "HDFC Flexi Cap Fund(G)",
+        "name": "PALLAVI SINGH",
+        "jtname1": "",
+        "jtname2": "",
+        "nominee": "KETAN KUMAR SINGH",
+        "nominee2": "",
+        "nominee3": "",
+        "moh": "SI",
+        "bank": "PUNJAB NATIONAL BANK  RETAIL BANKING",
+        "bankaccount": "6618000400005961",
+        "bankaccounttype": "SB",
+        "ACCORD_STATUS": "Active"
+    },
+    "transactiondata": [
+        {
+            "_id": "6852568f447880fdb80eb68c",
+            "navdate": "2025-06-16",
+            "desc": "SIP",
+            "nature": "SIP",
+            "amount": 2000,
+            "nav": 1960.938,
+            "unit": 1.02,
+            "ACCORD_STATUS": "Active"
+        },
+        {
+            "_id": "68788498b4c72e0f1738bf4a",
+            "navdate": "2025-07-16",
+            "desc": "SIP",
+            "nature": "SIP",
+            "amount": 2000,
+            "nav": 1993.278,
+            "unit": 1.003,
+            "ACCORD_STATUS": "Active"
+        },
+        {
+            "_id": "68a40538b0a94695d4f6a87f",
+            "navdate": "2025-08-18",
+            "desc": "SIP",
+            "nature": "SIP",
+            "amount": 2000,
+            "nav": 1999.869,
+            "unit": 1,
+            "ACCORD_STATUS": "Active"
+        },
+        {
+            "_id": "68c8fc5e559b7551ccd9e4f4",
+            "navdate": "2025-09-15",
+            "desc": "SIP",
+            "nature": "SIP",
+            "amount": 2000,
+            "nav": 2019.344,
+            "unit": 0.99,
+            "ACCORD_STATUS": "Active"
+        }
+    ],
+    "rta": "CAMS"
+}
+
+*/

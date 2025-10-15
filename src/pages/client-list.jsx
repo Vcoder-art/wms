@@ -1,8 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { FaDatabase, FaEdit } from "react-icons/fa";
 import "react-tabs/style/react-tabs.css";
-import { ClientListCtrl, excelColumnsOrder } from "../client-list/client-list";
-import { ExcelDownloader } from "../uploader/excel-downloader";
+import { ClientListCtrl } from "../client-list/client-list";
 import DataNotFound from "../components/data-not-found";
 import CheckboxModal from "../components/list-model";
 import AreYouSure from "../components/are-you-sure";
@@ -51,6 +50,28 @@ const ClientList = () => {
   })
 
   const headerRef = useRef()
+
+  const topScrollRef = useRef(null);
+  const tableScrollRef = useRef(null);
+
+  useEffect(() => {
+    const handleTopScroll = () => {
+      tableScrollRef.current.scrollLeft = topScrollRef.current.scrollLeft;
+    };
+    const handleTableScroll = () => {
+      topScrollRef.current.scrollLeft = tableScrollRef.current.scrollLeft;
+    };
+    const topScrollEl = topScrollRef.current;
+    const tableScrollEl = tableScrollRef.current;
+    topScrollEl.addEventListener("scroll", handleTopScroll);
+    tableScrollEl.addEventListener("scroll", handleTableScroll);
+    return () => {
+      topScrollEl.removeEventListener("scroll", handleTopScroll);
+      tableScrollEl.removeEventListener("scroll", handleTableScroll);
+    };
+  }, []);
+
+
 
   useEffect(() => {
     ClientListCtrl.getClientList(page, setUsers, setTotal, filters, isAdmin, familyHeadUserid, rmId, sortConfig);
@@ -276,7 +297,7 @@ const ClientList = () => {
       user.mobile = form.mobile;
       user.city = form.city;
       user.pincode = form.pincode;
-      user.dob= new Date(form.dob).toISOString()
+      user.dob = new Date(form.dob).toISOString()
       setUsers([...users])
     }
   }
@@ -430,7 +451,26 @@ const ClientList = () => {
                             </div>
                           </div>
                         </div>
-                        <div className="wms-scrollset">
+
+                        <div
+                          ref={topScrollRef}
+                          className="table-scrollbar-top mb-2"
+                          style={{
+                            overflowX: "auto",
+                            overflowY: "hidden",
+                            height: 16,
+                            backgroundColor: "#f8f9fa",
+                          }}
+                        >
+                          <div style={{ width: 4000, height: 1 }}></div>
+                        </div>
+
+                        <div
+                          ref={tableScrollRef}
+                          style={{ maxHeight: 400, overflowY: "auto", overflowX: "hidden" }}
+                        >
+
+
                           <table className="custom-table scroll_set_wms_bfc" id="printedData">
                             <ClientListTableHeader
                               ref={headerRef}

@@ -180,11 +180,11 @@ export class DataManagement {
         }
 
         Http.loader(false);
-        toast.success(res.data.message);
+        toast.success(res.data.msg);
       },
       error: (error) => {
         Http.loader(false);
-        toast.error(error.response.data.message);
+        toast.error(error.response.data.msg);
       },
     });
   }

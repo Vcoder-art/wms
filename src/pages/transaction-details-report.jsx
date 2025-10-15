@@ -17,8 +17,11 @@ const Transaction_Detail_Report = () => {
   const [toggledClearRows, setToggleClearRows] = React.useState(false);
   const [RTA, setRTA] = useState("");
   const [popup, setPopup] = useState(false);
+  const [tableKey, setTableKey] = useState(0);
 
   const state = JSON.parse(sessionStorage.getItem("transaction"));
+  
+  // console.log(state)
 
   useEffect(() => {
     initList();
@@ -44,6 +47,8 @@ const Transaction_Detail_Report = () => {
   const deleteTransaction = () => {
     setPopup(true);
   };
+  
+  console.log(state)
 
   const onDeleteAttempt = (result) => {
     if (result) {
@@ -52,16 +57,22 @@ const Transaction_Detail_Report = () => {
         ids: selectedRows,
         status: folioData.ACCORD_STATUS,
         rta: RTA,
-        folio:state.folio,
-        product:state.product,
+        folio:state.folio ?state.folio :state.FOLIO,
+        product:state.product?state.product:state.PRODCODE,
         clientObject: state,
         init: () => {
           setSelectedRows([]);
+          setTableKey(prev => prev + 1);
           initList();
         },
       });
     }
   };
+
+  const togglingDeleteIds = (e)=> {
+    console.log(e)
+    setSelectedRows(e.selectedRows.map((el) => el._id));
+  }
 
   return (
     <>
@@ -129,12 +140,11 @@ const Transaction_Detail_Report = () => {
               <div className="row table-shadow bg-white  px-3 py-3">
                 <div className="col-12">
                   <MDBDataTable
+                    key={tableKey} 
                     data={transactionData}
                     columns={transactionColumns}
                     selectableRows
-                    onSelectedRowsChange={(e) => {
-                      setSelectedRows(e.selectedRows.map((el) => el._id));
-                    }}
+                    onSelectedRowsChange={togglingDeleteIds}
                     sortable={true}
                     pagination
                     paginationPerPage={50}
@@ -151,7 +161,7 @@ const Transaction_Detail_Report = () => {
                     <th></th>
 
                     <th>{amount}</th>
-                    <th>{cNav.navrs}</th>
+                    <th>{cNav}</th>
                     <th>{totalUnits}</th>
                     <th></th>
                   </tr>
