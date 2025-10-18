@@ -131,7 +131,7 @@ const Portfolio = () => {
                 SHOW
               </button>
             </div>
-            <div className="col-6 align-self-center mt-3 text-end">
+            {/* <div className="col-6 align-self-center mt-3 text-end">
               <button
                 onClick={() =>
                   PortfolioController.DownloadFamilyPortfolio(
@@ -170,7 +170,7 @@ const Portfolio = () => {
               >
                 Export Portfolio Summary
               </button>
-            </div>
+            </div> */}
           </div>
           {familySnapshot && (
             <section className="upload-recm my-5 portfolio">

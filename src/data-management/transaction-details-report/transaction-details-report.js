@@ -31,7 +31,7 @@ export class TransactionDetailsReport {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setAllStatesValue(TransactionDetailsReport.transform(res.data));
+        setAllStatesValue(TransactionDetailsReport.transform(res.data.data));
         Http.loader(false);
       },
       error: (error) => {
@@ -66,7 +66,7 @@ export class TransactionDetailsReport {
   static transform(data) {
     let sum = 0;
 
-    data.transactiondata.forEach((el) => {
+    data.transactionData.forEach((el) => {
       if (el.nature === "SIP") {
         sum += el.unit;
       } else {

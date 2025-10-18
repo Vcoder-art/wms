@@ -29,10 +29,10 @@ const Portfolio_Detail_Report = () => {
   const setAllStatesValue = ({
     totalUnits,
     amount,
-    data: { cnav, foliodata, transactiondata: data },
+    data: { cnav, folioData, transactionData: data },
   }) => {
     setCNav(cnav);
-    setFolioData(foliodata);
+    setFolioData(folioData);
     setTransactionData({ ...transactionData, rows: data });
     setAmount(amount);
     setTotalUnits(totalUnits);
@@ -105,7 +105,7 @@ const Portfolio_Detail_Report = () => {
                     <th></th>
 
                     <th>{amount}</th>
-                    <th>{cNav.navrs}</th>
+                    <th>{cNav}</th>
                     <th>{totalUnits}</th>
                     <th></th>
                   </tr>

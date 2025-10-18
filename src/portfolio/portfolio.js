@@ -38,7 +38,7 @@ export class PortfolioController {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setFamilySnapshot(res.data.finalArray);
+        setFamilySnapshot(res.data.data.totalPortfolio);
         Http.loader(false);
       },
       error: () => {
@@ -55,7 +55,7 @@ export class PortfolioController {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setFamilyPortfolio(res.data.finalArray);
+        setFamilyPortfolio(res.data.data.familyPortfolio);
         Http.loader(false);
       },
       error: () => {
@@ -76,15 +76,16 @@ export class PortfolioController {
     Http.loader(true);
     request.call({
       next: (res) => {
+        console.log("dsdfs",res.data.data)
         setDetailedPortfolio(
-          PortfolioController.transform(res.data.dataSent.data),
+          PortfolioController.transform(res.data.data.totalPortfolio.detailedPortfolio),
           {
             totalPurchase:
-              res.data.dataSent.Totalpurchase.toLocaleString("en-IN"),
+              res.data.data.totalPortfolio.Totalpurchase.toLocaleString("en-IN"),
             totalMarketValue:
-              res.data.dataSent.TotalMarketValue.toLocaleString("en-IN"),
-            gainLoss: res.data.dataSent.Gainloss.toLocaleString("en-IN"),
-            cagr: res.data.dataSent.finalcagr.toLocaleString("en-IN"),
+              res.data.data.totalPortfolio.TotalMarketValue.toLocaleString("en-IN"),
+            gainLoss:  res.data.data.totalPortfolio.Gainloss.toLocaleString("en-IN"),
+            cagr:  res.data.data.totalPortfolio.finalcagr.toLocaleString("en-IN"),
           }
         );
 

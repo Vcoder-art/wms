@@ -34,10 +34,10 @@ const Transaction_Detail_Report = () => {
   const setAllStatesValue = ({
     totalUnits,
     amount,
-    data: { cnav, foliodata, transactiondata: data, rta },
+    data: { cnav, folioData, transactionData: data, rta },
   }) => {
     setCNav(cnav);
-    setFolioData(foliodata);
+    setFolioData(folioData);
     setTransactionData(data);
     setAmount(amount);
     setTotalUnits(totalUnits);

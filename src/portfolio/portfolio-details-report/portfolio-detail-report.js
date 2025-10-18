@@ -12,7 +12,7 @@ export class PortfolioDetailReport {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setAllStatesValue(PortfolioDetailReport.transform(res.data));
+        setAllStatesValue(PortfolioDetailReport.transform(res.data.data));
 
         Http.loader(false);
       },
@@ -24,9 +24,10 @@ export class PortfolioDetailReport {
   }
 
   static transform(data) {
+    console.log("data",data)
     let sum = 0;
 
-    data.transactiondata.forEach((el) => {
+    data.transactionData.forEach((el) => {
       if (el.nature === "SIP") {
         sum += el.unit;
       } else {
@@ -37,7 +38,7 @@ export class PortfolioDetailReport {
 
     return {
       totalUnits: sum.toFixed(3),
-      amount: (sum * data.cnav.navrs).toFixed(3),
+      amount: (sum * data.cnav).toFixed(3),
       data,
     };
   }
