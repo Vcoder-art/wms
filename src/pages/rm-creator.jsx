@@ -3,7 +3,8 @@ import { FaChartLine } from "react-icons/fa";
 import { RMCreator } from "../rm-creator/rm-creator";
 import { FaEdit, FaTrash } from "react-icons/fa";
 import AreYouSure from "../components/are-you-sure";
-
+import { RMappingCtrl } from "../rm-mapping"
+import { ExcelDownloader } from "../uploader/excel-downloader";
 
 const CreateRm = () => {
   const [name, setName] = useState("");
@@ -15,10 +16,15 @@ const CreateRm = () => {
   const [editMode, setEditMode] = useState(false);
   const [RMID, setRMID] = useState("");
   const [password, setPassword] = useState("");
-  const [rmId,setRmId] = useState("")
+  const [rmId, setRmId] = useState("")
+
+  //for unmapped rm list
+  const [unmappedRMList, setUnmappedRMList] = useState([]);
+
 
   useEffect(() => {
     RMCreator.getRmUsers(setRmList);
+    RMappingCtrl.getUnmappedRmList(setUnmappedRMList);
   }, []);
 
   const onSubmit = () => {
@@ -58,10 +64,10 @@ const CreateRm = () => {
 
   const attemptToDelete = (result) => {
     if (result) {
-     RMCreator.deleteRm(rmId, setRmList);
-   }
-  } 
-  
+      RMCreator.deleteRm(rmId, setRmList);
+    }
+  }
+
   const deleteHandler = (id) => {
     setRmId(id)
     setShow(true)
@@ -95,6 +101,21 @@ const CreateRm = () => {
               </div>
             </div>
           </div>
+
+          <button
+            className="btn btn-primary"
+            disabled={unmappedRMList.length < 1}
+            onClick={() =>
+              ExcelDownloader.ExportToExcel(
+                unmappedRMList,
+                "Unmapped-client-list"
+              )
+            }
+          >
+            Unmapped Clients
+          </button>
+
+
           <div className="row  mt-5 shadow-search">
             <div className="col-12 col-md-4">
               <label htmlFor="applicant">
@@ -137,7 +158,7 @@ const CreateRm = () => {
                 <b>Password</b>
               </label>
               <input
-                type="text"
+                type="password"
                 className="form-control"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
@@ -168,6 +189,7 @@ const CreateRm = () => {
             </div>
           </div>
 
+
           {rmList.length > 0 && (
             <div className="row mt-5 table-shadow bg-white p-2">
               <section className="upload-recm ">
@@ -179,7 +201,7 @@ const CreateRm = () => {
                       <th>Mobile</th>
                       <th>Email</th>
                       <th>RMID</th>
-                      <th>Password</th>
+                      {/* <th>Password</th> */}
                       <th>Edit</th>
                       <th>Delete</th>
                     </tr>
@@ -193,7 +215,7 @@ const CreateRm = () => {
                         <td>{el.EMAIL}</td>
                         <td>{el.RMID}</td>
 
-                        <td>{el.PASS}</td>
+                        {/* <td>{el.PASS}</td> */}
                         <td>
                           <FaEdit
                             onClick={() => attemptToEdit(el)}

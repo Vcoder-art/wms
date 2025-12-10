@@ -90,7 +90,7 @@ export class Cams extends Validators {
     request.call({
       next: (res) => {
         Http.loader(false);
-        if (res.data.newfolios.length > 0) {
+        if (res.data.data.newFolios.length > 0) {
           window.open(
             "http://wmsfrontendnew.s3-website-ap-southeast-1.amazonaws.com/foliocamsmapping",
             "_blank"

@@ -8,7 +8,8 @@ import { CustomValidators} from "../custom_validators/validators"
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-
+   
+  console.log("This is login page");
 
   const login = (e) => {
     e.preventDefault();

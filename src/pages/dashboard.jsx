@@ -1,8 +1,14 @@
-import { React, useState } from "react";
+import { React, useEffect, useState } from "react";
 import { FaHome } from "react-icons/fa";
 import logo from "../assets/img/logo.png";
+import {RMappingCtrl} from "../rm-mapping"
 
 const Dashboard = () => {
+
+  // useEffect(()=>{
+  //  RMappingCtrl.getRmUsers(()=>{})
+  // },[])
+
   return (
     <>
       <main id="main">

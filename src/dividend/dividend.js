@@ -9,7 +9,7 @@ export class DividendController {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setClientList(res.data.data);
+        setClientList(res.data.data.dividendAll);
         Http.loader(false);
       },
       error: (error) => {
@@ -31,7 +31,7 @@ export class DividendController {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setClientWiseList(res.data.data);
+        setClientWiseList(res.data.data.groupedData);
         Http.loader(false);
       },
       error: (error) => {

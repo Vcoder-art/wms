@@ -10,7 +10,7 @@ export class ReconciliationListing {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setReconciliationlist(ReconciliationListing.transform(res.data.data));
+        setReconciliationlist(ReconciliationListing.transform(res.data.data.aumValue));
         Http.loader(false);
       },
       error: (error) => {

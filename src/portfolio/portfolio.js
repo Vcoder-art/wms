@@ -107,7 +107,7 @@ export class PortfolioController {
     request.call({
       next: (res) => {
         setNameOrPanList(
-          PortfolioController.dataTransformForSearch(res.data.data)
+          PortfolioController.dataTransformForSearch(res.data.data.searchData)
         );
         Http.loader(false);
       },

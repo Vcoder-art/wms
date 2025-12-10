@@ -10,7 +10,7 @@ export class TaxSavingController {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setClientList(res.data.data);
+        setClientList(res.data.data.taxSavingData);
         Http.loader(false);
       },
       error: (error) => {
@@ -23,7 +23,7 @@ export class TaxSavingController {
 
   static getClientWiseData = (date, body, setClientWiseList) => {
     const splittedDate = date.split("-");
-
+    
     const request = http.post(Http.apis.getTaxSavingUserwise);
     request.setBody({
       fromyear: splittedDate[0],
@@ -34,7 +34,7 @@ export class TaxSavingController {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setClientWiseList(res.data.data);
+        setClientWiseList(res.data.data.groupedData);
         Http.loader(false);
       },
       error: (error) => {

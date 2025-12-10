@@ -68,7 +68,7 @@ export class TransCams extends Validators {
     request.call({
       next: (res) => {
         Http.loader(false);
-        console.log(res.data.newfolios.length);
+        console.log(res.data.data.newFolios.length);
         if (res.data.newfolios.length > 0) {
           // window.open("http://localhost:3000/foliotranscamsmapping");
           window.open(

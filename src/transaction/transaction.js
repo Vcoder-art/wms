@@ -2,6 +2,7 @@ import toast from "react-hot-toast";
 import { Http, http } from "../http";
 
 export class TransactionController {
+
   static getAllData = ({ fromDate, toDate }, setClientList) => {
     const fromIsoDate = new Date(fromDate);
     const toIsoDate = new Date(toDate);
@@ -15,7 +16,7 @@ export class TransactionController {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setClientList(res.data.data);
+        setClientList(res.data.data.allData);
         Http.loader(false);
       },
       error: (error) => {
@@ -45,7 +46,7 @@ export class TransactionController {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setClientWiseList(res.data.data);
+        setClientWiseList(res.data.data.groupedData);
         Http.loader(false);
       },
       error: (error) => {

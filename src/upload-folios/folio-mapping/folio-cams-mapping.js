@@ -17,7 +17,7 @@ export class FolioCamsMapping extends Validators {
     const request = http.get(Http.apis.newFolioCamsList);
     request.call({
       next: (res) => {
-        callBack(FolioCamsMapping.removeDuplicatesFolio(res.data.newfolios));
+        callBack(FolioCamsMapping.removeDuplicatesFolio(res.data.data.newFolios));
       },
       error: () => {
         toast.error("Failed To Fetch Cams List!");

@@ -18,7 +18,7 @@ export class FolioTransKarvyMapping extends Validators {
     request.call({
       next: (res) => {
         callBack(
-          FolioTransKarvyMapping.removeDuplicatesFolio(res.data.newfolios)
+          FolioTransKarvyMapping.removeDuplicatesFolio(res.data.data.newFolios)
         );
       },
       error: () => {

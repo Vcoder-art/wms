@@ -70,7 +70,7 @@ export class RM_Wise_Report {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setTransactionData(res.data.data);
+        setTransactionData(res.data.data.allData);
         Http.loader(false);
       },
       error: (error) => {
@@ -98,7 +98,7 @@ export class RM_Wise_Report {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setTransactionData(res.data.data);
+        setTransactionData(res.data.data.allData);
         Http.loader(false);
       },
       error: (error) => {

@@ -18,7 +18,7 @@ export class FolioCamsMapping extends Validators {
     const request = http.get(Http.apis.folioTransCamsList);
     request.call({
       next: (res) => {
-        callBack(FolioTransKarvyMapping.removeDuplicatesFolio(res.data.newfolios));
+        callBack(FolioTransKarvyMapping.removeDuplicatesFolio(res.data.data.newFolios));
       },
       error: () => {
         toast.error("Failed To Fetch Cams List!");

@@ -17,8 +17,8 @@ export class SipStpController {
     request.call({
       next: (res) => {
         setClientList(
-          res.data.data,
-          SipStpController.totalCountOfAmountOfAllData(res.data.data)
+          res.data.data.allData,
+          SipStpController.totalCountOfAmountOfAllData(res.data.data.allData)
         );
         Http.loader(false);
       },
@@ -50,7 +50,7 @@ export class SipStpController {
     Http.loader(true);
     request.call({
       next: (res) => {
-        setClientWiseList(res.data.data);
+        setClientWiseList(res.data.data.groupedData);
         Http.loader(false);
       },
       error: (error) => {
