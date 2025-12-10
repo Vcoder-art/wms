@@ -2,7 +2,6 @@ import Header from "./navbar/header";
 import Footer from "./navbar/footer";
 import { Toaster } from "react-hot-toast";
 import { useLocation } from "react-router-dom";
-import Loader from "./loader/loader";
 import { Auth, AuthSetter } from "./auth";
 import { useEffect, useState } from "react";
 import "./assets/css/animation.css"
@@ -23,7 +22,7 @@ const Main = ({ loader }) => {
 
   return (
     <>
-      <Loader loader={loader} />
+ 
       <Toaster />
 
       {pathname !== "/login" && (

@@ -2,18 +2,39 @@ import React, { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { FaUser, FaEnvelope, FaLock } from "react-icons/fa";
 import logo from "../assets/img/logo/logo-bfc.png";
-import {AuthSetter} from "../auth"
-import { CustomValidators} from "../custom_validators/validators"
+import { useAuth } from "../revise-auth/AuthContent";
+import { http, Http } from "../http"
 
 const Login = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-   
-  console.log("This is login page");
+  const { loginSuccess } = useAuth();
+  const [error, setError] = useState(null);
 
   const login = (e) => {
     e.preventDefault();
-    AuthSetter.login(email, password)
+    try {
+      console.log("login called", { email, password });
+      const request = http.post(Http.apis.loginUser);
+      request.setBody({ email, password });
+      request.call({
+        next: (res) => {
+          const data = res.data.data.userData;
+          loginSuccess({
+            user: {
+              name: data.name,
+              rmid: data.rmid,
+              userRole: data.userrole
+            }, accessToken: data.token
+          });
+        }
+      })
+
+      // expected shape: { data: { accessToken, user } }
+
+    } catch (err) {
+      setError(err.message || "Login failed");
+    }
   }
 
   return (

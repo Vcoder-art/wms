@@ -1,7 +1,7 @@
-import { Routes ,Route,Navigate} from "react-router-dom";
-import AdminRoutes from "../Routes";
-import ExecutiveRoutes from "../executive-routes";
-import RMRoutes from "../rm-routes";
+import { Routes ,Route } from "react-router-dom";
+import AdminRoutes from "../routes/admin-routes";
+import ExecutiveRoutes from "../routes/executive-routes";
+import RMRoutes from "../routes/rm-routes";
 import Login from "../pages/login";
 import NotFound from "../pages/not-found";
 import Sidebar from "../navbar/sidebar";
