@@ -4,16 +4,15 @@ import RmRoutes from "./rm-routes";
 import { useAuth } from "../revise-auth/AuthContent";
 
 export default function RoleBasedRoutes() {
-  const { auth } = useAuth();
-
-  switch (auth.role) {
-    case "admin":
-      return AdminRoutes;
-    case "executive":
-      return ExecutiveRoutes;
-    case "rm":
-      return RmRoutes;
-    default:
-      return <div>Role not found</div>;
-  }
+  const {user} = useAuth();
+    switch (user.role) {
+      case "admin":
+        return <AdminRoutes/>;
+      case "executive":
+        return <ExecutiveRoutes/>;
+      case "rm":
+        return <RmRoutes/>;
+      default:
+        return <div>Role not found</div>;
+    }
 }

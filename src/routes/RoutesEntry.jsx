@@ -6,7 +6,6 @@ import LoginPage from "../pages/login";
 import RoleBasedRoutes from "./RoleBasedRoute";
 import AuthLayout from "../layouts/AuthLayouts";
 import AppLayout from "../layouts/AppLayouts";
-// import Forbidden from "./pages/Forbidden";
 
 
 export default function AppRoutes() {

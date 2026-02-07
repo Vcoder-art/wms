@@ -1,7 +1,7 @@
 import { Http } from "./http";
 
 function setApis() {
-  Http.baseUrl = "https://wms.bfccapital.com/api1/api";
+  Http.baseUrl = "https://wms.bfccapital.com/api";
   Http.setApis({
     uploadDump: "/upload/upload-dump",
     uploadFolioCams: "/upload/upload-folio-cams",

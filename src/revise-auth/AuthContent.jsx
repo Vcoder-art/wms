@@ -1,9 +1,9 @@
 // src/auth/AuthContext.jsx
-import React, { createContext, useContext, useEffect, useRef, useState } from "react";
+import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { AUTH_CONFIG } from "./authConfig";
 import { getJwtExpMs } from "./token";
 import { loadSession, saveSession, clearSession } from "./sessionStorage";
-import { setAccessToken } from "./apiClient";
+import { Routing } from "../utils/routing"
 
 const AuthContext = createContext(null);
 
@@ -12,11 +12,9 @@ export function AuthProvider({ children }) {
   const [ready, setReady] = useState(false);
 
   const tokenLogoutTimer = useRef(null);
-  const hardLogoutTimer = useRef(null);
 
   function clearTimers() {
     if (tokenLogoutTimer.current) clearTimeout(tokenLogoutTimer.current);
-    if (hardLogoutTimer.current) clearTimeout(hardLogoutTimer.current);
   }
 
   function scheduleLogout({ accessToken, sessionStartedAt }) {
@@ -32,31 +30,23 @@ export function AuthProvider({ children }) {
         logout();
       }, delay);
     }
-
-    // 2) Hard session timeout (max session age)
-    const hardExpiry = (sessionStartedAt || now) + AUTH_CONFIG.MAX_SESSION_AGE_MS;
-    const hardDelay = Math.max(0, hardExpiry - now);
-    hardLogoutTimer.current = setTimeout(() => {
-      logout();
-    }, hardDelay);
   }
 
   // Called after successful login
-  function loginSuccess({ user: userFromServer, accessToken }) {
+  function loginSuccess({ user: userFromServer }) {
     const sessionStartedAt = Date.now();
 
     setUser(userFromServer);
-    setAccessToken(accessToken);
 
     saveSession({ user: userFromServer, sessionStartedAt });
 
-    scheduleLogout({ accessToken, sessionStartedAt });
+    scheduleLogout({ accessToken: userFromServer.token, sessionStartedAt });
+    Routing.navigate("/")
   }
 
   function logout() {
     clearTimers();
     setUser(null);
-    setAccessToken(null);
     clearSession();
   }
 
@@ -68,7 +58,7 @@ export function AuthProvider({ children }) {
 
       // IMPORTANT: if you do NOT persist access token, you cannot schedule token-exp logout here.
       // You can still enforce hard session timeout using stored.sessionStartedAt.
-      scheduleLogout({ accessToken: null, sessionStartedAt: stored.sessionStartedAt });
+      scheduleLogout({ accessToken: stored.user.token, sessionStartedAt: stored.sessionStartedAt });
     }
     setReady(true);
   }, []);

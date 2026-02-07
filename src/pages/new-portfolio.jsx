@@ -269,6 +269,69 @@ const PortfolioReport = () => {
                       </>
                     )}
 
+                           {/* Debt Section */}
+                    {member.Gold.length > 0 && (
+                      <>
+                        <tr>
+                          <td
+                            colSpan="11"
+                            className="bg-light text-primary fw-bold small py-1 px-2"
+                          >
+                            Gold
+                          </td>
+                        </tr>
+                        {member.Gold.map((inv, i) => (
+                          <tr key={i}>
+                            <td className="py-1 px-1">{i + 1}</td>
+                            <td className="py-1 px-1">{inv.folio}</td>
+                            <td className="py-1 px-1">{inv.scheme}</td>
+                            <td className="py-1 px-1">{formatNum(inv.unit)}</td>
+                            <td className="py-1 px-1">{formatNum(inv.cnav)}</td>
+                            <td className="py-1 px-1">
+                              {formatNum(inv.purchase)}
+                            </td>
+                            <td className="py-1 px-1">
+                              {formatNum(inv.currentvalue)}
+                            </td>
+                            <td className={`py-1 px-1`}>
+                              {formatNum(inv.currentvalue - inv.purchase)}
+                            </td>
+                            <td className="py-1 px-1">{inv.days}</td>
+                            <td className="py-1 px-1">
+                              <span className="small">{inv.absolute}%</span>
+                            </td>
+                            <td className="py-1 px-1">
+                              <span className="small">{inv.cagr}%</span>
+                            </td>
+                          </tr>
+                        ))}
+                        {/* Subtotal Debt */}
+                        <tr className="table-secondary fw-bold small">
+                          <td colSpan={5} className="py-1 px-2">
+                            Sub Total - Gold
+                          </td>
+                          <td className="py-1 px-1">
+                            {formatNum(goldTotals.purchase)}
+                          </td>
+                          <td className="py-1 px-1">
+                            {formatNum(goldTotals.currentValue)}
+                          </td>
+                          <td className={`py-1 px-1`}>
+                            {formatNum(goldTotals.gainLoss)}
+                          </td>
+                          <td className="py-1 px-1">
+                            {Math.round(goldTotals.days)}
+                          </td>
+                          <td className="py-1 px-1">
+                            {formatNum(goldTotals.absoluteReturn)}
+                          </td>
+                          <td className="py-1 px-1">
+                            {formatNum(goldTotals.cagr)}
+                          </td>
+                        </tr>
+                      </>
+                    )}
+
                     {/* Client Total */}
                     <tr className="table-secondary fw-bold small sticky-footer-1">
                       <td colSpan={5} className="py-1 px-2 fw-bold">

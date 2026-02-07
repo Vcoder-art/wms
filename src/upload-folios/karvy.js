@@ -10,7 +10,7 @@ export class Karvy extends Validators {
   static fieldsForValidation = {
     PRCODE: false,
     ACNO: false,
-    PANGNO: false,
+    PANGNO: false,  
     GUARDPANNO: false,
   };
   fieldsList = Object.keys(Karvy.fieldsForValidation);
@@ -41,18 +41,18 @@ export class Karvy extends Validators {
     });
   }
 
-  uploadFolioKarvy({saveFile,fetchFiles}) {
+  uploadFolioKarvy({ saveFile, fetchFiles }) {
     const request = http.post(Http.apis.uploadFolioKarvy);
     request.call({
       next: (res) => {
-        saveFile(true)
-        fetchFiles()
-        this.newFolioKarvyList()
+        saveFile(true);
+        fetchFiles();
+        this.newFolioKarvyList();
       },
       error: () => {
         Http.loader(false);
-        saveFile(false)
-        fetchFiles()
+        saveFile(false);
+        fetchFiles();
         toast.error("Failed To Upload.");
       },
     });
@@ -66,7 +66,7 @@ export class Karvy extends Validators {
         if (res.data.data.newFolios.length > 0) {
           window.open(
             "http://wmsfrontendnew.s3-website-ap-southeast-1.amazonaws.com/foliokarvymapping",
-            "_blank"
+            "_blank",
           );
         } else {
           toast.success("Successfully Uploaded.");

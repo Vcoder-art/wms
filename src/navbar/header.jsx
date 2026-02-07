@@ -6,24 +6,23 @@ import Profile_Dropdown from "../components/profile-dropdown";
 import Notifications from "../components/notifications";
 import logo from "../assets/img/logo/logo-bfc.png";
 // import { options } from "./header/header";
-import { AuthSetter } from "../auth"
-import { Auth } from "../auth";
 // import Select from "react-select"
 // import { Routing } from "../utils/routing"
-import {VoiceAssistent} from ".././voice-assistent/speech-recognition"
-
+import { VoiceAssistent } from ".././voice-assistent/speech-recognition"
+import { useAuth } from "../revise-auth/AuthContent"
 
 const Header = () => {
   const location = useLocation();
   const [toggle, setToggle] = React.useState(false);
   const [routeSearch, setRouteSearch] = useState(location.pathname);
-  const [startSpeech,setStartSpeech] = useState(null)
+  const [startSpeech, setStartSpeech] = useState(null)
+  const { logout, user } = useAuth();
 
-  useEffect(()=>{
+  useEffect(() => {
     const voiceAssistent = new VoiceAssistent()
     voiceAssistent.startRec()
     setStartSpeech(voiceAssistent)
-  },[])
+  }, [])
 
   // useEffect(() => {
   //   setRouteSearch(options.find((el) => el.value == location.pathname));
@@ -42,8 +41,8 @@ const Header = () => {
       <header
         id="header"
         className="header fixed-top d-flex align-items-center"
-      > 
-      
+      >
+
         <div className="d-flex align-items-center justify-content-between">
           <Link
             to="/"
@@ -58,9 +57,9 @@ const Header = () => {
             className="toggle-sidebar-btn fs-2"
             onClick={() => setToggle(!toggle)}
           />
-          
-          <div style={{marginLeft:"10%",width:"400px"}}>
-          {/* <Select
+
+          <div style={{ marginLeft: "10%", width: "400px" }}>
+            {/* <Select
           
             options={options}
             value={routeSearch}
@@ -69,7 +68,7 @@ const Header = () => {
               Routing.navigate(e.value);
             }}
           /> */}
-          <button onClick={startSpeech?.start}>BFC Assistant</button>
+            <button onClick={startSpeech?.start}>BFC Assistant</button>
           </div>
 
         </div>
@@ -82,14 +81,14 @@ const Header = () => {
           </form> */}
 
           <span>
-            <b>Name </b> : {Auth.user ? Auth.user.name : ""}
+            <b>Name </b> : {user ? user.name : ""}
           </span>
           <span className="ms-4">
-            <b> UserId </b>: {Auth.user ? Auth.user.rmid : ""}
+            <b> UserId </b>: {user ? user.rmid : ""}
           </span>
           <button
             className="btn btn-danger"
-            onClick={() => AuthSetter.logout()}
+            onClick={() => logout()}
           >
             logout
           </button>

@@ -37,7 +37,7 @@ export const reconciliationColumns = [
   },
   {
     label: "Applicant",
-    field: "foliowise_appicant",
+    field: "foliowise_applicant",
     sort: "asc",
     width: 200,
   },

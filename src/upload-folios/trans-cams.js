@@ -32,8 +32,9 @@ export class TransCams extends Validators {
     request.call({
       next: (res) => {
         this.uploadTransCams({
-          saveFile: (success) => saveTransMasterFileNames(this.filename, "TRANS_CAMS", success),
-          fetchFiles: filesSetter
+          saveFile: (success) =>
+            saveTransMasterFileNames(this.filename, "TRANS_CAMS", success),
+          fetchFiles: filesSetter,
         });
       },
       error: (error) => {
@@ -44,20 +45,18 @@ export class TransCams extends Validators {
     });
   }
 
-  uploadTransCams({saveFile,fetchFiles}) {
+  uploadTransCams({ saveFile, fetchFiles }) {
     const request = http.post(Http.apis.uploadTransCams);
     request.call({
       next: (res) => {
-        console.log("Call pass")
-        saveFile(true)
-        fetchFiles()
-        this.folioTransCamsList()
+        saveFile(true);
+        fetchFiles();
+        this.folioTransCamsList();
       },
       error: () => {
-        saveFile(false)
-        fetchFiles()
+        saveFile(false);
+        fetchFiles();
         Http.loader(false);
-        console.log("Iam running")
         toast.error("Failed To Upload.");
       },
     });
@@ -68,8 +67,7 @@ export class TransCams extends Validators {
     request.call({
       next: (res) => {
         Http.loader(false);
-        console.log(res.data.data.newFolios.length);
-        if (res.data.newfolios.length > 0) {
+        if (res.data.data.newFolios.length > 0) {
           // window.open("http://localhost:3000/foliotranscamsmapping");
           window.open(
             "http://wmsfrontendnew.s3-website-ap-southeast-1.amazonaws.com/foliotranscamsmapping",

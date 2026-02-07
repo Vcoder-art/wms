@@ -1,10 +1,11 @@
 import axios from "axios";
 import { Http, http } from "../http";
+import toast from "react-hot-toast";
 
 export const DownloadGzipPdf = async (api, data) => {
   try {
     const response = await axios.post(
-      "https://wms.bfccapital.com/api1/api" + api,
+      "https://wms.bfccapital.com/api" + api,
       data,
       {
         responseType: "arraybuffer", // Get binary data
@@ -35,6 +36,8 @@ export const DownloadGzipPdf = async (api, data) => {
     window.URL.revokeObjectURL(url);
     document.body.removeChild(a);
   } catch (error) {
+    Http.loader(false);
+    toast.error("Failed to download file.")
     console.error("Error downloading file:", error);
   }
 };

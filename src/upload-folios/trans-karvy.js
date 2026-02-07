@@ -1,3 +1,7 @@
+// transaction karvy csv upload hogi
+// master karvy excel
+ 
+
 import { Validators } from "./validator";
 import { Http, http } from "../http";
 import toast from "react-hot-toast";
@@ -9,11 +13,11 @@ export class TransKarvy extends Validators {
   filename = "";
 
   static fieldsForValidation = {
-    TD_ACNO: false,
-    FMCODE: false,
-    FUNDDESC: false,
+    "Folio Number": false,
+    "Product Code": false,
+    "Fund Description": false,
     PAN1: false,
-    TD_TRNO: false,
+    "Transaction Number": false,
   };
 
   fieldsList = Object.keys(TransKarvy.fieldsForValidation);
@@ -32,9 +36,11 @@ export class TransKarvy extends Validators {
     request.call({
       next: (res) => {
         this.uploadTransKarvy({
-          saveFile: (success)=>  saveTransMasterFileNames(this.filename, "TRANS_KARVY",success),
-          fetchFiles: filesSetter
+          saveFile: (success) =>
+            saveTransMasterFileNames(this.filename, "TRANS_KARVY", success),
+          fetchFiles: filesSetter,
         });
+        Http.loader(false)
       },
       error: (error) => {
         Http.loader(false);
@@ -44,20 +50,17 @@ export class TransKarvy extends Validators {
     });
   }
 
-  uploadTransKarvy({
-    saveFile,
-    fetchFiles
-  }) {
+  uploadTransKarvy({ saveFile, fetchFiles }) {
     const request = http.post(Http.apis.uploadTransKarvy);
     request.call({
       next: (res) => {
-        saveFile(true)
-        fetchFiles()
-        this.folioTransKarvyList()
+        saveFile(true);
+        fetchFiles();
+        this.folioTransKarvyList();
       },
       error: () => {
-        saveFile(false)
-        fetchFiles()
+        saveFile(false);
+        fetchFiles();
         Http.loader(false);
         toast.error("Failed To Upload.");
       },
@@ -73,7 +76,7 @@ export class TransKarvy extends Validators {
           // window.open("http://localhost:3000/foliotranskarvymapping", "_blank");
           window.open(
             "http://wmsfrontendnew.s3-website-ap-southeast-1.amazonaws.com/foliotranskarvymapping",
-            "_blank"
+            "_blank",
           );
         } else {
           toast.success("Successfully Uploaded.");

@@ -17,10 +17,3 @@ export function UnprotectedRoute({ children }) {
   return children;
 }
 
-export function RoleRoute({ allowedRoles, children }) {
-  const { user } = useAuth();
-  if (!user || !allowedRoles.includes(user.userRole)) {
-    return <Navigate to="/forbidden" replace />;
-  }
-  return children;
-}

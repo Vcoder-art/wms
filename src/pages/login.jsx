@@ -1,9 +1,10 @@
-import React, { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
-import { FaUser, FaEnvelope, FaLock } from "react-icons/fa";
+import { FaEnvelope, FaLock } from "react-icons/fa";
 import logo from "../assets/img/logo/logo-bfc.png";
 import { useAuth } from "../revise-auth/AuthContent";
 import { http, Http } from "../http"
+import toast from "react-hot-toast";
 
 const Login = () => {
   const [email, setEmail] = useState("");
@@ -14,19 +15,31 @@ const Login = () => {
   const login = (e) => {
     e.preventDefault();
     try {
-      console.log("login called", { email, password });
       const request = http.post(Http.apis.loginUser);
+
       request.setBody({ email, password });
+      Http.loader(true)
       request.call({
         next: (res) => {
-          const data = res.data.data.userData;
-          loginSuccess({
-            user: {
-              name: data.name,
-              rmid: data.rmid,
-              userRole: data.userrole
-            }, accessToken: data.token
-          });
+          try {
+            const data = res.data.data.userData;
+            loginSuccess({
+              user: {
+                name: data.name,
+                rmid: data.rmid,
+                role: data.userrole,
+                token: data.token
+              }
+            });
+            Http.loader(false)
+          } catch (err) {
+            Http.loader(false)
+            console.log(err);
+          }
+        },
+        error: (err) => {
+          Http.loader(false)
+          toast.error(err?.response?.data?.msg || "Login failed")
         }
       })
 
@@ -115,15 +128,14 @@ const Login = () => {
         <div className="container">
           <div className="row">
             <div className="col-12">
-              <Link
-                to="/folio-details"
+              <div
                 className="logo d-flex align-items-center text-decoration-none justify-content-center mb-5"
               >
                 <div className="logo-pt">
                   <img src={logo} alt="" />
                 </div>
                 <span className="d-none d-lg-block">WMS</span>
-              </Link>
+              </div>
             </div>
           </div>
           <form onSubmit={login}>
